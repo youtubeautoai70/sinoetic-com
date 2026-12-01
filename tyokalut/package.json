@@ -1,0 +1,14 @@
+{
+  "name": "sinoetic-julkaisu-siivous",
+  "private": true,
+  "description": "sinoetic.com: julkaisuversion siivous (kommentit ja testityökalut pois) ennen jokaista julkaisua",
+  "type": "module",
+  "scripts": {
+    "siivoa": "node julkaisu-siivous.mjs .. ../../sinoetic-com-julkaisu"
+  },
+  "dependencies": {
+    "html-minifier-terser": "7.2.0",
+    "terser": "5.51.4",
+    "acorn": "8.19.0"
+  }
+}
