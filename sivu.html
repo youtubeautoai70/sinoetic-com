@@ -320,7 +320,7 @@
 @keyframes a-piste{0%{transform:translateY(14px);opacity:0}20%,70%{opacity:var(--o)}100%{transform:translateY(-34px);opacity:0}}
 
 *,*::before,*::after{box-sizing:border-box}
-html,body{height:100%;margin:0;background:#05090E}
+html,body{height:100%;margin:0;background:#fff}
 body{color:#F4F7F8;font-family:"Schibsted Grotesk",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden}
 .ens{position:relative;height:100vh;height:100svh;min-height:380px;overflow:hidden;background:#05090E;--pad:clamp(20px,4.6vw,72px);--amb:214 168 120;--ak:125 240 196}
 .ens a{color:inherit;text-decoration:none}
@@ -381,7 +381,7 @@ body{color:#F4F7F8;font-family:"Schibsted Grotesk",system-ui,sans-serif;-webkit-
 .en-teksti{position:absolute;z-index:3;left:var(--pad);top:50%;transform:translateY(-50%);width:min(40vw,600px)}
 .en-ots{margin:0;font-size:clamp(27px,min(4.3vw,10.2vh),66px);font-weight:600;line-height:1.02;letter-spacing:-.042em;animation:en-tark 1.25s cubic-bezier(.2,.7,.2,1) .15s both}
 .en-ots span{display:block;white-space:nowrap;width:max-content}
-.en-r2{padding-bottom:.08em;color:transparent;-webkit-background-clip:text;background-clip:text;background-image:linear-gradient(92deg,#F4F7F8 0%,#A8EBD3 76%,#7DF0C4)}
+.en-r2{padding-bottom:.08em;color:#F3F6F7}
 /* otsikko tarkentuu kuin kamera: kuviteltu on ensin epätarkka, rakennettu terävä */
 @keyframes en-tark{from{opacity:0;filter:blur(14px);transform:translateY(8px)}to{opacity:1;filter:none;transform:none}}
 .en-nousu{opacity:0;animation:en-nousu .9s cubic-bezier(.2,.7,.2,1) var(--v,0s) forwards}
@@ -423,8 +423,8 @@ html.kt .en-rae{animation:none!important}
 @font-face{font-family:"Geist Mono";font-style:normal;font-weight:500;font-display:swap;src:url(data:font/woff2;base64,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) format("woff2")}
 
 html,body{height:auto!important;overflow:visible!important;overflow-x:clip!important}
-body{background:#04070A}
-:root{--pad:clamp(20px,5vw,80px);--ak:125 240 196;--max:1240px;--pinta:#0A1015;--pinta2:#0C141A;--viiva:rgba(255,255,255,.075);--hil:rgba(240,245,246,.6);--mono:"Geist Mono",ui-monospace,monospace;--kaari:cubic-bezier(.2,.8,.2,1)}
+body{background:#fff}
+:root{--pad:clamp(20px,5vw,80px);--ak:127 227 208;--max:1240px;--pinta:#0A1015;--pinta2:#0C141A;--viiva:rgba(255,255,255,.075);--hil:rgba(240,245,246,.6);--mono:"Geist Mono",ui-monospace,monospace;--kaari:cubic-bezier(.2,.8,.2,1);--syva:#0F6657;--muste:#0B1013;--muste2:#3A444A;--muste3:#5E686E;--rako:clamp(8px,1.2vw,16px);--gap:clamp(12px,1.3vw,18px);--vali:clamp(64px,7.5vw,112px);--kulma:24px;--kortti:linear-gradient(180deg,#0B1217,#080D11);--varjo:inset 0 1px 0 rgba(255,255,255,.06),0 0 0 1px rgba(11,16,19,.06),0 26px 50px -30px rgba(11,16,19,.5)}
 a{color:inherit;text-decoration:none}
 ::selection{background:rgb(var(--ak)/.3)}
 body::after{content:"";position:fixed;inset:0;z-index:60;pointer-events:none;opacity:.045;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='f'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23f)'/></svg>")}
@@ -440,11 +440,10 @@ body::after{content:"";position:fixed;inset:0;z-index:60;pointer-events:none;opa
 
 /* ---------- napit ---------- */
 .s-nappi{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;height:clamp(44px,6.4vh,52px);padding:0 clamp(20px,1.8vw,26px);border-radius:999px;font-size:clamp(14px,1.05vw,15.5px);font-weight:600;letter-spacing:-.01em;white-space:nowrap;transition:transform .4s var(--kaari),background .3s,box-shadow .4s;cursor:pointer;border:0;font-family:inherit}
-.s-nappi-p{background:#F2F6F5;color:#061016;box-shadow:inset 0 -1px 0 rgba(0,0,0,.12),0 0 0 1px rgba(255,255,255,.5),0 12px 34px -10px rgb(var(--ak)/.55)}
-.s-nappi-p:hover{box-shadow:inset 0 -1px 0 rgba(0,0,0,.12),0 0 0 1px rgba(255,255,255,.7),0 16px 44px -10px rgb(var(--ak)/.75)}
+.s-nappi-p,.s-nappi-v{background:rgb(var(--ak));color:#04140F;box-shadow:inset 0 -1px 0 rgba(0,0,0,.14);font-weight:600}
+.s-nappi-p:hover,.s-nappi-v:hover{filter:brightness(1.07);box-shadow:inset 0 -1px 0 rgba(0,0,0,.14),0 10px 24px -12px rgb(var(--ak)/.6)}
 .s-nappi-s{color:#F2F6F5;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 .s-nappi-s:hover{background:rgba(255,255,255,.08)}
-.s-nappi-v{color:#061016;background:#F2F6F5}
 .s-pieni{height:38px;font-size:13.5px;padding:0 17px}
 .s-nuoli{position:relative;width:14px;height:10px;transition:transform .4s var(--kaari)}
 .s-nuoli::before{content:"";position:absolute;left:0;top:4.5px;width:13px;height:1.5px;background:currentColor;border-radius:1px}
@@ -462,7 +461,9 @@ body::after{content:"";position:fixed;inset:0;z-index:60;pointer-events:none;opa
 @keyframes s-syke{0%{transform:scale(.4);opacity:1}100%{transform:scale(1.8);opacity:0}}
 .s-ots{margin:0;font-size:clamp(38px,min(6.6vw,11vh),108px);font-weight:600;line-height:1.0;letter-spacing:-.052em;animation:en-tark 1.25s cubic-bezier(.2,.7,.2,1) .15s both}
 .s-ots span{display:block}
-.s-ots2{color:transparent;background-image:linear-gradient(180deg,#FFFFFF 10%,#BFF3DF 95%);-webkit-background-clip:text;background-clip:text;padding-bottom:.07em}
+/* v13: yksivärinen (ei liukuväriä). Väri piirretään tekstin muotoon leikattuna taustana, koska intro-animaatio (index.html) kopioi
+   tämän taustan otsikkonsa toiselle riville; tasavärinen teksti ilman taustaa jäisi kohtauksessa näkymättömäksi. */
+.s-ots2{color:transparent;background-image:linear-gradient(#F3F6F7,#F3F6F7);-webkit-background-clip:text;background-clip:text;padding-bottom:.07em}
 .s-ingressi{margin:clamp(14px,2.8vh,28px) auto 0;max-width:620px;font-size:clamp(15.5px,min(1.35vw,2.7vh),19.5px);line-height:1.55;color:rgba(240,245,246,.68)}
 .s-napit{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:clamp(20px,3.8vh,38px)}
 .s-huom{margin:16px 0 0;font-size:13px;color:rgba(240,245,246,.46)}
@@ -480,13 +481,11 @@ body::after{content:"";position:fixed;inset:0;z-index:60;pointer-events:none;opa
 .s-luku{display:flex;align-items:center;gap:12px;margin:0 0 20px;font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:rgba(240,245,246,.55)}
 .s-luku span{display:inline-grid;place-items:center;height:22px;padding:0 8px;border-radius:6px;background:rgb(var(--ak)/.1);color:rgb(var(--ak));box-shadow:inset 0 0 0 1px rgb(var(--ak)/.22)}
 .s-h2{margin:0;font-size:clamp(30px,3.9vw,56px);font-weight:600;line-height:1.04;letter-spacing:-.042em;text-wrap:balance}
-.s-h2 em{font-style:normal;color:transparent;background-image:linear-gradient(180deg,#FFFFFF 0%,#A9EFD5 100%);-webkit-background-clip:text;background-clip:text}
+.s-h2 em{font-style:normal}
 .s-sivu{margin:0;font-size:clamp(15px,1.15vw,17px);line-height:1.6;color:var(--hil);max-width:440px}
 
 /* ---------- bento ---------- */
-.s-palv{background:linear-gradient(180deg,#04070A 0,#060B0F 100%)}
-.s-palv::before{content:"";position:absolute;left:50%;top:0;width:min(1100px,90vw);height:1px;transform:translateX(-50%);background:linear-gradient(90deg,transparent,rgb(var(--ak)/.35),transparent)}
-.b-ruudukko{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(12px,1.3vw,18px);margin-top:clamp(44px,7vh,76px)}
+.b-ruudukko{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--gap);margin-top:clamp(28px,3vw,44px)}
 .b-ruutu{position:relative;display:flex;flex-direction:column;min-width:0;padding:clamp(20px,2vw,30px);border-radius:24px;background:linear-gradient(180deg,#0B1217,#080D11);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 0 0 1px var(--viiva),0 40px 80px -50px rgba(0,0,0,.9);overflow:hidden;isolation:isolate}
 .b-ruutu::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;background:radial-gradient(420px circle at var(--x,50%) var(--y,0%),rgb(var(--ak)/.55),transparent 60%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .5s}
 .b-ruutu::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(600px circle at var(--x,50%) var(--y,0%),rgb(var(--ak)/.06),transparent 55%);opacity:0;transition:opacity .5s}
@@ -554,7 +553,7 @@ body::after{content:"";position:fixed;inset:0;z-index:60;pointer-events:none;opa
 .w-piste::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:1px solid rgb(var(--ak)/.6);animation:s-syke 2.4s ease-out infinite}
 .w-ots{margin:0;font-size:clamp(34px,min(5.75cqw,9.6cqh),94px);font-weight:600;line-height:1;letter-spacing:-.052em;color:#F4F7F8}
 .w-ots span{display:block}
-.w-ots2{color:transparent;background-image:linear-gradient(180deg,#FFFFFF 10%,#BFF3DF 95%);-webkit-background-clip:text;background-clip:text;padding-bottom:.07em}
+.w-ots2{color:#F3F6F7;padding-bottom:.07em}
 .w-ingr{margin:clamp(12px,2.5cqh,25px) auto 0;max-width:560px;font-size:clamp(14.5px,min(1.2cqw,2.4cqh),17.5px);line-height:1.55;color:rgba(240,245,246,.68)}
 .w-napit{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:clamp(18px,3.3cqh,34px)}
 .w-napit u{display:inline-flex;align-items:center;justify-content:center;gap:9px;height:clamp(40px,5.6cqh,46px);padding:0 clamp(18px,1.6cqw,23px);border-radius:999px;font-size:clamp(13.5px,.95cqw,14.5px);font-weight:600;letter-spacing:-.01em;white-space:nowrap;text-decoration:none}
@@ -577,8 +576,6 @@ body::after{content:"";position:fixed;inset:0;z-index:60;pointer-events:none;opa
 .w-koot b{margin-left:auto;font-weight:500;color:rgba(240,245,246,.45);font-variant-numeric:tabular-nums}
 
 /* ---------- prosessi ---------- */
-.s-pros{background:#060B0F}
-.s-pros::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(50% 60% at 15% 30%,rgb(var(--ak)/.05),transparent 70%)}
 .p-ruudukko{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(30px,6vw,110px);align-items:start}
 .p-vasen{position:sticky;top:clamp(110px,18vh,170px)}
 .p-vasen .s-sivu{margin:22px 0 30px}
@@ -602,14 +599,7 @@ body::after{content:"";position:fixed;inset:0;z-index:60;pointer-events:none;opa
 @keyframes p-live{0%{box-shadow:0 0 0 0 rgba(74,222,128,.55)}100%{box-shadow:0 0 0 8px rgba(74,222,128,0)}}
 
 /* ---------- yhteys ---------- */
-.s-yht{background:linear-gradient(180deg,#060B0F 0,#04070A 60%)}
 .s-yht .s-kehys{padding-bottom:clamp(70px,11vh,120px)}
-/* v14: alle 981 px:n leveydellä osioiden pehmuste lasketaan leveydestä eikä näytön korkeudesta, koska korkealla tabletilla ja puhelimella
-   13vh kasvatti osioiden välin 200–290 px:iin. Uusi väli on noin 4,2–4,5 × väliotsikon koko kuten tietokoneella (1440×900: 234 px,
-   otsikko 56 px): 128 px puhelimella, noin 147 px 834 px:n tabletilla ja enintään 160 px. Yhteysosion alapehmuste säilyttää
-   tietokoneen suhteen 11/13. */
-@media(max-width:980px){#palvelut .s-kehys,#eteneminen .s-kehys,#yhteys .s-kehys{padding-top:clamp(64px,40px + 4vw,80px);padding-bottom:clamp(64px,40px + 4vw,80px)}
-  #yhteys .s-kehys{padding-bottom:clamp(54px,34px + 3.4vw,68px)}}
 .y-kortti{position:relative;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(30px,5vw,80px);padding:clamp(30px,4.4vw,64px);border-radius:32px;overflow:hidden;isolation:isolate;background:linear-gradient(180deg,#0B1318,#080D11);box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 0 0 1px var(--viiva),0 60px 120px -60px rgba(0,0,0,.9)}
 /* v15.1: tietokoneella kaari mitoitetaan kortin leveydestä kuten mobiilissa (ks. alla): korkeus 0,864 × kortin leveys ja huippu 2,6 % leveydestä
    alareunan yllä, eli noin alapehmusteen puolivälissä ja selvästi lomakkeen alapuolella. Kaari ylittää noin 82 % alareunasta kuten ennen.
@@ -736,12 +726,9 @@ body::after{content:"";position:fixed;inset:0;z-index:60;pointer-events:none;opa
    Ensinäkymään (.s-hero) ja yläpalkkiin (.s-yla) ei kosketa. ===== */
 :root{--mono:"Schibsted Grotesk",system-ui,sans-serif}
 .s-luku span,.p-nro,.y-askel b{font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:0}
-.s-kicker,.w-kick{font-family:"Geist Mono",ui-monospace,monospace}
 @media (max-width:760px){
   .s-osio,.s-ala{--hil:rgba(240,245,246,.68)}
-  #palvelut .s-kehys,#eteneminen .s-kehys,#yhteys .s-kehys{padding-top:56px;padding-bottom:56px}
   .s-otsikko{gap:16px}
-  .b-ruudukko{gap:14px}
   .b-a .b-alue{margin-left:-20px;margin-right:-20px}
   .b-a .b-alue .s-naytto{border-radius:0}
   .p-vasen .s-nappi{width:100%}
@@ -760,6 +747,90 @@ body::after{content:"";position:fixed;inset:0;z-index:60;pointer-events:none;opa
   .y-askel{order:5;margin-top:30px}
   .y-suora{order:6;margin-top:24px}
   .y-lomake input,.y-lomake textarea{font-size:16px}
+}
+</style><style id="v13">
+/* ===== v13 (WT-163, Kapteeni 30.11.–1.12.2026): valkoinen pohja, mustat kortit, brändisävy napeissa ja pienissä yksityiskohdissa.
+   Värit, muuttujat, osioiden taustat, liukuvärit ja napit on muutettu suoraan alkuperäisiin sääntöihin; tässä vain uudet osat. ===== */
+@media (max-width:760px){:root{--kulma:20px}}
+/* yläpalkki: aina kelluva musta kortti samalla reunavälillä kuin ensinäkymäkortti */
+.s-yla{top:var(--rako);left:var(--rako);right:var(--rako);border-radius:16px}
+.s-yla.kiinni{background:rgba(6,10,13,.94);border-color:transparent;box-shadow:0 0 0 1px rgba(255,255,255,.06),0 18px 40px -24px rgba(11,16,19,.6)}
+/* osioiden rytmi: yksi väli kaikkialla (korvaa v14:n ja v17:n osioiden pehmusteet) */
+#palvelut .s-kehys,#eteneminen .s-kehys,#yhteys .s-kehys{padding-top:var(--vali);padding-bottom:0}
+#yhteys .s-kehys{padding-bottom:var(--vali)}
+/* Palvelut-otsikko valkoisella pohjalla */
+#palvelut .s-otsikko .s-luku{color:var(--muste3)}
+#palvelut .s-otsikko .s-luku span{background:rgba(15,102,87,.08);color:var(--syva);box-shadow:inset 0 0 0 1px rgba(15,102,87,.28)}
+#palvelut .s-otsikko .s-h2{color:var(--muste)}
+#palvelut .s-otsikko .s-sivu{color:var(--muste2)}
+/* kortit: sama kulma ja varjo kaikkialla */
+.b-ruutu,.y-kortti,#eteneminen .p-vasen,.p-projekti{border-radius:var(--kulma);box-shadow:var(--varjo)}
+/* Näin se etenee: kaksi korttia samaan ruudukkoon kuin palvelut; vaiheet näytetään projektikortissa (skripti rakentaa sen listasta) */
+#eteneminen .p-ruudukko{grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--gap);align-items:stretch}
+#eteneminen .p-vasen{grid-column:span 5;position:relative;top:auto;display:flex;flex-direction:column;padding:clamp(26px,3vw,44px);background:var(--kortti)}
+#eteneminen .p-vasen .s-nappi{align-self:flex-start;margin-top:auto}
+#eteneminen .p-lista{display:none}
+#eteneminen .p-projekti{grid-column:span 7;position:relative;background:var(--kortti);padding:clamp(26px,3vw,44px);color:#F2F6F5;display:flex;flex-direction:column;gap:clamp(22px,3vh,32px)}
+.pp-yla{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.pp-yla small{display:block;font-size:13px;color:rgba(240,245,246,.55)}
+.pp-yla b{display:block;margin-top:2px;font-size:clamp(17px,1.5vw,21px);font-weight:600;letter-spacing:-.02em}
+.pp-tila{display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 13px;border-radius:999px;background:rgb(var(--ak)/.1);box-shadow:inset 0 0 0 1px rgb(var(--ak)/.3);color:rgb(var(--ak));font-size:13px;font-weight:600;white-space:nowrap}
+.pp-tila i{width:7px;height:7px;border-radius:50%;background:rgb(var(--ak));animation:pp-syke 1.6s ease-in-out infinite}
+@keyframes pp-syke{50%{opacity:.35}}
+.pp-palkki{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.pp-osa{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:12px}
+.pp-osa:focus-visible{outline:2px solid rgb(var(--ak));outline-offset:4px;border-radius:6px}
+.pp-viiva{display:block;height:5px;border-radius:5px;background:rgba(255,255,255,.1);overflow:hidden}
+.pp-viiva i{display:block;height:100%;width:0;background:rgb(var(--ak));border-radius:5px}
+.pp-osa.tehty .pp-viiva i{width:100%}
+.pp-nimi{font-size:13.5px;line-height:1.35;color:rgba(240,245,246,.45);transition:color .3s}
+.pp-osa.nyt .pp-nimi,.pp-osa.tehty .pp-nimi{color:#F2F6F5}
+.pp-sisalto{margin-top:auto;padding-top:clamp(18px,3vh,28px);border-top:1px solid rgba(255,255,255,.08)}
+.pp-sisalto>*{transition:opacity .35s,transform .35s}
+.pp-sisalto.vaihtuu>*{opacity:0;transform:translateY(6px)}
+.pp-nro{margin:0;font-size:13.5px;font-weight:600;color:rgb(var(--ak))}
+.pp-ots{margin:8px 0 0;font-size:clamp(24px,2.4vw,34px);font-weight:600;letter-spacing:-.035em;line-height:1.08}
+.pp-teksti{margin:12px 0 0;font-size:clamp(15px,1.15vw,17.5px);line-height:1.6;color:rgba(240,245,246,.74);max-width:34em}
+/* alatunniste kuten julkaistussa (yläviiva, sarakkeet ja iso häivytetty sana); vain musta tausta jatkuu koko leveydelle */
+#yhteys footer.s-ala{background:#05090E;box-shadow:0 0 0 100vmax #05090E;clip-path:inset(0 -100vmax -100vmax);padding-top:clamp(44px,5vw,72px)}
+/* Verkkosivut-kortin pikkusivun ylämerkki sivun omalla fontilla */
+.w-kick{font-family:"Schibsted Grotesk",system-ui,sans-serif;text-transform:none;letter-spacing:0}
+@media (max-width:900px){#eteneminen .p-vasen,#eteneminen .p-projekti{grid-column:1/-1}}
+@media (max-width:600px){.pp-nimi{display:none}.pp-yla{flex-direction:column}#eteneminen .p-vasen .s-nappi{align-self:stretch}}
+</style><style id="v13-ensinakyma">
+/* ===== v13 ensinäkymä (Kapteeni 30.11.2026 klo 18.06–18.22): julkaistu ensinäkymä hillittynä ja korttina. Tekstit ja rakenne ennallaan.
+   Oma lohkonsa, koska ensinäkymän tekstit ja asettelu vaihtuvat vielä. Pois: tähdet, valokeila, vierityskuvake, merkin ja valikon kehykset,
+   lupausten kuvakkeet. Tähdet ja valokeila piilotetaan opacity:0:lla, ei display:none:lla: display:none jo latautuessa hajottaa revontulen
+   muodon. Revontuli terävänä 50 %:n peittävyydellä. ===== */
+.s-hero{margin:var(--rako) var(--rako) 0;height:calc(100svh - 2*var(--rako));min-height:520px;border-radius:var(--kulma);overflow:hidden;isolation:isolate}
+.s-hero .s-piirros,.s-hero .s-valo{opacity:0}
+.s-hero .s-vieritys{display:none}
+.s-hero .s-gl{opacity:.5;transform:scale(1.1)}
+/* ylämerkki: pelkkä pieni teksti sivun omalla fontilla */
+.s-hero .s-kicker{background:none;box-shadow:none;padding:0!important;font-family:"Schibsted Grotesk",system-ui,sans-serif;text-transform:none;letter-spacing:0;font-size:13px!important;font-weight:500;color:rgba(240,245,246,.55);margin-bottom:clamp(12px,2.4vh,22px)!important}
+.s-hero .s-kicker .s-piste{display:none}
+/* otsikko yksivärinen ja pienempi */
+.s-hero .s-ots{color:#F3F6F7}
+.s-hero .s-ots{font-size:clamp(30px,min(4.3vw,7.6vh),72px)!important;letter-spacing:-.045em}
+.s-hero .s-ingressi{color:rgba(240,245,246,.6);font-size:clamp(14px,min(1.05vw,2.2vh),16px)!important;max-width:520px!important;margin-top:clamp(12px,2.2vh,20px)!important}
+.s-hero .s-napit{margin-top:clamp(18px,3vh,28px)!important}
+.s-hero .s-nappi{height:clamp(40px,5.6vh,46px);font-size:14px;padding:0 clamp(18px,1.6vw,22px)}
+/* toissijainen nappi tekstilinkiksi */
+.s-hero .s-nappi-s{background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;color:rgba(240,245,246,.78)}
+.s-hero .s-nappi-s:hover{color:#fff}
+/* lupaukset ilman kuvakkeita, pisteet välissä */
+.s-hero .s-huom{gap:0;color:rgba(240,245,246,.6);font-size:12.5px!important;margin-top:14px}
+.s-hero .s-huom svg{display:none}
+.s-hero .s-huom li{gap:0}
+.s-hero .s-huom li+li::before{content:"·";margin:0 10px}
+/* yläpalkki: ei valikon kehystä */
+.s-yla:not(.kiinni) .s-nav{background:none;border-color:transparent}
+.s-yla .s-nav a{color:rgba(240,245,246,.62)}
+@media (max-width:600px){
+  .s-hero .s-huom{gap:6px 16px;flex-wrap:wrap;justify-content:center}
+  .s-hero .s-huom li+li::before{content:none}
+  .s-hero .s-kicker{font-size:12px!important}
+  .s-hero .s-ots{font-size:clamp(28px,7.8vw,34px)!important}
 }
 </style></head><body>
 <header class="s-yla" id="s-yla">
@@ -1556,4 +1627,52 @@ window.__DATA={KK:{"saareke-taso-kivi": "data:image/webp;base64,UklGRjIpAABXRUJQ
       else if(!e.isIntersecting||e.intersectionRatio<.1){if(kaynnissa){nollaa();kaynnissa=false;}}
     });},{threshold:[0,.1,.35,.6]}).observe(ol);
   }
-})();</script></body></html>
+})();</script><script>
+{
+  const ol = document.querySelector('#eteneminen .p-lista');
+  if (ol) {
+    const v = [...ol.querySelectorAll(':scope > li')].map(li => ({ ots: li.querySelector('h3').textContent, teksti: li.querySelector('p').textContent, tila: li.querySelector('.p-tila').textContent.trim() }));
+    const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+    const kortti = el('div', 'p-projekti');
+    const yla = el('div', 'pp-yla'); const nimi = el('div');
+    nimi.append(el('small', null, 'Projekti'), el('b', null, 'Yrityksesi uudet verkkosivut'));
+    const tila = el('span', 'pp-tila'); tila.append(el('i'), el('span', 'pp-tila-t'));
+    yla.append(nimi, tila);
+    const palkki = el('div', 'pp-palkki');
+    const osat = v.map((x, i) => { const b = el('button', 'pp-osa'); b.type = 'button'; const vv = el('span', 'pp-viiva'); vv.append(el('i')); b.append(vv, el('span', 'pp-nimi', x.ots)); b.addEventListener('click', () => nayta(i)); palkki.append(b); return b; });
+    const sis = el('div', 'pp-sisalto'); const nro = el('p', 'pp-nro'), ots = el('h3', 'pp-ots'), teksti = el('p', 'pp-teksti');
+    sis.append(nro, ots, teksti);
+    kortti.append(yla, palkki, sis);
+    ol.after(kortti);
+    const vahenna = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    /* Vaiheen kesto lukuajan mukaan: 1,5 s silmäily + noin 3 sanaa sekunnissa, vähintään 5 s ja enintään 12 s. */
+    const kesto = i => { const sanat = (v[i].ots + ' ' + v[i].teksti).trim().split(/\s+/).length; return Math.min(12000, Math.max(5000, 1500 + sanat / 3 * 1000)); };
+    let nyt = 0, ajastin = null, nakyy = false, alkanut = false;
+    function nayta(i) {
+      clearTimeout(ajastin); nyt = i;
+      const k = kesto(i);
+      osat.forEach((o, n) => {
+        o.classList.toggle('tehty', n < i); o.classList.toggle('nyt', n === i);
+        const t = o.querySelector('.pp-viiva i'); t.style.transition = 'none';
+        t.style.width = n < i ? '100%' : '0';
+        if (n === i && nakyy) { void t.offsetWidth; t.style.transition = vahenna ? 'none' : `width ${k}ms linear`; t.style.width = '100%'; }
+      });
+      sis.classList.add('vaihtuu');
+      setTimeout(() => {
+        nro.textContent = `Vaihe ${i + 1} / ${v.length}`; ots.textContent = v[i].ots; teksti.textContent = v[i].teksti;
+        tila.querySelector('.pp-tila-t').textContent = v[i].tila;
+        sis.classList.remove('vaihtuu');
+      }, vahenna ? 0 : 220);
+      if (nakyy) ajastin = setTimeout(() => nayta((i + 1) % v.length), k + (i === v.length - 1 ? 2500 : 0));
+    }
+    /* Alkutila: vaihe 1 näkyy paikallaan. Eteneminen alkaa vasta, kun kortista näkyy vähintään 60 %, ja pysähtyy, kun kortti poistuu näkyvistä. */
+    nro.textContent = `Vaihe 1 / ${v.length}`; ots.textContent = v[0].ots; teksti.textContent = v[0].teksti; tila.querySelector('.pp-tila-t').textContent = v[0].tila;
+    osat[0].classList.add('nyt');
+    new IntersectionObserver(es => es.forEach(e => {
+      const oli = nakyy; nakyy = e.isIntersecting && e.intersectionRatio >= 0.6;
+      if (nakyy && !oli) { alkanut = true; nayta(nyt); }
+      else if (!nakyy && oli) { clearTimeout(ajastin); }
+    }), { threshold: [0, 0.6, 1] }).observe(kortti);
+  }
+}
+</script></body></html>
