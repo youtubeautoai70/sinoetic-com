@@ -111,6 +111,25 @@ Tehtävänanto: `_vertailu/v13/CODE-TEHTAVA-v13-jatko` (Perämies 1.12.). Yllä 
   - JSON-LD (WebSite ja Organization) on index.html:ssä, ja skripti tarkistaa sähköpostin ja puhelimen sivua vasten.
   - Sitemapin `lastmod` tulee lähteen viimeisimmästä git-commitista.
 
+## Jatko 2: V11–V13 (1.12.2026, toteutettu)
+
+Tehtävänanto: Perämiehen "CODE-TEHTÄVÄ: sinoetic.com v13, jatko 2 (V11–V13)". Kapteeni hyväksyi molemmat prototyypit.
+
+- **V11, Näin se etenee (vaihtoehto C):**
+  - Otsikkokortti on koko leveydellä (`.p-vasen`), ja sen alla on yksi kortti, jossa on neljä avautuvaa paneelia (`ol.p-lista`).
+  - Vaiheet ovat sivun HTML:ssä: otsikoissa on painikkeet (`aria-expanded`), ja ilman JavaScriptiä kaikki näkyvät auki. Skripti lisää luokan `.elava`.
+  - Vaihe vaihtuu lukuajan mukaan (1,5 s + sanat / 3, 5–12 s), pysähtyy kun osio ei näy, ja neljännen jälkeen on 2,6 s:n tauko.
+  - Yksi animaatio per vaihe hoitaa sekä palkin että ajastuksen.
+  - Puhelimella paneelit ovat allekkain, ja kortin korkeus pysyy samana vaiheesta toiseen.
+  - Vanha projektikortti (skripti, tyylit ja tilamerkit) on poistettu.
+- **V12, Verkkosivut-kortin laite:**
+  - Selainikkunan ja pikkusivun tilalla on yksi laite (`.w-laite`), joka muuttuu läppäristä tabletiksi ja puhelimeksi.
+  - Ruudulla on sivu itse upotettuna osoitteella `sivu.html?ruutu=eteneminen`. Upotustila `html.ruutu` piilottaa ensinäkymän ja palvelukortit, eikä käynnistä demoja, WebGL-taustaa eikä laitetta.
+  - Kehys luodaan vasta, kun kortti lähestyy näkyvää aluetta.
+  - Sivu itse valittiin pienoiskopion sijaan, koska sisältö pysyy silloin aina samana kuin oikea sivu ja sivun omat mediakyselyt toimivat laitteen leveydellä ilman toista tyylikopiota.
+  - Osoitteessa on kyselyosa eikä ankkuri, koska osa selaimista ei lataa kehykseen samaa osoitetta kuin sivulla itsellään.
+- **V13:** avoimet kysymykset päivitetty, ja rakennus `tyokalut/julkaisu-siivous.mjs` ajettu väliaikaiseen kansioon (täsmäystarkistus läpi).
+
 ## Riskit
 
 - **Intro-animaatio (lukittu, index.html ja k3/):**
