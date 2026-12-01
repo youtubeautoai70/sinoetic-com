@@ -41,7 +41,52 @@ Tavoite: lopputulos näyttää ja toimii samalta kuin prototyyppi, mutta tyylit 
   - Kävijän klikkaus, kosketus tai näppäin pysäyttää automaattiesittelyn.
   - Kuva ja hinta päivittyvät.
   - Kortin koko ja skaalaus säilyvät, ja puhelimella vieritys toimii (ei `touch-action: none`, ei preventDefaultia vieritykselle).
-- **V5:** vain suunnitelma ja kysymys tiedostoon `docs/avoimet-kysymykset.md`.
+- **V5:** vain suunnitelma ja kysymys tiedostoon `docs/avoimet-kysymykset.md`. Suunnitelma on alla omassa osiossaan.
+
+## V5: tallilaskuri välilehdeksi (Keittiö / Autotalli) – vain suunnitelma
+
+Ei toteutettu. Toteutus alkaa vasta, kun Kapteeni on vastannut kysymyksiin 1 ja 2 (`docs/avoimet-kysymykset.md`).
+
+**Nykytila (todennettu 1.12. haarassa `v13-ulkoasu`):**
+
+- Hintalaskuri-kortissa (`#lk`) on jo kaksi laskuria:
+  - `LkKeittio` (keittiö)
+  - `LkTalli`: "Talliyritys", osoiterivi `demo.sinoetic.com/tallilaskuri`, valinnat katto × verhous × sävy, pohjahinta 14 900 €, kuvat sivun sisällä base64:nä
+- `LkOhjaus` vuorottelee niitä automaattisesti valokeilasiirtymällä (`vaihda`). Sillä on myös valmis `nayta(kumpi)`.
+- V4:n jälkeen kävijän ensimmäinen klikkaus pysäyttää vuorottelun. Sen jälkeen kävijä ei pääse toiseen laskuriin, ja juuri tämän välilehti korjaa.
+- Kuva nykyisestä tallinäkymästä (vanha tumma ulkoasu, `v13-ennen`): `_vertailu/v13/kuvat/v5-tallidemo-nykyinen-1280x600at1.5.png`.
+
+**Suunnitelma:**
+
+1. **Pohja.** Kapteeni vahvistaa, onko nykyinen `LkTalli` se pohja, jota tehtävä tarkoittaa ("Näppärän tallidemo"), vai tuleeko uusi pohja. Jos uusi, sen kuvat ja tekstit tuodaan samaan `LkTalli`-rakenteeseen (`VA`, `KASIS`, `rivit`, kuva-avaimet `katto-verhous-sävy`), ja kuvat pysyvät sivun sisällä.
+2. **Tunnistettavuus.** Ennen toteutusta tarkistetaan yhdessä Kapteenin kanssa, ettei mistään näy Näppärää:
+   - yrityksen nimi, logo, osoite tai puhelinnumero
+   - tuotemallien nimet
+   - täsmälleen samat hinnat ja mitat kuin Näppärän hinnastossa (nyt 9 × 6,5 m, 12 500 € + valinnat)
+   - kuvissa näkyvä ympäristö
+   - tiedostonimet tai metatiedot base64-kuvissa (EXIF)
+
+   Code ei arvioi tätä yksin.
+3. **Välilehdet.**
+   - Rakenne on `role="tablist"`, kaksi `role="tab"`-painiketta ("Keittiö", "Autotalli") ja `aria-selected`/`aria-controls`.
+   - Laskurit ovat `role="tabpanel"`. Näppäimistöllä nuolinäppäimet siirtyvät välilehdestä toiseen, ja Enter tai välilyönti valitsee.
+   - Sijainti päätetään Kapteenin kanssa (kysymys 2). Vaihtoehdot:
+     - (a) välilehdet demon selainkehyksen yläpuolella kortin tekstin alla, jolloin kortti kasvaa noin 40 px
+     - (b) välilehdet selainkehyksen osoiterivin kohdalla, jolloin kortin koko ei muutu, mutta osoiterivi lyhenee
+     - (c) välilehdet kehyksen sisällä demosivun ylävalikon paikalla. Silloin kortin koko säilyy, mutta näkyvä demosivu muuttuu.
+
+     Tehtävän "kortin koko ja skaalaus ennallaan" puoltaa vaihtoehtoa b tai c.
+4. **Toiminta.**
+   - Esittelyn aikana valittu välilehti seuraa näkyvää laskuria (vuorottelu jatkuu kuten nyt).
+   - Välilehden klikkaus on kävijän toiminto: esittely ja vuorottelu pysähtyvät (V4:n `kayttaja()`), ja valittu laskuri tulee näkyviin samalla valokeilasiirtymällä (`vaihda`).
+   - Kummankin laskurin valinnat säilyvät välilehteä vaihdettaessa.
+5. **Tekstit.** Välilehtien tekstit "Keittiö" ja "Autotalli" ovat tehtävänannosta. Muita uusia tekstejä ei lisätä, ja mahdolliset aria-nimet merkitään Jerrylle tarkistettaviksi.
+6. **Testaus toteutuksen jälkeen (kerran):**
+   - välilehden klikkaus, kosketus ja näppäimistö
+   - esittely pysähtyy
+   - valinnat säilyvät
+   - kortin mitat ennen ja jälkeen samat (vaihtoehto b tai c)
+   - puhelimella 390 px välilehdet mahtuvat, eikä vieritys esty
 
 ## Riskit
 
