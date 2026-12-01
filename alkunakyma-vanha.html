@@ -36,7 +36,6 @@ h1{margin-top:clamp(8px,1.8vh,18px);font-size:clamp(26px,min(4vw,8.6vh),62px);li
 .svc span{display:block;margin-top:10px;font-size:12.5px;font-weight:600;color:#55CBB2}
 @media (max-height:520px){.card em{display:none}.svc p{display:none}.svc article{padding-bottom:34px}}
 @media (max-width:760px){body{overflow:auto}.pg{height:auto;min-height:100vh}.nav{display:none}.hero{grid-template-columns:1fr;padding-top:28px;padding-bottom:28px}.card{justify-self:stretch;max-width:none}.svc{grid-template-columns:1fr;margin-bottom:0;padding-bottom:28px}.svc article{border-radius:14px;border-bottom:1px solid rgba(244,247,248,.09);padding-bottom:18px}.cta{flex-wrap:wrap}}
-/* Välähdykset */
 .gl{position:fixed;inset:0;pointer-events:none;opacity:0;mix-blend-mode:screen}
 body.g1 .pg{transform:translateX(-7px) skewX(-.6deg);filter:hue-rotate(28deg) saturate(1.6) contrast(1.15)}
 body.g1 .gl{opacity:1;background:linear-gradient(180deg,transparent 0 31%,rgba(85,203,178,.34) 31% 33.5%,transparent 33.5% 62%,rgba(244,247,248,.2) 62% 62.8%,transparent 62.8%)}
@@ -44,8 +43,6 @@ body.g2 .pg{transform:translateX(9px);filter:hue-rotate(-34deg) contrast(1.25) b
 body.g2 .gl{opacity:1;background:linear-gradient(180deg,transparent 0 44%,rgba(255,60,120,.26) 44% 52%,transparent 52% 78%,rgba(85,203,178,.28) 78% 79.4%,transparent 79.4%)}
 body.g3 .pg{transform:translate(-4px,2px) scale(1.006);filter:hue-rotate(14deg) contrast(1.35) brightness(1.3) saturate(1.8)}
 body.g3 .gl{opacity:1;background:repeating-linear-gradient(180deg,rgba(244,247,248,.07) 0 2px,transparent 2px 5px)}
-.proto{position:fixed;right:10px;bottom:10px;z-index:9;border:1px solid rgba(244,247,248,.25);background:rgba(8,14,22,.82);color:rgba(244,247,248,.8);font:500 11px "Schibsted Grotesk",sans-serif;padding:6px 10px;border-radius:8px;cursor:pointer}
-/* Vaalea värimaailma: eri kuin oikean sivun tumma petrooli */
 body{background:#F4F5F7;color:#0F1626}
 .pg{background:radial-gradient(80% 65% at 82% 0%,rgba(45,91,255,.13),transparent 60%),radial-gradient(55% 55% at 0% 100%,rgba(45,91,255,.07),transparent 70%),#F4F5F7}
 .hd{border-bottom-color:rgba(15,22,38,.08)}
@@ -70,8 +67,6 @@ body.g2 .pg{filter:hue-rotate(-50deg) contrast(1.2) saturate(1.6)}
 body.g2 .gl{background:linear-gradient(180deg,transparent 0 44%,rgba(255,40,110,.3) 44% 52%,transparent 52% 78%,rgba(45,91,255,.34) 78% 79.4%,transparent 79.4%)}
 body.g3 .pg{filter:invert(1) hue-rotate(180deg) contrast(1.1)}
 body.g3 .gl{mix-blend-mode:normal;background:repeating-linear-gradient(180deg,rgba(255,255,255,.06) 0 2px,transparent 2px 5px)}
-.proto{background:rgba(15,22,38,.86);color:#fff}
-/* Elävät painikkeet: reagoivat hiireen, mutta mikään ei johda mihinkään */
 a,.svc article{cursor:pointer}
 .btn{transition:transform .18s ease,box-shadow .18s ease,background-color .18s ease,border-color .18s ease}
 .btn:hover{transform:translateY(-2px)}
@@ -96,12 +91,9 @@ a,.svc article{cursor:pointer}
   .svc article{height:300px}
 }
 @media (min-width:761px) and (max-height:520px){.svc{height:clamp(70px,calc(8px + 20vh),96px)}}
-
-/* Hiirtä seuraava valo sivun taustalla */
 .spot{position:absolute;left:0;top:0;width:460px;height:460px;border-radius:50%;pointer-events:none;opacity:0;transition:opacity .35s ease;z-index:0;
   background:radial-gradient(closest-side,rgba(45,91,255,.20),rgba(45,91,255,.09) 45%,transparent 72%)}
-.hd,.hero,.svc{position:relative;z-index:1}
-</style></head><body>
+.hd,.hero,.svc{position:relative;z-index:1}</style></head><body>
 <div class="pg" id="pg">
   <div class="spot" id="spot"></div>
   <header class="hd">
@@ -140,37 +132,6 @@ a,.svc article{cursor:pointer}
   </section>
 </div>
 <div class="gl" id="gl"></div>
-<script>
-(function(){
-  var b=document.body, pg=document.getElementById('pg'), t=[], started=false;
-  // Välähdykset: käynnistyvät ensimmäisestä klikkauksesta tai viimeistään 5 s kuluttua
-  function glitch(delay){
-    if(started) return; started=true; t.forEach(clearTimeout); t=[];
-    [[0,'g1',90],[260,'g2',70],[650,'g3',220]].forEach(function(s){
-      t.push(setTimeout(function(){b.classList.add(s[1]);},delay+s[0]));
-      t.push(setTimeout(function(){b.classList.remove(s[1]);},delay+s[0]+s[2]));
-    });
-  }
-  function arm(){
-    t.forEach(clearTimeout); t=[]; started=false; b.classList.remove('g1','g2','g3');
-    t.push(setTimeout(function(){glitch(0);},5000));
-  }
-  document.addEventListener('click',function(e){
-    var a=e.target.closest('a'); if(a) e.preventDefault();
-    glitch(160);
-  });
-  addEventListener('keydown',function(e){if(e.key==='r'||e.key==='R')arm();});
-  arm();
-
-  // Hiirtä seuraava pehmeä valo
-  var sp=document.getElementById('spot');
-  if(sp && matchMedia('(pointer:fine)').matches){
-    var x=innerWidth*.6,y=innerHeight*.4,tx=x,ty=y,on=false;
-    addEventListener('mousemove',function(e){tx=e.clientX;ty=e.clientY;if(!on){on=true;x=tx;y=ty;sp.style.opacity=1;}});
-    document.addEventListener('mouseleave',function(){on=false;sp.style.opacity=0;});
-    (function loop(){x+=(tx-x)*.14;y+=(ty-y)*.14;sp.style.transform='translate3d('+(x-230)+'px,'+(y-230)+'px,0)';requestAnimationFrame(loop);})();
-  }
-})();
-</script>
+<script>(function(){var b=document.body,pg=document.getElementById("pg"),t=[],started=false;function glitch(delay){if(started)return;started=true;t.forEach(clearTimeout);t=[];[[0,"g1",90],[260,"g2",70],[650,"g3",220]].forEach(function(s){t.push(setTimeout(function(){b.classList.add(s[1])},delay+s[0]));t.push(setTimeout(function(){b.classList.remove(s[1])},delay+s[0]+s[2]))})}function arm(){t.forEach(clearTimeout);t=[];started=false;b.classList.remove("g1","g2","g3");t.push(setTimeout(function(){glitch(0)},5e3))}document.addEventListener("click",function(e){var a=e.target.closest("a");if(a)e.preventDefault();glitch(160)});arm();var sp=document.getElementById("spot");if(sp&&matchMedia("(pointer:fine)").matches){var x=innerWidth*.6,y=innerHeight*.4,tx=x,ty=y,on=false;addEventListener("mousemove",function(e){tx=e.clientX;ty=e.clientY;if(!on){on=true;x=tx;y=ty;sp.style.opacity=1}});document.addEventListener("mouseleave",function(){on=false;sp.style.opacity=0});(function loop(){x+=(tx-x)*.14;y+=(ty-y)*.14;sp.style.transform="translate3d("+(x-230)+"px,"+(y-230)+"px,0)";requestAnimationFrame(loop)})()}})();</script>
 
 </body></html>
