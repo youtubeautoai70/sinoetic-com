@@ -710,17 +710,6 @@ body::after{content:"";position:fixed;inset:0;z-index:60;pointer-events:none;opa
 .t-rivit dt,.t-rivit dd{margin:0}.t-rivit dd{font-weight:600;color:#1B2228;white-space:nowrap}
 .t-ala{display:flex;align-items:center;gap:6px;margin-top:10px;padding-top:9px;border-top:1px solid #ECEBE6;font-size:10.5px;color:#7A8389}
 .t-ala svg{width:12px;height:12px;flex:none}
-/* (2) Näin se etenee: elävä projekti */
-.pe-elava .p-tila{transition:color .5s ease,background-color .5s ease,box-shadow .5s ease}
-.pe-elava .p-tila>i{transition:background-color .5s ease}
-.pe-elava .p-nro{transition:color .5s ease}
-.pe-elava .pe-hiljaa{color:rgba(240,245,246,.34)!important;background:rgba(255,255,255,.02)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)!important}
-.pe-elava .pe-hiljaa>i{background:rgba(240,245,246,.22)!important;box-shadow:none!important;animation:none!important}
-.pe-elava li.pe-tuleva .p-nro{color:rgba(240,245,246,.3)}
-.pe-elava::after{opacity:0!important}
-.p-lista>.pe-v{position:absolute;left:27px;top:34px;width:5px;height:60px;border-radius:3px;background:linear-gradient(transparent,rgb(var(--ak)),transparent);filter:drop-shadow(0 0 6px rgb(var(--ak)));pointer-events:none;opacity:0;transform:translateY(var(--pe-y,0px));transition:transform 1s cubic-bezier(.45,0,.25,1),opacity .5s ease}
-.pe-elava.pe-valo>.pe-v{opacity:1}
-.pe-elava.pe-hyppy>.pe-v{transition:none}
 </style><style id="v17">
 /* ===== v17 (Kapteeni 25.11.2026): pienten tekstien fontti (puhelin ja tietokone) ja puhelinnäkymän parannus (alle 761 px).
    Ensinäkymään (.s-hero) ja yläpalkkiin (.s-yla) ei kosketa. ===== */
@@ -1591,88 +1580,56 @@ window.__DATA={KK:{"saareke-taso-kivi": "data:image/webp;base64,UklGRjIpAABXRUJQ
   koko();addEventListener("resize",function(){koko();wAseta(wi);});if(document.fonts&&document.fonts.ready)document.fonts.ready.then(koko);
 })();
 
-</script><script id="proto-pe">(function(){
+</script><script>
+/* ===== v13 Näin se etenee: projektikortti (WT-163 V2). Rakennetaan listasta #eteneminen .p-lista, joten vaiheiden tekstit ovat sivulla vain kerran.
+   - Vaihe 1 pysyy paikallaan, kunnes kortista näkyy vähintään 60 % (tai 60 % näkymän korkeudesta, jos kortti on näkymää korkeampi).
+   - Eteneminen ja edistymispalkki pysähtyvät, kun kortti poistuu näkyvistä tai välilehti piilotetaan, ja jatkuvat samasta kohdasta palatessa.
+   - Vaiheen kesto = 1,5 s + sanamäärä / 3 s (otsikko ja teksti), vähintään 5 s ja enintään 12 s; palkki täyttyy saman ajan.
+     Viimeisen vaiheen jälkeen tauko 2,5 s, sitten alusta.
+   - Vaiheita voi klikata (painikkeita: hiiri, kosketus ja näppäimistö). Liikettä vähentävällä asetuksella palkki ei liu'u, vaan täyttyy kerralla. ===== */
+(function(){
   var ol=document.querySelector("#eteneminen .p-lista");if(!ol)return;
+  var V=[].map.call(ol.querySelectorAll(":scope>li"),function(li){
+    return {ots:li.querySelector("h3").textContent.trim(),teksti:li.querySelector("p").textContent.trim(),tila:li.querySelector(".p-tila").textContent.trim()};});
+  if(!V.length)return;
+  function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e;}
+  var kortti=el("div","p-projekti"),yla=el("div","pp-yla"),nimi=el("div"),tila=el("span","pp-tila"),tilaT=el("span","pp-tila-t");
+  nimi.append(el("small",null,"Projekti"),el("b",null,"Yrityksesi uudet verkkosivut"));
+  tila.append(el("i"),tilaT);yla.append(nimi,tila);
+  var palkki=el("div","pp-palkki"),osat=V.map(function(x,i){
+    var b=el("button","pp-osa"),vv=el("span","pp-viiva");b.type="button";b.setAttribute("aria-label","Vaihe "+(i+1)+": "+x.ots);
+    vv.append(el("i"));b.append(vv,el("span","pp-nimi",x.ots));b.addEventListener("click",function(){valitse(i);});palkki.append(b);return b;});
+  var sis=el("div","pp-sisalto"),nro=el("p","pp-nro"),ots=el("h3","pp-ots"),teksti=el("p","pp-teksti");
+  sis.append(nro,ots,teksti);kortti.append(yla,palkki,sis);ol.after(kortti);
   var rm=matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var li=[].slice.call(ol.children),tila=li.map(function(l){return l.querySelector(".p-tila");}),palkki=tila[2]&&tila[2].querySelector("b i");
-  var T=[],kaynnissa=false,tayt=null;
-  function myoh(f,ms){T.push(setTimeout(f,ms));}
-  function yk(i){var n=li[i].querySelector(".p-nro"),o=ol.getBoundingClientRect(),r=n.getBoundingClientRect();return (r.top+r.height/2-o.top)-34-30;}
-  function valo(i){ol.style.setProperty("--pe-y",yk(i).toFixed(1)+"px");ol.classList.add("pe-valo");}
-  function alkuun(){ol.classList.add("pe-hyppy");ol.style.setProperty("--pe-y",(yk(0)-26).toFixed(1)+"px");void ol.offsetWidth;ol.classList.remove("pe-hyppy");}
-  function nollaa(){T.forEach(clearTimeout);T=[];if(tayt){tayt.cancel();tayt=null;}
-    ol.classList.remove("pe-valo");alkuun();
-    li.forEach(function(l){l.classList.add("pe-tuleva");});tila.forEach(function(t){if(t)t.classList.add("pe-hiljaa");});
-    if(palkki){palkki.style.animation="none";palkki.style.width="0%";}}
-  function pop(t){var d=t.querySelector("i");if(d&&d.animate)d.animate([{transform:"scale(.3)"},{transform:"scale(1.7)",offset:.5},{transform:"scale(1)"}],{duration:560,easing:"cubic-bezier(.2,.8,.2,1)"});}
-  function aktivoi(i){li[i].classList.remove("pe-tuleva");tila[i].classList.remove("pe-hiljaa");pop(tila[i]);}
-  function kierros(){
-    nollaa();kaynnissa=true;
-    myoh(function(){valo(0);},150);
-    myoh(function(){aktivoi(0);},700);
-    myoh(function(){valo(1);},1200);
-    myoh(function(){aktivoi(1);},2100);
-    myoh(function(){valo(2);},2600);
-    myoh(function(){aktivoi(2);if(palkki&&palkki.animate)tayt=palkki.animate([{width:"0%"},{width:"100%"}],{duration:3300,easing:"cubic-bezier(.45,0,.25,1)",fill:"forwards"});},3500);
-    myoh(function(){valo(3);},6200);
-    myoh(function(){aktivoi(3);},7100);
-    myoh(function(){ol.classList.remove("pe-valo");},10600);
-    myoh(kierros,12400);
+  function kesto(i){var n=(V[i].ots+" "+V[i].teksti).split(/\s+/).filter(Boolean).length;return Math.min(12000,Math.max(5000,1500+n/3*1000));}
+  var nyt=0,kulku=null,nakyy=false,vaihto=null;
+  function sisalto(i,heti){
+    function kirjoita(){nro.textContent="Vaihe "+(i+1)+" / "+V.length;ots.textContent=V[i].ots;teksti.textContent=V[i].teksti;tilaT.textContent=V[i].tila;sis.classList.remove("vaihtuu");}
+    clearTimeout(vaihto);if(heti||rm){kirjoita();return;}sis.classList.add("vaihtuu");vaihto=setTimeout(kirjoita,220);}
+  /* Yksi animaatio per vaihe: palkki täyttyy vaiheen keston aikana, ja viimeisellä vaiheella animaatio jatkuu 2,5 s täytenä.
+     Animaation pysäytys ja jatko hoitavat sekä palkin että vaiheen ajastuksen samasta kohdasta. */
+  function aloita(i,heti){
+    if(kulku){kulku.onfinish=null;kulku.cancel();kulku=null;}
+    nyt=i;
+    osat.forEach(function(o,n){o.classList.toggle("tehty",n<i);o.classList.toggle("nyt",n===i);
+      if(n===i)o.setAttribute("aria-current","step");else o.removeAttribute("aria-current");
+      o.querySelector(".pp-viiva i").style.width=n<i?"100%":"0";});
+    sisalto(i,heti);
+    var k=kesto(i),yht=k+(i===V.length-1?2500:0),viiva=osat[i].querySelector(".pp-viiva i");
+    kulku=viiva.animate(rm?[{width:"100%"},{width:"100%"}]:[{width:"0%",offset:0},{width:"100%",offset:k/yht},{width:"100%",offset:1}],
+      {duration:yht,easing:"linear",fill:"forwards"});
+    kulku.onfinish=function(){viiva.style.width="100%";aloita((i+1)%V.length);};
+    if(!nakyy||document.hidden)kulku.pause();
   }
-  if(/[?&]testi\b/.test(location.search))window.__peAlusta=function(){if(!rm)kierros();};
-  if(!rm&&"IntersectionObserver" in window){
-    ol.classList.add("pe-elava");var pv=document.createElement("i");pv.className="pe-v";pv.setAttribute("aria-hidden","true");ol.appendChild(pv);var pvl=function(){pv.style.left=getComputedStyle(ol,"::after").left;};pvl();addEventListener("resize",pvl);nollaa();
+  function valitse(i){aloita(i);}
+  function paivita(){if(!kulku)return;if(nakyy&&!document.hidden){if(kulku.playState!=="running")kulku.play();}else if(kulku.playState==="running")kulku.pause();}
+  aloita(0,true);
+  if("IntersectionObserver" in window){
+    var kynnys=[];for(var t=0;t<=20;t++)kynnys.push(t/20);
     new IntersectionObserver(function(es){es.forEach(function(e){
-      if(e.isIntersecting&&e.intersectionRatio>.35){if(!kaynnissa&&!document.hidden)kierros();}
-      else if(!e.isIntersecting||e.intersectionRatio<.1){if(kaynnissa){nollaa();kaynnissa=false;}}
-    });},{threshold:[0,.1,.35,.6]}).observe(ol);
-  }
-})();</script><script>
-{
-  const ol = document.querySelector('#eteneminen .p-lista');
-  if (ol) {
-    const v = [...ol.querySelectorAll(':scope > li')].map(li => ({ ots: li.querySelector('h3').textContent, teksti: li.querySelector('p').textContent, tila: li.querySelector('.p-tila').textContent.trim() }));
-    const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
-    const kortti = el('div', 'p-projekti');
-    const yla = el('div', 'pp-yla'); const nimi = el('div');
-    nimi.append(el('small', null, 'Projekti'), el('b', null, 'Yrityksesi uudet verkkosivut'));
-    const tila = el('span', 'pp-tila'); tila.append(el('i'), el('span', 'pp-tila-t'));
-    yla.append(nimi, tila);
-    const palkki = el('div', 'pp-palkki');
-    const osat = v.map((x, i) => { const b = el('button', 'pp-osa'); b.type = 'button'; const vv = el('span', 'pp-viiva'); vv.append(el('i')); b.append(vv, el('span', 'pp-nimi', x.ots)); b.addEventListener('click', () => nayta(i)); palkki.append(b); return b; });
-    const sis = el('div', 'pp-sisalto'); const nro = el('p', 'pp-nro'), ots = el('h3', 'pp-ots'), teksti = el('p', 'pp-teksti');
-    sis.append(nro, ots, teksti);
-    kortti.append(yla, palkki, sis);
-    ol.after(kortti);
-    const vahenna = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    /* Vaiheen kesto lukuajan mukaan: 1,5 s silmäily + noin 3 sanaa sekunnissa, vähintään 5 s ja enintään 12 s. */
-    const kesto = i => { const sanat = (v[i].ots + ' ' + v[i].teksti).trim().split(/\s+/).length; return Math.min(12000, Math.max(5000, 1500 + sanat / 3 * 1000)); };
-    let nyt = 0, ajastin = null, nakyy = false, alkanut = false;
-    function nayta(i) {
-      clearTimeout(ajastin); nyt = i;
-      const k = kesto(i);
-      osat.forEach((o, n) => {
-        o.classList.toggle('tehty', n < i); o.classList.toggle('nyt', n === i);
-        const t = o.querySelector('.pp-viiva i'); t.style.transition = 'none';
-        t.style.width = n < i ? '100%' : '0';
-        if (n === i && nakyy) { void t.offsetWidth; t.style.transition = vahenna ? 'none' : `width ${k}ms linear`; t.style.width = '100%'; }
-      });
-      sis.classList.add('vaihtuu');
-      setTimeout(() => {
-        nro.textContent = `Vaihe ${i + 1} / ${v.length}`; ots.textContent = v[i].ots; teksti.textContent = v[i].teksti;
-        tila.querySelector('.pp-tila-t').textContent = v[i].tila;
-        sis.classList.remove('vaihtuu');
-      }, vahenna ? 0 : 220);
-      if (nakyy) ajastin = setTimeout(() => nayta((i + 1) % v.length), k + (i === v.length - 1 ? 2500 : 0));
-    }
-    /* Alkutila: vaihe 1 näkyy paikallaan. Eteneminen alkaa vasta, kun kortista näkyy vähintään 60 %, ja pysähtyy, kun kortti poistuu näkyvistä. */
-    nro.textContent = `Vaihe 1 / ${v.length}`; ots.textContent = v[0].ots; teksti.textContent = v[0].teksti; tila.querySelector('.pp-tila-t').textContent = v[0].tila;
-    osat[0].classList.add('nyt');
-    new IntersectionObserver(es => es.forEach(e => {
-      const oli = nakyy; nakyy = e.isIntersecting && e.intersectionRatio >= 0.6;
-      if (nakyy && !oli) { alkanut = true; nayta(nyt); }
-      else if (!nakyy && oli) { clearTimeout(ajastin); }
-    }), { threshold: [0, 0.6, 1] }).observe(kortti);
-  }
-}
+      nakyy=e.isIntersecting&&(e.intersectionRatio>=.6||e.intersectionRect.height>=.6*innerHeight);paivita();});},{threshold:kynnys}).observe(kortti);
+  }else{nakyy=true;paivita();}
+  document.addEventListener("visibilitychange",paivita);
+})();
 </script></body></html>

@@ -8,7 +8,8 @@
 //     testiparametrien takana olevat vaihtoehtoversiot (EI_JULKAISTA alla).
 //  2. Testityökalut ja kehitysjäänteet poistetaan kokonaan (TESTITYOKALUT alla, jokainen kohta tarkistetaan tarkasti: rivit ja määrät):
 //     index.html: ?testi-tila, testipalkki, merkintä, toistohistoria, selaimeen tallentaminen ja testiajo (window.K3_TESTI).
-//     sivu.html: testikoukut ?testi ja ?lento, kuvakaappaustilojen CSS ja sisäiset tunnisteet (proto-lisat, proto-pe, v17).
+//     sivu.html: testikoukku ?lento, kuvakaappaustilojen CSS ja sisäiset tunnisteet (proto-lisat, v17). (v13: vanha ?testi-koukku ja proto-pe
+//     poistettiin lähteestä yhdessä Näin se etenee -listan vanhan logiikan kanssa.)
 //     alkunakyma-vanha.html: testinäppäin R ja käyttämättömän prototyyppinapin tyyli.
 //     Animaation testikoukut (?k3loppu, ?k3t, ?k3d, ?f, #kohtaus3, window.__k3, dataset.valmis) jäävät: tarkistustyökalut käyttävät niitä.
 //  3. Kaikista .html- ja .js-tiedostoista poistetaan HTML-, CSS- ja JS-kommentit:
@@ -81,11 +82,11 @@ const TESTITYOKALUT = {
   ],
   'sivu.html': [
     ['rivit', '  if(/[?&]lento\\b/.test(location.search))window.__lento=', '  if(/[?&]lento\\b/.test(location.search))window.__lento=', 1, null, 'JS: testikoukku ?lento (window.__lento)'],
-    ['rivit', '  if(/[?&]testi\\b/.test(location.search))window.__peAlusta=', '  if(/[?&]testi\\b/.test(location.search))window.__peAlusta=', 1, null, 'JS: testikoukku ?testi (window.__peAlusta)'],
     ['rivit', 'html.kaappaus,html.kaappaus body,html.kaappaus .ens{', 'html.kt .en-rae{', 3, null, 'CSS: kuvakaappaustilat html.kaappaus ja html.kt (mikään ei lisää luokkia)'],
     ['pala', '<style id="proto-lisat">', '<style>', 'HTML: tyylilohkon tunniste proto-lisat (ei viittauksia)'],
-    ['pala', '<script id="proto-pe">', '<script>', 'HTML: skriptin tunniste proto-pe (ei viittauksia)'],
     ['pala', '<style id="v17">', '<style>', 'HTML: tyylilohkon tunniste v17 (ei viittauksia)'],
+    ['pala', '<style id="v13">', '<style>', 'HTML: tyylilohkon tunniste v13 (ei viittauksia)'],
+    ['pala', '<style id="v13-ensinakyma">', '<style>', 'HTML: tyylilohkon tunniste v13-ensinakyma (ei viittauksia)'],
   ],
 };
 // Näitä ei saa jäädä index.html:ään testityökalujen poiston jälkeen.
@@ -110,7 +111,7 @@ function poistaTestityokalut(nimi, s) {
       rivit.splice(a[0], m); s = rivit.join('\n'); tehty.push(`${selite} (${m} riviä)`);
     }
   }
-  const kielletyt = nimi === 'index.html' ? EI_SAA_JAADA : nimi === 'sivu.html' ? ['__peAlusta', '__lento', 'kaappaus', 'html.kt ', 'proto-', 'id="v17"', 'localStorage', 'sessionStorage']
+  const kielletyt = nimi === 'index.html' ? EI_SAA_JAADA : nimi === 'sivu.html' ? ['__peAlusta', '__lento', 'kaappaus', 'html.kt ', 'proto-', 'id="v17"', 'id="v13', 'localStorage', 'sessionStorage']
     : nimi === 'alkunakyma-vanha.html' ? ['.proto{', "e.key==='r'", 'localStorage', 'sessionStorage'] : [];
   const jaljella = kielletyt.filter(t => s.includes(t));
   if (jaljella.length) throw new Error(`${nimi}: testi- tai kehitysjäänteitä jäi: ${jaljella.join(', ')}`);
