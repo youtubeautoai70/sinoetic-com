@@ -2,6 +2,44 @@
 
 Tähän kirjataan vain todennettu tila commit-tunnisteineen.
 
+## 1.12.2026 klo 13.52 – WT-164: julkaistun sivun siivous julkaistu (kommentit ja testityökalut pois)
+
+- Tehtävänanto: `_vertailu/julkaisu/CODE-TEHTAVA-siivous.md` (SOS WT-164). Kapteenin julkaisulupa saatiin 1.12. Ei generointeja, 0 krediittiä.
+- **Uusi lähdehaara `sivusto-lahde`** (`b1b15a8`, pohjana gh-pages `e0e2806`):
+  - Julkaistun sivuston lähde kommentteineen ja testityökaluineen. Index.html:n, alkusivun ja JS-tiedostojen kommentoitu lähde oli aiemmin vain gh-pagesissa.
+  - Samassa haarassa on julkaisun siivousskripti `tyokalut/julkaisu-siivous.mjs` (html-minifier-terser 7.2.0 MIT, terser 5.51.4 BSD-2, `mangle:false`, `compress:false`).
+  - Skripti ajetaan ennen jokaista julkaisua tyhjään kansioon. Rakennus toistuu tavu tavulta (`npm ci`).
+- Commitit (kaikki pushattu, ei squashia, rebasea eikä force pushia):
+  - `adcc29c` (haara `siivous`): siivottu julkaisuversio
+  - `dc54c19` (`gh-pages`): `merge --no-ff siivous`, push klo 13.52.04
+- **Mitä poistettiin:**
+  - 461 HTML-, CSS- ja JS-kommenttia: index.html 363, sivu.html 61, alkunakyma-vanha.html 6, geometria.js 21, purku.js 10.
+  - index.html: testipalkki, merkintä, toistohistoria, `?testi`-tila, kaikki localStorage-käyttö ja testiajo (`K3_TESTI`).
+  - sivu.html: `?testi`- ja `?lento`-koukut, kaappaustilojen CSS sekä tunnisteet `proto-lisat`, `proto-pe` ja `v17`.
+  - Alkusivu: R-näppäin ja `.proto`-tyylit.
+  - Julkaisusta 5 testiparametrien tiedostoa: `video-60-29.mp4`, `seuranta-60.json`, `seuranta-60-29.json`, `seuranta-sukellus.json` ja `seuranta-sukellus-23.json`. Tiedostoja on nyt 55 (ennen 60), ja koko 18,34 Mt (ennen 20,39 Mt).
+- **Todennettu ennen julkaisua** (siivous vs e0e2806):
+  - vertaa9 0 / 0 / 0 (1440x900, 1280x620, 1280x620@1,5), kolme toistoa molemmille versioille.
+  - herodpr ennen vs jälkeen: 0 eroavaa pikseliä kaikissa 8 koossa.
+  - DOM ja CSS ilman JavaScriptiä: erot vain poistetuissa testi- ja kehitysjäänteissä.
+  - Lomake 6/6, tietosuoja 44/44 riviä, koko sivu 11 koossa ilman virheitä, tekstit 48/48.
+  - robots.txt, sitemap.xml ja CNAME tavu tavulta ennallaan.
+- **Todennettu julkaisun jälkeen:**
+  - Rakennus `dc54c19` built, julki klo 13.52.35. Julkaistut 55 tiedostoa vastaavat repoa tavu tavulta, ja poistetut tiedostot vastaavat 404.
+  - Lähdekoodi: verkosta haetuissa index.html:ssä, sivu.html:ssä, alkusivussa, tietosuoja.html:ssä, geometria.js:ssä ja purku.js:ssä on 0 HTML-, CSS- ja JS-kommenttia. Sisäisiä merkintöjä, localStoragea ja `?testi`-tilaa ei ole.
+  - **Selain (GPU-Chrome):**
+    - 1440×900 ja 1280×620: animaatio valmis 17,6–17,7 s, ei testielementtejä.
+    - 390×844: sivu suoraan, theme-color ja tumma tausta paikallaan, lomake mailto `_top`.
+    - tietosuoja.html: 1440 ja 390 ilman sivuttaisvieritystä. Alatunnisteen linkki avaa sen uuteen välilehteen.
+    - Tallennus 0, ulkoiset pyynnöt 0, virheet 0.
+- Löydös, ei korjattu: varamoottori (selaimet ilman WebCodecsia) lataa `video-60.mp4`:n (298 kuvaa), mutta ratatiedostossa `seuranta-60-29t.json` on 175 kuvaa. Vika on vanha.
+- **Julkaisutapa jatkossa:**
+  1. muutos `sivusto-lahde`-haaraan (sivu.html myös `sivu-v16`:een)
+  2. `node tyokalut/julkaisu-siivous.mjs .. <tyhjä kansio>`
+  3. tulos julkaisuhaaraan `origin/gh-pages`:n päälle
+  4. `merge --no-ff` gh-pagesiin
+- Raportti: `_vertailu/siivous/RAPORTTI-siivous.md` (ei repossa).
+
 ## 26.11.2026 klo 08.46 – sivu.html robots = noindex, indexifembedded, julkaistu
 
 - Tehtävänanto: Perämiehen "sivu.html:n sisältö Googlen indeksoitavaksi kehyksen kautta (yksi rivi)". Ulkoasuun ei koskettu. Ei generointeja, 0 krediittiä.
