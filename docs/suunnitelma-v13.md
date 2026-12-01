@@ -88,6 +88,29 @@ Ei toteutettu. Toteutus alkaa vasta, kun Kapteeni on vastannut kysymyksiin 1 ja 
    - kortin mitat ennen ja jälkeen samat (vaihtoehto b tai c)
    - puhelimella 390 px välilehdet mahtuvat, eikä vieritys esty
 
+## Jatko V6–V10 (1.12.2026, toteutettu)
+
+Tehtävänanto: `_vertailu/v13/CODE-TEHTAVA-v13-jatko` (Perämies 1.12.). Yllä oleva V5-suunnitelma (välilehdet osoiterivillä) korvautui Kapteenin hyväksymällä prototyypillä v3.
+
+- **V6:** `tila-v13` yhdistetty haaraan `landing-v1` (`--no-ff`).
+- **V7, laskuri:**
+  - Automaattinen esittely on poistettu kokonaan (käsikirjoitukset, osoitin, ilmoitus, vuorottelu ja irtoava tarjouskortti).
+  - Vihje "Kokeile itse" on kuvan keskellä (`.lk-vihje`).
+  - Napit Keittiö / Autotalli ovat kortin otsikkorivillä laskurin ulkopuolella (`.b-otsrivi`, `.b-valinta`).
+  - Tarjousnappi avaa myyjän näkymän (`.lk-myyja`), jonka tiedot tulevat laskurin tilasta.
+  - Työtason lähikuva (`.lk-lahi`) ladataan vasta Työtaso-vaiheessa.
+- **V8, tekstit:** ylämerkki, pääotsikko, alateksti, Palvelut-otsikko ja title. Verkkosivut-kortin pikkusivu samoilla teksteillä. index.html:stä vain title.
+- **V9, kuvat:** sivun 59 base64-kuvaa ovat tiedostoina kansiossa `kuvat/` (fontit jäävät sivun sisään).
+  - Sointi One: `loading="lazy"`.
+  - Laskuri: perustilan kuvat, kun kortti on noin 600 px:n päässä näkyvästä alueesta; muut tyhjäkäynnillä tai ensimmäisestä kosketuksesta; tallin naapuriyhdistelmät Autotalli-napista.
+  - Vanha kuva pysyy, kunnes uusi on ladattu ja purettu (`LkValmiit`).
+  - Tallille kuva jokaiselle 36 yhdistelmälle (avoin kysymys 1).
+- **V10, tekstiosio hakuroboteille (WT-165):**
+  - Lähteen index.html:ssä on tyhjä `<main id="teksti"></main>`. Julkaisuskripti `tyokalut/julkaisu-siivous.mjs` täyttää sen sivu.html:stä ja pysähtyy, jos teksti ei täsmää.
+  - Generointi on siivousskriptin laajennus eikä erillinen vaihe, koska julkaisu on jo yksi komento, skripti käsittelee molemmat tiedostot ja täsmäystarkistus voidaan tehdä valmiista tiedostoista samassa ajossa.
+  - JSON-LD (WebSite ja Organization) on index.html:ssä, ja skripti tarkistaa sähköpostin ja puhelimen sivua vasten.
+  - Sitemapin `lastmod` tulee lähteen viimeisimmästä git-commitista.
+
 ## Riskit
 
 - **Intro-animaatio (lukittu, index.html ja k3/):**

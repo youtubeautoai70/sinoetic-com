@@ -1,55 +1,35 @@
-# Avoimet kysymykset – sinoetic.com v13 (SOS WT-163)
+# Avoimet kysymykset – sinoetic.com v13 (SOS WT-163 ja WT-165)
 
-Kirjattu 1.12.2026, haara `v13-ulkoasu`. Vastaukset antaa Kapteeni, ellei toisin mainita. Code ei ole arvannut näitä: kohdissa, joissa työ piti tehdä, on käytetty alla kerrottua oletusta.
+Päivitetty 1.12.2026 välitavoitteiden V6–V10 jälkeen, haara `v13-ulkoasu`. Vastaukset antaa Kapteeni, ellei toisin mainita. Code ei ole arvannut näitä: kohdissa, joissa työ piti tehdä, on käytetty alla kerrottua oletusta, ja se on helppo perua.
 
-## V5 – tallilaskuri välilehdeksi
+## Avoimet
 
-1. **Tallilaskurin pohja ja tunnistettavuus.** Sivulla on jo tallilaskuri:
-   - `LkTalli`, "Talliyritys", `demo.sinoetic.com/tallilaskuri`
-   - katto × verhous × sävy, 9 × 6,5 m, pohjahinta 14 900 €
-   - se vuorottelee keittiölaskurin kanssa
+1. **Tallin kuvat: 27 uutta samasta kuvasarjasta (tehty oletuksella, vahvista).**
+   - Sivulla oli kuva vain 9 talliyhdistelmälle 36:sta (katto × verhous × sävy), koska vanha automaattinen esittely kävi läpi vain ne. Kun kävijä valitsee itse, 27 yhdistelmää olisi näyttänyt rikkinäisen kuvan.
+   - V9 lisäsi puuttuvat 27 kuvaa samasta sarjasta, josta nykyiset 9 on tehty (`sinoetic-demotehdas`, haara `nappara-valitsin-kuvat`, `valitsin/dist/kuvat/esimerkki/kokonaiset/<yhdistelmä>-1600.webp`, pienennetty kokoon 1440 × 804 kuten nykyiset).
+   - Vahvistettava: saako sarjan loput kuvat olla sinoetic.comissa (tunnistettavuus, Jerryn repo)? Jos ei, vaihtoehto on rajata tallin valinnat tai tehdä uudet kuvat.
+   - Peruminen: poista tiedostot `kuvat/talli-*.webp`, joita ei ollut commitissa `794e9da`, ja niiden rivit `window.__DATA.TK`:sta.
+2. **Intro uusilla teksteillä ja v13-ulkoasulla (vain selvitys tehty, index.html:n animaatioon ei koskettu).**
+   - Intro näyttää yhä lauseen "Jos sen voi kuvitella, sen voi rakentaa." läppärin yllä, ja lause siirtyy sukelluksessa sivun otsikon paikalle. Sukelluksen lopussa se vaihtuu sivun uuteen otsikkoon "Kotisivut ja konfiguraattorit yrityksille." (vaihto näkyy noin 4,7–4,9 s kohdalla).
+   - Lisäksi ennallaan: valkoinen reunus ja tähtipöly sukelluksessa (v13-ulkoasu).
+   - Päätettävä: mihin intro sovitetaan. Vaihtoehdot ja työmääräarvio ovat raportissa `_vertailu/v13/RAPORTTI-v13-jatko.md`.
+3. **Pääotsikko puhelimella kolmella rivillä.** Tietokoneella ja tabletilla rivit ovat "Kotisivut ja konfiguraattorit" / "yrityksille.". Alle noin 430 px:n leveydellä ensimmäinen rivi ei mahdu (fontti 28–30 px), joten rivit ovat "Kotisivut ja" / "konfiguraattorit" / "yrityksille.". Sana ei katkea eikä mikään vuoda yli. Hyväksytäänkö, vai pienennetäänkö puhelimen otsikkoa?
+4. **Vihje "Kokeile itse" pienessä laskurissa (oletus).** Puhelimella laskuri skaalataan kokonaisena noin kolmasosaan, jolloin 34 px:n piste olisi 11 px ja teksti 6 px. Vihje suurenee siksi pienessä laskurissa niin, että piste on ruudulla noin 21 px ja teksti noin 10 px. Tietokoneella koko on prototyypin mukainen. Lisäksi vihje häviää painalluksesta (click) eikä kosketuksen alusta, jotta sivun vieritys sormella laskurin päältä ei poista sitä. Peruminen: yksi CSS-arvo (`.lk-vihje`, `scale(...)`).
+5. **Tekstit, joita ei tässä muutettu (käydään läpi myöhemmin).** Vanhaa sanastoa on yhä: kuvausteksti (meta description), Palvelut-osion kuvausteksti, korttien tunnisteet ja tekstit, lomakkeen vaihtoehdot, alatunnisteen rivi "Verkkosivut ja tekoälyratkaisut yrityksille." ja alatunnisteen linkit sekä laskurin sisäinen merkintä "Hintalaskuri · Sinoetic". Etusivun tekstiosio (V10) generoidaan sivusta, joten se päivittyy itsestään, kun tekstit vaihdetaan.
+6. **Puhelimen selainpalkin väri.** `theme-color` on #04070A (tumma), mutta sivu on valkoinen ja ensinäkymä tumma kortti. Pidetäänkö tumma palkki, vai vaihdetaanko valkoiseksi?
+7. **Projektikortti pysähtyy alle 60 %:ssa.** Näin se etenee -kortti etenee vain, kun siitä näkyy vähintään 60 %. Onko pysähtyminen jo alle 60 %:ssa toivottu?
+8. **Ilman JavaScriptiä sivu.html:n Näin se etenee -lista on piilossa.** Etusivulla tämä ei enää haittaa, koska kävijä ilman JavaScriptiä näkee tekstisivun (V10). Jos sivu.html avataan suoraan ilman JavaScriptiä, listaa ei näy. Hyväksytäänkö?
+9. **Yhtiötiedot (WT-161).** JSON-LD:ssä ei ole `legalName`-, `vatID`-, `address`- eikä `logo`-kenttää. Etusivun tekstiosiossa näkyy alatunnisteen rivi sellaisenaan ("© 2026 Sinoetic · Arvilommi Group, Y-tunnus 3630340-9"), koska osio generoidaan sivusta. Se vaihtuu, kun alatunniste vaihdetaan.
 
-   Kysymykset:
-   - Onko tämä "Näppärän tallidemo", jota tehtävä tarkoittaa, vai tuleeko uusi pohja? Jos uusi, mistä?
-   - Kuka tarkistaa, ettei yritys ole tunnistettavissa (nimi, mallit, hinnat ja mitat, kuvien ympäristö, kuvien metatiedot)?
+## Ratkaistut (Kapteeni 1.12.2026)
 
-   Kuva: `_vertailu/v13/kuvat/v5-tallidemo-nykyinen-1280x600at1.5.png`.
-2. **Välilehtien paikka.** Vaihtoehdot ovat suunnitelmassa (`docs/suunnitelma-v13.md`, V5):
-   - (a) kortin tekstin alla, jolloin kortti kasvaa noin 40 px
-   - (b) selainkehyksen osoiterivin kohdalla
-   - (c) demosivun ylävalikon paikalla
-
-   Ehdotus: b, koska kortin koko säilyy.
-
-## V3 – Sointi One
-
-3. **Mitä "alkuosa" tarkoittaa?** Toteutuksessa ensimmäinen liike (kuulokkeiden lento) alkaa 1,5 s siitä, kun puhelin tulee näkyviin (ennen 2,2 s). Ensimmäinen napautus tulee lennon jälkeen, 6,9 s kohdalla (ennen 7,5 s), koska lento kestää noin 4 s, eikä lentoa muutettu. Jos alkuosalla tarkoitetaan aikaa ensimmäiseen napautukseen, lentoa pitää lyhentää tai siirtää. Kumpi tulkinta on oikea?
-
-## V4 – hintalaskuri
-
-4. **Mitä "Pyydä tarjous tästä keittiöstä/tallista" tekee kävijälle?** Esittelyssä nappi näyttää "Tarjouspyyntö lähetetty", mikä olisi kävijälle harhaanjohtava. Nyt nappi ei ole kävijälle painettava. Vaihtoehdot:
-   - pysyy ennallaan
-   - vie Yhteys-osioon
-   - näyttää tekstin, että kyseessä on esimerkki (teksti Jerryltä)
-
-## V1 – ulkoasu ja intro
-
-5. **Intro-animaation vaikutus** (index.html on lukittu, eikä sitä muutettu). Sukelluksen aikana:
-   - kannettavan ruudulla näkyy uusi v13-sivu valkoisella reunuksella (ensinäkymä on kortti reunavälin kanssa)
-   - kohtauksen oma tähtipöly näkyy ja häviää lopussa, koska sivulla ei enää ole tähtiä
-   - kohtauksen otsikko on pienempi (seuraa sivua)
-
-   Pienin ehdotettu muutos: hyväksytään sellaisenaan, tai index.html:n TILA-tyyliin yksi sääntö, joka tekee ensinäkymästä kohtauksen ajaksi täysleveän (esim. `html.k3 .s-hero{margin:0;border-radius:0;height:100svh}`). Silloin lopussa voi näkyä nykäys korttimuotoon. Lisäksi voidaan piilottaa kohtauksen tähtipöly ja kuvata k3-palat uudelleen. Mikä valitaan?
-6. **Puhelimen selainpalkin väri.** `theme-color` on #04070A (tumma), mutta sivu on nyt valkoinen ja ensinäkymä tumma kortti. Pidetäänkö tumma palkki, vai vaihdetaanko valkoiseksi?
-
-## V2 – projektikortti
-
-7. **60 %:n ehto pysäyttää myös.** Kortti etenee vain, kun siitä näkyy vähintään 60 % (tai 60 % näkymän korkeudesta), ja pysähtyy alle sen. Onko pysähtyminen jo alle 60 %:ssa toivottu, vai pitäisikö pysähtyä vasta, kun kortti on kokonaan poissa näkyvistä?
-8. **Jerry tarkistaa projektikortin tekstit:**
-   - "Projekti"
-   - "Yrityksesi uudet verkkosivut"
-   - "Vaihe x / 4"
-   - vaihepainikkeiden aria-nimet "Vaihe n: …" (n = vaiheen numero, perässä vaiheen otsikko)
-
-   Ne on otettu prototyypistä, eikä niitä ole tehtävänannossa.
-9. **Jos JavaScript ei toimi,** Näin se etenee -listaa ei näy, koska prototyypin tyyli piilottaa listan ja kortti rakennetaan skriptillä. Hyväksytäänkö, vai näytetäänkö lista ilman skriptiä?
+- Tallilaskurin pohja: sivulla jo oleva Talliyritys-laskuri, luvut 9 × 6,5 m ja 14 900 € jäävät.
+- Napit Keittiö / Autotalli: laskurin ulkopuolelle kortin otsikkoriville (prototyyppi v3), ei osoiteriville.
+- Tarjousnappi: avaa myyjän näkymän (prototyyppi v3), ei yhteydenottolomaketta.
+- Kuvake: iso piste kuvan keskellä ja teksti "Kokeile itse" (prototyyppi v3).
+- Työtason lähikuva: K1-prototyypin mukaan, kuvat erillisinä tiedostoina. Kapteeni katsoo valmiista haarasta.
+- Puhelin: laskuri skaalataan kokonaisena kuten ennen.
+- Sointi One: automaattinen esittely jäi V3:n ajoituksiin (ensimmäinen liike 1,5 s), ei uutta päätöstä.
+- Tekstit: Kapteenin valitsemat viisi kohtaa (V8). Erillistä Jerryn kierrosta ei tarvita tässä tehtävässä.
+- `tila-v13` yhdistetty haaraan `landing-v1` (`9ecec3f`).
+- WT-165: tekstiosio etusivulle, kävijä ilman JavaScriptiä saa nähdä tekstisivun, lukittua index.html:ää sai muuttaa nimetyillä riveillä.
