@@ -8,8 +8,8 @@
 //     testiparametrien takana olevat vaihtoehtoversiot (EI_JULKAISTA alla).
 //  2. Testityökalut ja kehitysjäänteet poistetaan kokonaan (TESTITYOKALUT alla, jokainen kohta tarkistetaan tarkasti: rivit ja määrät):
 //     index.html: ?testi-tila, testipalkki, merkintä, toistohistoria, selaimeen tallentaminen ja testiajo (window.K3_TESTI).
-//     sivu.html: testikoukku ?lento, kuvakaappaustilojen CSS ja sisäiset tunnisteet (proto-lisat, v17). (v13: vanha ?testi-koukku ja proto-pe
-//     poistettiin lähteestä yhdessä Näin se etenee -listan vanhan logiikan kanssa.)
+//     sivu.html: testikoukku ?lento, kuvakaappaustilojen CSS ja sisäiset tunnisteet (v17, v13). (v13: vanha ?testi-koukku ja proto-pe poistettiin
+//     lähteestä Näin se etenee -listan vanhan logiikan mukana ja proto-lisat laskurin automaattisen esittelyn mukana.)
 //     alkunakyma-vanha.html: testinäppäin R ja käyttämättömän prototyyppinapin tyyli.
 //     Animaation testikoukut (?k3loppu, ?k3t, ?k3d, ?f, #kohtaus3, window.__k3, dataset.valmis) jäävät: tarkistustyökalut käyttävät niitä.
 //  3. Kaikista .html- ja .js-tiedostoista poistetaan HTML-, CSS- ja JS-kommentit:
@@ -83,7 +83,6 @@ const TESTITYOKALUT = {
   'sivu.html': [
     ['rivit', '  if(/[?&]lento\\b/.test(location.search))window.__lento=', '  if(/[?&]lento\\b/.test(location.search))window.__lento=', 1, null, 'JS: testikoukku ?lento (window.__lento)'],
     ['rivit', 'html.kaappaus,html.kaappaus body,html.kaappaus .ens{', 'html.kt .en-rae{', 3, null, 'CSS: kuvakaappaustilat html.kaappaus ja html.kt (mikään ei lisää luokkia)'],
-    ['pala', '<style id="proto-lisat">', '<style>', 'HTML: tyylilohkon tunniste proto-lisat (ei viittauksia)'],
     ['pala', '<style id="v17">', '<style>', 'HTML: tyylilohkon tunniste v17 (ei viittauksia)'],
     ['pala', '<style id="v13">', '<style>', 'HTML: tyylilohkon tunniste v13 (ei viittauksia)'],
     ['pala', '<style id="v13-ensinakyma">', '<style>', 'HTML: tyylilohkon tunniste v13-ensinakyma (ei viittauksia)'],
