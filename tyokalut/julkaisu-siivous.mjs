@@ -227,8 +227,8 @@ function etsi(juuri, valitsin) {                                     // j채lkel�
   }
   return joukko;
 }
-// Mit채 osioon EI oteta: demot, lomake, napit, koristenumerot ja tilamerkit sek채 ruudunlukijalta piilotetut osat.
-const EI_OSIOON = ['b-alue', 'b-esim', 'b-valinta', 'w-koot', 's-nappi', 'p-nro', 'p-tila', 's-vieritys', 'a-iso'];
+// Mit채 osioon EI oteta: demot, lomake, napit ja koristenumerot sek채 ruudunlukijalta piilotetut osat.
+const EI_OSIOON = ['b-alue', 'b-esim', 'b-valinta', 'w-koot', 's-nappi', 'p-nro', 's-vieritys', 'a-iso'];
 function ohitetaan(n) {
   if (!n.tag) return false;
   if (['svg', 'canvas', 'form', 'script', 'style'].includes(n.tag) || n.attr['aria-hidden'] === 'true') return true;

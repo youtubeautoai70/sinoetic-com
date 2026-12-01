@@ -613,28 +613,64 @@ body::after{content:"";position:fixed;inset:0;z-index:60;pointer-events:none;opa
 .w-koot span.on{color:#061016;background:rgb(var(--ak))}
 .w-koot b{margin-left:auto;font-weight:500;color:rgba(240,245,246,.45);font-variant-numeric:tabular-nums}
 
-/* ---------- prosessi ---------- */
-.p-ruudukko{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(30px,6vw,110px);align-items:start}
-.p-vasen{position:sticky;top:clamp(110px,18vh,170px)}
-.p-vasen .s-sivu{margin:22px 0 30px}
-.p-lista{position:relative;list-style:none;margin:0;padding:0;counter-reset:p}
-.p-lista::before{content:"";position:absolute;left:29px;top:34px;bottom:34px;width:1px;background:linear-gradient(rgb(var(--ak)/.45),rgb(var(--ak)/.12))}
-.p-lista::after{content:"";position:absolute;left:27px;top:34px;width:5px;height:60px;border-radius:3px;background:linear-gradient(transparent,rgb(var(--ak)),transparent);filter:drop-shadow(0 0 6px rgb(var(--ak)));animation:p-kulku 6s cubic-bezier(.45,0,.55,1) infinite}
-@keyframes p-kulku{0%{transform:translateY(-20px);opacity:0}10%{opacity:1}90%{opacity:1}100%{transform:translateY(calc(var(--pk,420px) - 40px));opacity:0}}
-.p-lista li{position:relative;display:grid;grid-template-columns:60px minmax(0,1fr) auto;gap:clamp(18px,2vw,30px);align-items:center;padding:clamp(22px,3.4vh,34px) clamp(18px,2vw,28px) clamp(22px,3.4vh,34px) 0;border-bottom:1px solid var(--viiva)}
-.p-lista li:first-child{border-top:1px solid var(--viiva)}
-.p-nro{position:relative;z-index:1;display:grid;place-items:center;width:60px;height:60px;border-radius:18px;background:#0B1318;box-shadow:inset 0 0 0 1px rgba(255,255,255,.09),0 0 0 6px #060B0F;font-family:var(--mono);font-size:14px;color:rgb(var(--ak))}
-.p-teksti h3{margin:0;font-size:clamp(20px,1.8vw,26px);font-weight:600;letter-spacing:-.03em}
-.p-teksti p{margin:6px 0 0;font-size:15px;line-height:1.55;color:var(--hil)}
-.p-tila{display:inline-flex;align-items:center;gap:8px;height:30px;padding:0 12px;border-radius:999px;background:rgba(255,255,255,.035);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);font-family:var(--mono);font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:rgba(240,245,246,.6);white-space:nowrap}
-.p-tila>i{width:6px;height:6px;border-radius:50%;background:rgba(240,245,246,.4)}
-.p-tila-ok{color:rgb(var(--ak));box-shadow:inset 0 0 0 1px rgb(var(--ak)/.3);background:rgb(var(--ak)/.07)}
-.p-tila-ok>i{background:rgb(var(--ak))}
-.p-tila-pal b{position:relative;width:34px;height:4px;border-radius:2px;background:rgba(255,255,255,.1);overflow:hidden}
-.p-tila-pal b i{position:absolute;left:0;top:0;bottom:0;width:40%;border-radius:2px;background:rgb(var(--ak));animation:p-pal 3.2s ease-in-out infinite}
-@keyframes p-pal{0%{width:8%}70%{width:100%}100%{width:100%}}
-.p-tila-live>i{background:#4ADE80;box-shadow:0 0 0 0 rgba(74,222,128,.6);animation:p-live 2s ease-out infinite}
-@keyframes p-live{0%{box-shadow:0 0 0 0 rgba(74,222,128,.55)}100%{box-shadow:0 0 0 8px rgba(74,222,128,0)}}
+/* ---------- Näin se etenee ---------- */
+.p-ruudukko{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--gap)}
+/* otsikkokortti koko leveydellä: vasemmalla tunniste ja otsikko, oikealla kuvaus, nappi ja huomautus */
+.p-vasen{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);column-gap:clamp(30px,5vw,80px);align-items:start;padding:clamp(26px,3vw,44px);background:var(--kortti);border-radius:var(--kulma);box-shadow:var(--varjo)}
+.p-vasen .s-luku{grid-column:1;grid-row:1}
+.p-vasen .s-h2{grid-column:1;grid-row:2/span 3}
+.p-vasen .s-sivu{grid-column:2;grid-row:1/span 2;margin:0 0 22px}
+.p-vasen .s-nappi{grid-column:2;grid-row:3;justify-self:start}
+.p-vasen .p-huom{grid-column:2;grid-row:4}
+/* vaiheet: yksi leveä kortti ja neljä paneelia. Lista on sivun HTML:ssä, ja ilman JavaScriptiä kaikki vaiheet näkyvät auki.
+   Skripti lisää luokan .elava: yksi paneeli kerrallaan on auki (.nyt), ja jo käydyt on merkitty (.tehty). */
+.p-lista{list-style:none;margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding:clamp(12px,1.2vw,16px);background:var(--kortti);border-radius:var(--kulma);box-shadow:var(--varjo);color:#F2F6F5}
+.p-lista li{position:relative;min-width:0;display:flex;flex-direction:column;justify-content:space-between;gap:clamp(22px,3vh,34px);padding:clamp(18px,1.9vw,28px);border-radius:calc(var(--kulma) - 10px);background:rgba(255,255,255,.035);box-shadow:inset 0 0 0 1px rgba(255,255,255,.07);overflow:hidden}
+.p-nro{display:block;font-size:clamp(70px,7.6vw,112px);font-weight:600;line-height:.8;letter-spacing:-.06em;font-variant-numeric:tabular-nums;color:transparent;-webkit-text-stroke:1.5px rgba(240,245,246,.34);transition:color .5s,-webkit-text-stroke-color .5s}
+.p-lista li.tehty .p-nro{-webkit-text-stroke-color:rgb(var(--ak)/.75)}
+.p-lista li.nyt .p-nro{color:rgb(var(--ak));-webkit-text-stroke-color:rgb(var(--ak))}
+.p-teksti{min-width:0}
+.p-teksti h3{margin:0;font-size:clamp(15px,1.25vw,18px);font-weight:600;letter-spacing:-.02em;line-height:1.25;color:rgba(242,246,245,.82)}
+.p-teksti button{all:unset;display:block;width:100%}
+.p-teksti button:focus-visible{outline:2px solid rgb(var(--ak));outline-offset:4px;border-radius:4px}
+.p-teksti p{margin:12px 0 0;font-size:clamp(14.5px,1.15vw,16px);line-height:1.55;color:rgba(240,245,246,.74)}
+.p-palkki{display:none}
+.p-lista.elava{display:flex;height:clamp(300px,27vw,340px)}
+.p-lista.elava li{flex:1 1 0;cursor:pointer;transition:flex-grow .75s cubic-bezier(.65,0,.25,1),background .5s,box-shadow .5s}
+.p-lista.elava li:hover{background:rgba(255,255,255,.055)}
+.p-lista.elava li.nyt{flex-grow:3.6;background:rgba(255,255,255,.065);box-shadow:inset 0 0 0 1px rgb(var(--ak)/.35);cursor:default}
+/* tekstien leveys on kiinteä siirtymän ajan, jotta rivitys ei muutu paneelin levetessä tai kaventuessa (--p-kapea ja --p-levea = suljetun ja avoimen paneelin sisäleveys, skripti mittaa) */
+.p-lista.elava h3{width:var(--p-kapea,auto)}
+.p-lista.elava li.nyt h3{width:min(clamp(260px,34vw,470px),var(--p-levea,470px));font-size:clamp(22px,2.1vw,30px);letter-spacing:-.03em;line-height:1.12;color:#F2F6F5;animation:p-esiin .5s .15s both}
+.p-lista.elava p{display:none;width:min(clamp(260px,34vw,470px),var(--p-levea,470px))}
+.p-lista.elava li.nyt p{display:block;animation:p-esiin .6s .3s both}
+@keyframes p-esiin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.p-lista.elava .p-palkki{display:block;position:absolute;left:0;right:0;bottom:0;height:4px}
+.p-palkki i{position:absolute;inset:0;background:rgb(var(--ak));transform:scaleX(0);transform-origin:0 50%}
+@media (max-width:980px){
+  .p-vasen{display:flex;flex-direction:column}
+  .p-vasen .s-sivu{margin:22px 0 30px}
+  .p-vasen .s-nappi{align-self:flex-start}
+  .p-lista{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .p-lista.elava li{padding-left:14px;padding-right:14px}
+  .p-lista.elava h3{font-size:14px}
+}
+/* puhelin: paneelit allekkain; auki oleva on yhtä korkea joka vaiheessa (--p-auki, skripti mittaa), jottei sivu liiku vaiheen vaihtuessa */
+@media (max-width:760px){
+  .p-vasen .s-nappi{width:100%}
+  .p-lista{grid-template-columns:minmax(0,1fr)}
+  .p-nro{font-size:44px}
+  .p-lista.elava{flex-direction:column;height:auto}
+  .p-lista.elava li{flex:none;flex-direction:row;align-items:center;justify-content:flex-start;gap:16px;padding:16px 18px}
+  .p-lista.elava li.nyt{flex-direction:column;align-items:flex-start;gap:14px;min-height:var(--p-auki,0);padding:20px 18px 24px}
+  .p-lista.elava li.nyt .p-nro{font-size:64px}
+  .p-lista.elava h3,.p-lista.elava li.nyt h3,.p-lista.elava p{width:auto}
+}
+@media (prefers-reduced-motion:reduce){
+  .p-nro,.p-lista.elava li{transition:none}
+  .p-lista.elava li.nyt h3,.p-lista.elava li.nyt p{animation:none}
+  .p-lista.elava .p-palkki{display:none}
+}
 
 /* ---------- yhteys ---------- */
 .s-yht .s-kehys{padding-bottom:clamp(70px,11vh,120px)}
@@ -697,11 +733,11 @@ body::after{content:"";position:fixed;inset:0;z-index:60;pointer-events:none;opa
 .a-yt{white-space:nowrap}
 .a-ala a{transition:color .25s}.a-ala a:hover{color:#fff}
 
-@media(max-width:980px){.s-otsikko,.p-ruudukko,.y-kortti{grid-template-columns:1fr}.p-vasen{position:static}.b-a,.b-b,.b-c,.b-d{grid-column:1/-1}.b-b,.b-c{height:min(640px,150vw)}.b-d{height:clamp(480px,110vw,600px)}.s-nav{display:none}.s-yla{grid-template-columns:1fr auto}}
+@media(max-width:980px){.s-otsikko,.y-kortti{grid-template-columns:1fr}.b-a,.b-b,.b-c,.b-d{grid-column:1/-1}.b-b,.b-c{height:min(640px,150vw)}.b-d{height:clamp(480px,110vw,600px)}.s-nav{display:none}.s-yla{grid-template-columns:1fr auto}}
 /* v15: korttien korkeus kasvaa otsakkeen verran, jotta demot pysyvät v14:n kokoisina (ks. myös .b-c,.b-d yllä) */
 @media(max-width:980px){.b-b{height:min(640px,150vw + 45px)}.b-c{height:min(685px,150vw + 68px)}.b-d{height:clamp(548px,110vw + 22px,622px)}}
-@media(max-width:620px){.s-kicker{font-size:9.5px;letter-spacing:.02em;padding:6px 11px 6px 10px;gap:8px}.y-rivi{grid-template-columns:1fr}.p-lista li{grid-template-columns:48px 1fr}.p-tila{grid-column:2;justify-self:start}.p-nro{width:48px;height:48px;border-radius:14px}.p-lista::before{left:23.5px}.p-lista::after{left:21.5px}.s-hero-sis{transform:translateY(-3vh)}}
-@media(prefers-reduced-motion:reduce){.p-lista::after,.s-piste::after,.s-vieritys i,.p-tila-pal b i,.p-tila-live>i{animation:none}.w-selain{transition:none}.w-silk,.w-tahti,.w-piste::after,.w-vier i{animation:none}}
+@media(max-width:620px){.s-kicker{font-size:9.5px;letter-spacing:.02em;padding:6px 11px 6px 10px;gap:8px}.y-rivi{grid-template-columns:1fr}.s-hero-sis{transform:translateY(-3vh)}}
+@media(prefers-reduced-motion:reduce){.s-piste::after,.s-vieritys i{animation:none}.w-selain{transition:none}.w-silk,.w-tahti,.w-piste::after,.w-vier i{animation:none}}
 
 /* ===== ensinäkymän taustakokeet (vain tämä osa vaihtuu; muu sivu lukittu 22.11.2026) ===== */
 .s-gl{position:absolute;inset:0;width:100%;height:100%;display:block}
@@ -728,19 +764,12 @@ body::after{content:"";position:fixed;inset:0;z-index:60;pointer-events:none;opa
 /* ===== v17 (Kapteeni 25.11.2026): pienten tekstien fontti (puhelin ja tietokone) ja puhelinnäkymän parannus (alle 761 px).
    Ensinäkymään (.s-hero) ja yläpalkkiin (.s-yla) ei kosketa. ===== */
 :root{--mono:"Schibsted Grotesk",system-ui,sans-serif}
-.s-luku span,.p-nro,.y-askel b{font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:0}
+.s-luku span,.y-askel b{font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:0}
 @media (max-width:760px){
   .s-osio,.s-ala{--hil:rgba(240,245,246,.68)}
   .s-otsikko{gap:16px}
   .b-a .b-alue{margin-left:-20px;margin-right:-20px}
   .b-a .b-alue .s-naytto{border-radius:0}
-  .p-vasen .s-nappi{width:100%}
-  .p-lista li{grid-template-columns:40px 1fr;gap:16px;padding:20px 0}
-  .p-nro{width:40px;height:40px;border-radius:12px;font-size:12px}
-  .p-lista::before{left:19.5px}
-  .p-lista::after{left:17.5px}
-  .p-teksti h3{font-size:18px}
-  .p-teksti p{font-size:14.5px;line-height:1.55}
   .y-kortti{gap:0;padding:26px 18px 30px;border-radius:26px}
   .y-vasen{display:contents}
   .y-kortti .s-luku{order:1}
@@ -767,33 +796,7 @@ body::after{content:"";position:fixed;inset:0;z-index:60;pointer-events:none;opa
 #palvelut .s-otsikko .s-h2{color:var(--muste)}
 #palvelut .s-otsikko .s-sivu{color:var(--muste2)}
 /* kortit: sama kulma ja varjo kaikkialla */
-.b-ruutu,.y-kortti,#eteneminen .p-vasen,.p-projekti{border-radius:var(--kulma);box-shadow:var(--varjo)}
-/* Näin se etenee: kaksi korttia samaan ruudukkoon kuin palvelut; vaiheet näytetään projektikortissa (skripti rakentaa sen listasta) */
-#eteneminen .p-ruudukko{grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--gap);align-items:stretch}
-#eteneminen .p-vasen{grid-column:span 5;position:relative;top:auto;display:flex;flex-direction:column;padding:clamp(26px,3vw,44px);background:var(--kortti)}
-#eteneminen .p-vasen .s-nappi{align-self:flex-start;margin-top:auto}
-#eteneminen .p-lista{display:none}
-#eteneminen .p-projekti{grid-column:span 7;position:relative;background:var(--kortti);padding:clamp(26px,3vw,44px);color:#F2F6F5;display:flex;flex-direction:column;gap:clamp(22px,3vh,32px)}
-.pp-yla{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
-.pp-yla small{display:block;font-size:13px;color:rgba(240,245,246,.55)}
-.pp-yla b{display:block;margin-top:2px;font-size:clamp(17px,1.5vw,21px);font-weight:600;letter-spacing:-.02em}
-.pp-tila{display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 13px;border-radius:999px;background:rgb(var(--ak)/.1);box-shadow:inset 0 0 0 1px rgb(var(--ak)/.3);color:rgb(var(--ak));font-size:13px;font-weight:600;white-space:nowrap}
-.pp-tila i{width:7px;height:7px;border-radius:50%;background:rgb(var(--ak));animation:pp-syke 1.6s ease-in-out infinite}
-@keyframes pp-syke{50%{opacity:.35}}
-.pp-palkki{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
-.pp-osa{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:12px}
-.pp-osa:focus-visible{outline:2px solid rgb(var(--ak));outline-offset:4px;border-radius:6px}
-.pp-viiva{display:block;height:5px;border-radius:5px;background:rgba(255,255,255,.1);overflow:hidden}
-.pp-viiva i{display:block;height:100%;width:0;background:rgb(var(--ak));border-radius:5px}
-.pp-osa.tehty .pp-viiva i{width:100%}
-.pp-nimi{font-size:13.5px;line-height:1.35;color:rgba(240,245,246,.45);transition:color .3s}
-.pp-osa.nyt .pp-nimi,.pp-osa.tehty .pp-nimi{color:#F2F6F5}
-.pp-sisalto{margin-top:auto;padding-top:clamp(18px,3vh,28px);border-top:1px solid rgba(255,255,255,.08)}
-.pp-sisalto>*{transition:opacity .35s,transform .35s}
-.pp-sisalto.vaihtuu>*{opacity:0;transform:translateY(6px)}
-.pp-nro{margin:0;font-size:13.5px;font-weight:600;color:rgb(var(--ak))}
-.pp-ots{margin:8px 0 0;font-size:clamp(24px,2.4vw,34px);font-weight:600;letter-spacing:-.035em;line-height:1.08}
-.pp-teksti{margin:12px 0 0;font-size:clamp(15px,1.15vw,17.5px);line-height:1.6;color:rgba(240,245,246,.74);max-width:34em}
+.b-ruutu,.y-kortti{border-radius:var(--kulma);box-shadow:var(--varjo)}
 /* alatunniste kuten julkaistussa (yläviiva, sarakkeet ja iso häivytetty sana); vain musta tausta jatkuu koko leveydelle */
 #yhteys footer.s-ala{background:#05090E;box-shadow:0 0 0 100vmax #05090E;clip-path:inset(0 -100vmax -100vmax);padding-top:clamp(44px,5vw,72px)}
 /* Verkkosivut-kortin pikkusivun ylämerkki sivun omalla fontilla */
@@ -814,8 +817,6 @@ body::after{content:"";position:fixed;inset:0;z-index:60;pointer-events:none;opa
 /* Hintalaskuri kokeiltavaksi: painikkeet näyttävät painettavilta, ja näppäimistön kohdistus näkyy */
 .lk [role="button"]{cursor:pointer}
 .lk [role="button"]:focus-visible{outline:2px solid var(--lk-k,#1E5C4B);outline-offset:-2px}
-@media (max-width:900px){#eteneminen .p-vasen,#eteneminen .p-projekti{grid-column:1/-1}}
-@media (max-width:600px){.pp-nimi{display:none}.pp-yla{flex-direction:column}#eteneminen .p-vasen .s-nappi{align-self:stretch}}
 </style><style id="v13-ensinakyma">
 /* ===== v13 ensinäkymä (Kapteeni 30.11.2026 klo 18.06–18.22): julkaistu ensinäkymä hillittynä ja korttina. Tekstit ja rakenne ennallaan.
    Oma lohkonsa, koska ensinäkymän tekstit ja asettelu vaihtuvat vielä. Pois: tähdet, valokeila, vierityskuvake, merkin ja valikon kehykset,
@@ -1041,10 +1042,10 @@ body::after{content:"";position:fixed;inset:0;z-index:60;pointer-events:none;opa
       <p class="p-huom">Demo ei maksa mitään eikä sido tilaamaan.</p>
     </div>
     <ol class="p-lista">
-      <li><span class="p-nro">01</span><div class="p-teksti"><h3>Oma demo yrityksellesi</h3><p>Suunnittelemme demon yrityksesi palvelujen ja tavoitteiden pohjalta. Näet, miten esittelisimme yrityksesi ja tekisimme yhteydenotosta helppoa asiakkaillesi.</p></div><span class="p-tila p-tila-ok"><i></i>Demo valmis</span></li>
-      <li><span class="p-nro">02</span><div class="p-teksti"><h3>Selkeä tarjous toteutuksesta</h3><p>Käymme ehdotuksen yhdessä läpi ja kuuntelemme toiveesi. Saat tarjouksen, josta näet työn sisällön, hinnan ja aikataulun. Päätös jatkosta on sinun.</p></div><span class="p-tila p-tila-ok"><i></i>Tarjous hyväksytty</span></li>
-      <li><span class="p-nro">03</span><div class="p-teksti"><h3>Me teemme sivut valmiiksi</h3><p>Kun hyväksyt tarjouksen, rakennamme sivut ja sovitut toiminnot. Saat sivuston katsottavaksi ja viimeistelemme sen kanssasi ennen julkaisua.</p></div><span class="p-tila p-tila-pal"><b><i></i></b>Rakenteilla</span></li>
-      <li><span class="p-nro">04</span><div class="p-teksti"><h3>Uudet sivusi käyttöön</h3><p>Testaamme, että sivut toimivat puhelimella ja tietokoneella ja yhteydenotot tulevat perille. Hoidamme julkaisun, jotta voit alkaa ohjata asiakkaita uusille sivuillesi.</p></div><span class="p-tila p-tila-live"><i></i>Julkaistu</span></li>
+      <li><span class="p-nro" aria-hidden="true">1</span><div class="p-teksti"><h3><button type="button" aria-expanded="true" aria-controls="p-v1">Oma demo yrityksellesi</button></h3><p id="p-v1">Suunnittelemme demon yrityksesi palvelujen ja tavoitteiden pohjalta. Näet, miten esittelisimme yrityksesi ja tekisimme yhteydenotosta helppoa asiakkaillesi.</p></div><i class="p-palkki" aria-hidden="true"><i></i></i></li>
+      <li><span class="p-nro" aria-hidden="true">2</span><div class="p-teksti"><h3><button type="button" aria-expanded="true" aria-controls="p-v2">Selkeä tarjous toteutuksesta</button></h3><p id="p-v2">Käymme ehdotuksen yhdessä läpi ja kuuntelemme toiveesi. Saat tarjouksen, josta näet työn sisällön, hinnan ja aikataulun. Päätös jatkosta on sinun.</p></div><i class="p-palkki" aria-hidden="true"><i></i></i></li>
+      <li><span class="p-nro" aria-hidden="true">3</span><div class="p-teksti"><h3><button type="button" aria-expanded="true" aria-controls="p-v3">Me teemme sivut valmiiksi</button></h3><p id="p-v3">Kun hyväksyt tarjouksen, rakennamme sivut ja sovitut toiminnot. Saat sivuston katsottavaksi ja viimeistelemme sen kanssasi ennen julkaisua.</p></div><i class="p-palkki" aria-hidden="true"><i></i></i></li>
+      <li><span class="p-nro" aria-hidden="true">4</span><div class="p-teksti"><h3><button type="button" aria-expanded="true" aria-controls="p-v4">Uudet sivusi käyttöön</button></h3><p id="p-v4">Testaamme, että sivut toimivat puhelimella ja tietokoneella ja yhteydenotot tulevat perille. Hoidamme julkaisun, jotta voit alkaa ohjata asiakkaita uusille sivuillesi.</p></div><i class="p-palkki" aria-hidden="true"><i></i></i></li>
     </ol>
   </div>
 </section>
@@ -1431,8 +1432,7 @@ window.__DATA={KK:{"saareke-taso-kivi":"kuvat/keittio-saareke-taso-kivi.webp","s
   function koko(){NAY.forEach(function(o){var k;
       if(o.sov){var p=o.el.parentNode;k=Math.min(p.clientWidth/o.w,p.clientHeight/o.h);o.el.style.width=(o.w*k).toFixed(1)+"px";}
       else k=o.el.clientWidth/o.w;
-      o.el.style.height=(o.h*k).toFixed(1)+"px";o.m.style.transform="scale("+k.toFixed(5)+")";o.m.style.setProperty("--k",k.toFixed(4));o.el.style.setProperty("--r",(o.r*k).toFixed(1)+"px");});
-    var pl=document.querySelector(".p-lista");if(pl)pl.style.setProperty("--pk",pl.clientHeight+"px");}
+      o.el.style.height=(o.h*k).toFixed(1)+"px";o.m.style.transform="scale("+k.toFixed(5)+")";o.m.style.setProperty("--k",k.toFixed(4));o.el.style.setProperty("--r",(o.r*k).toFixed(1)+"px");});}
   if("IntersectionObserver" in window){
     var io=new IntersectionObserver(function(es){es.forEach(function(e){var id=e.target.querySelector(".s-m").id,kl=KK[id],v=e.isIntersecting&&(id==="s-mph"?e.intersectionRatio>=.5:e.intersectionRatio>.2);   /* v13: puhelin vasta 50 %:sta */
       if(id==="s-mph"){phNak=v;if(phLento)return;}if(v)kl.jatka();else kl.seis();});},{threshold:[0,.2,.5]});
@@ -1653,55 +1653,51 @@ window.__DATA={KK:{"saareke-taso-kivi":"kuvat/keittio-saareke-taso-kivi.webp","s
 })();
 
 </script><script>
-/* ===== v13 Näin se etenee: projektikortti (WT-163 V2). Rakennetaan listasta #eteneminen .p-lista, joten vaiheiden tekstit ovat sivulla vain kerran.
-   - Vaihe 1 pysyy paikallaan, kunnes kortista näkyy vähintään 60 % (tai 60 % näkymän korkeudesta, jos kortti on näkymää korkeampi).
-   - Eteneminen ja edistymispalkki pysähtyvät, kun kortti poistuu näkyvistä tai välilehti piilotetaan, ja jatkuvat samasta kohdasta palatessa.
-   - Vaiheen kesto = 1,5 s + sanamäärä / 3 s (otsikko ja teksti), vähintään 5 s ja enintään 12 s; palkki täyttyy saman ajan.
-     Viimeisen vaiheen jälkeen tauko 2,5 s, sitten alusta.
-   - Vaiheita voi klikata (painikkeita: hiiri, kosketus ja näppäimistö). Liikettä vähentävällä asetuksella palkki ei liu'u, vaan täyttyy kerralla. ===== */
+/* ===== Näin se etenee: avautuvat vaiheet (WT-163 V11). Vaiheet ovat sivun HTML:ssä (#eteneminen .p-lista); ilman JavaScriptiä kaikki näkyvät auki.
+   - Yksi vaihe on auki kerrallaan, ja se vaihtuu itsestään lukuajan mukaan: 1,5 s + sanamäärä / 3 s (otsikko ja kuvaus), vähintään 5 s ja enintään 12 s.
+     Avoimen vaiheen alareunan palkki täyttyy saman ajan. Neljännen vaiheen jälkeen kaikki ovat hetken kiinni (2,6 s), ja kierros alkaa alusta.
+   - Yksi animaatio per vaihe hoitaa sekä palkin että ajastuksen: se pysähtyy, kun osio ei ole näkyvissä tai välilehti on piilossa, ja jatkuu samasta kohdasta.
+   - Minkä tahansa vaiheen voi avata painamalla (koko paneeli) tai näppäimistöllä (otsikon painike, aria-expanded). Eteneminen jatkuu siitä.
+   - Liikettä vähentävällä asetuksella vaihe ei vaihdu itsestään: ensimmäinen on auki, ja kävijä avaa muut itse. ===== */
 (function(){
-  var ol=document.querySelector("#eteneminen .p-lista");if(!ol)return;
-  var V=[].map.call(ol.querySelectorAll(":scope>li"),function(li){
-    return {ots:li.querySelector("h3").textContent.trim(),teksti:li.querySelector("p").textContent.trim(),tila:li.querySelector(".p-tila").textContent.trim()};});
-  if(!V.length)return;
-  function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e;}
-  var kortti=el("div","p-projekti"),yla=el("div","pp-yla"),nimi=el("div"),tila=el("span","pp-tila"),tilaT=el("span","pp-tila-t");
-  nimi.append(el("small",null,"Projekti"),el("b",null,"Yrityksesi uudet verkkosivut"));
-  tila.append(el("i"),tilaT);yla.append(nimi,tila);
-  var palkki=el("div","pp-palkki"),osat=V.map(function(x,i){
-    var b=el("button","pp-osa"),vv=el("span","pp-viiva");b.type="button";b.setAttribute("aria-label","Vaihe "+(i+1)+": "+x.ots);
-    vv.append(el("i"));b.append(vv,el("span","pp-nimi",x.ots));b.addEventListener("click",function(){valitse(i);});palkki.append(b);return b;});
-  var sis=el("div","pp-sisalto"),nro=el("p","pp-nro"),ots=el("h3","pp-ots"),teksti=el("p","pp-teksti");
-  sis.append(nro,ots,teksti);kortti.append(yla,palkki,sis);ol.after(kortti);
-  var rm=matchMedia("(prefers-reduced-motion: reduce)").matches;
-  function kesto(i){var n=(V[i].ots+" "+V[i].teksti).split(/\s+/).filter(Boolean).length;return Math.min(12000,Math.max(5000,1500+n/3*1000));}
-  var nyt=0,kulku=null,nakyy=false,vaihto=null;
-  function sisalto(i,heti){
-    function kirjoita(){nro.textContent="Vaihe "+(i+1)+" / "+V.length;ots.textContent=V[i].ots;teksti.textContent=V[i].teksti;tilaT.textContent=V[i].tila;sis.classList.remove("vaihtuu");}
-    clearTimeout(vaihto);if(heti||rm){kirjoita();return;}sis.classList.add("vaihtuu");vaihto=setTimeout(kirjoita,220);}
-  /* Yksi animaatio per vaihe: palkki täyttyy vaiheen keston aikana, ja viimeisellä vaiheella animaatio jatkuu 2,5 s täytenä.
-     Animaation pysäytys ja jatko hoitavat sekä palkin että vaiheen ajastuksen samasta kohdasta. */
-  function aloita(i,heti){
+  var ol=document.querySelector("#eteneminen .p-lista");if(!ol||!ol.animate)return;
+  var LI=[].slice.call(ol.children),N=LI.length;if(!N)return;
+  var napit=LI.map(function(li){return li.querySelector("button");}),palkit=LI.map(function(li){return li.querySelector(".p-palkki i");});
+  var rm=matchMedia("(prefers-reduced-motion: reduce)").matches,nyt=-1,kulku=null,nakyy=false,leveys=0;
+  function kesto(i){var n=(LI[i].querySelector("h3").textContent+" "+LI[i].querySelector("p").textContent).trim().split(/\s+/).length;return Math.min(12000,Math.max(5000,1500+n/3*1000));}
+  /* i = auki oleva vaihe; i = N: kaikki käyty ja kiinni (tauko ennen uutta kierrosta) */
+  function piirra(i){nyt=i;LI.forEach(function(li,n){li.classList.toggle("nyt",n===i);li.classList.toggle("tehty",n<i);napit[n].setAttribute("aria-expanded",n===i);});}
+  function aloita(i){
     if(kulku){kulku.onfinish=null;kulku.cancel();kulku=null;}
-    nyt=i;
-    osat.forEach(function(o,n){o.classList.toggle("tehty",n<i);o.classList.toggle("nyt",n===i);
-      if(n===i)o.setAttribute("aria-current","step");else o.removeAttribute("aria-current");
-      o.querySelector(".pp-viiva i").style.width=n<i?"100%":"0";});
-    sisalto(i,heti);
-    var k=kesto(i),yht=k+(i===V.length-1?2500:0),viiva=osat[i].querySelector(".pp-viiva i");
-    kulku=viiva.animate(rm?[{width:"100%"},{width:"100%"}]:[{width:"0%",offset:0},{width:"100%",offset:k/yht},{width:"100%",offset:1}],
-      {duration:yht,easing:"linear",fill:"forwards"});
-    kulku.onfinish=function(){viiva.style.width="100%";aloita((i+1)%V.length);};
+    piirra(i);if(rm)return;
+    kulku=i<N?palkit[i].animate([{transform:"scaleX(0)"},{transform:"scaleX(1)"}],{duration:kesto(i),easing:"linear",fill:"forwards"})
+             :ol.animate([{opacity:1},{opacity:1}],{duration:2600});
+    kulku.onfinish=function(){aloita(i<N?i+1:0);};
     if(!nakyy||document.hidden)kulku.pause();
   }
-  function valitse(i){aloita(i);}
   function paivita(){if(!kulku)return;if(nakyy&&!document.hidden){if(kulku.playState!=="running")kulku.play();}else if(kulku.playState==="running")kulku.pause();}
-  aloita(0,true);
-  if("IntersectionObserver" in window){
-    var kynnys=[];for(var t=0;t<=20;t++)kynnys.push(t/20);
-    new IntersectionObserver(function(es){es.forEach(function(e){
-      nakyy=e.isIntersecting&&(e.intersectionRatio>=.6||e.intersectionRect.height>=.6*innerHeight);paivita();});},{threshold:kynnys}).observe(kortti);
-  }else{nakyy=true;paivita();}
+  /* Mitat tyyleille: rivissä suljetun ja avoimen paneelin sisäleveys (--p-kapea, --p-levea), allekkain korkeimman avoimen paneelin korkeus (--p-auki). */
+  function mitat(){
+    if(ol.clientWidth===leveys)return;leveys=ol.clientWidth;
+    var cs=getComputedStyle(ol),ls=getComputedStyle(LI[0]);
+    if(cs.flexDirection==="column"){
+      ol.style.removeProperty("--p-kapea");ol.style.removeProperty("--p-levea");ol.style.setProperty("--p-auki","0px");
+      var h=0;LI.forEach(function(li,n){li.classList.add("nyt");h=Math.max(h,li.offsetHeight);li.classList.toggle("nyt",n===nyt);});
+      ol.style.setProperty("--p-auki",h+"px");
+    }else{
+      ol.style.removeProperty("--p-auki");
+      var sis=ol.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight)-(N-1)*parseFloat(cs.columnGap)-N*(parseFloat(ls.paddingLeft)+parseFloat(ls.paddingRight));
+      ol.style.setProperty("--p-kapea",Math.max(40,sis/(N-1+3.6)).toFixed(1)+"px");   /* vapaa tila jaetaan suhteessa 1 : 3,6, paneelien reunukset eivät jousta */
+      ol.style.setProperty("--p-levea",Math.max(40,sis*3.6/(N-1+3.6)).toFixed(1)+"px");
+    }
+  }
+  ol.addEventListener("click",function(e){var li=e.target.closest("li");if(!li||li.parentNode!==ol)return;var n=LI.indexOf(li);if(n!==nyt)aloita(n);});
+  ol.classList.add("elava");aloita(0);mitat();
+  if("ResizeObserver" in window)new ResizeObserver(mitat).observe(ol);else addEventListener("resize",mitat);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){leveys=0;mitat();});
+  if("IntersectionObserver" in window)new IntersectionObserver(function(es){var e=es[es.length-1];
+    nakyy=e.isIntersecting&&(e.intersectionRatio>=.35||e.intersectionRect.height>=.5*innerHeight);paivita();},{threshold:[0,.1,.2,.35,.5,.75,1]}).observe(ol);
+  else{nakyy=true;paivita();}
   document.addEventListener("visibilitychange",paivita);
 })();
 </script></body></html>
