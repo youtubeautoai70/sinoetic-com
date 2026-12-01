@@ -1236,8 +1236,8 @@ function Sointi(root){
   requestAnimationFrame(piirra);
 
   function vastamelu(on,heti){ancT=on?1:0;if(heti)anc=ancT;kytkin.classList.toggle("on",on);}
-  function akku(on,heti){var s=palkki.children;for(var i=0;i<s.length;i++){(function(i){var f=function(){s[i].className=on?(i<4?"n":"k"):"";};if(heti||!on)f();else setTimeout(f,i*70);})(i);}
-    if(on&&!heti)luku(tunnit,0,32,1300);else tunnit.textContent=32;}
+  function akku(on,heti){var s=palkki.children;for(var i=0;i<s.length;i++){(function(i){var f=function(){s[i].className=on?(i<4?"n":"k"):"";};if(heti||!on)f();else setTimeout(f,i*35);})(i);}
+    if(on&&!heti)luku(tunnit,0,32,600);else tunnit.textContent=32;}
   function luku(el,a,b,ms){var t0=performance.now();(function f(n){var k=Math.min(1,(n-t0)/ms);k=1-Math.pow(1-k,3);el.textContent=Math.round(a+(b-a)*k);if(k<1)requestAnimationFrame(f);})(t0);}
   function ostettu(on,lento){osta.classList.toggle("ok",on);osta.querySelector("em").textContent=on?"Lisätty":"Lisää ostoskoriin";
     if(on&&lento){var a=paikka(osta),b=paikka(kori),d=$("#a-lento");d.style.transition="none";d.style.opacity=1;d.style.transform="translate("+a[0]+"px,"+a[1]+"px) scale(1)";void d.offsetWidth;
@@ -1252,17 +1252,20 @@ function Sointi(root){
   function sisaan(){hero.classList.remove("sis");void hero.offsetWidth;hero.classList.add("sis");}
   function nollaa(){y(0,10);ostettu(false);arkki.classList.remove("auki");vastamelu(false,true);akku(false,true);top.classList.remove("kiinni");tilap.classList.remove("kiinni");}
   function kohta(sel,v){return Math.max(0,ylos($(sel))-YLA+(v||0));}
+  /* v13 (WT-163 V3): nopea kierros, 13,23 s. Kuulokkeiden lento kierroksen kohdassa 3,3 s (1,5 s siitä, kun puhelin tulee näkyviin, ks. alla),
+     ensimmäinen napautus 1,2 s lennon jälkeen. Vieritykset 0,7 s, paluu ylös 0,9 s ja pysähdys kussakin näkymässä enintään noin 0,6 s toiminnon jälkeen.
+     Kierroksen pituus on sama kuin lennon jakso (phLentoAja: 13230). */
   function kierros(){
     nollaa();sisaan();
-    var t=5200,ya=kohta("#a-anc",26),yb=kohta("#a-akku",26),yl=sivu.offsetHeight-RUUTU;
-    myoh(function(){napautus(osta,function(){ostettu(true,true);myoh(function(){arkki.classList.add("auki");},900);});},t); t+=4300;
-    myoh(function(){arkki.classList.remove("auki");},t); t+=900;
-    myoh(function(){veto(210,640,200,250,1400,function(){y(ya,1600);});},t); t+=3300;
-    myoh(function(){napautus($("#a-kytkin u"),function(){vastamelu(true);});},t); t+=4600;
-    myoh(function(){veto(210,640,200,290,1300,function(){y(yb,1500);myoh(function(){akku(true);},900);});},t); t+=4800;
-    myoh(function(){veto(210,640,200,300,1300,function(){y(yl,1600);});},t); t+=3600;
-    myoh(function(){y(0,2000);},t); t+=1000;
-    myoh(kierros,t+1400);
+    var t=4500,ya=kohta("#a-anc",26),yb=kohta("#a-akku",26),yl=sivu.offsetHeight-RUUTU;
+    myoh(function(){napautus(osta,function(){ostettu(true,true);myoh(function(){arkki.classList.add("auki");},700);});},t); t+=2200;
+    myoh(function(){arkki.classList.remove("auki");},t); t+=400;
+    myoh(function(){veto(210,640,200,250,600,function(){y(ya,700);});},t); t+=1000;
+    myoh(function(){napautus($("#a-kytkin u"),function(){vastamelu(true);});},t); t+=770;
+    myoh(function(){veto(210,640,200,290,600,function(){y(yb,700);myoh(function(){akku(true);},700);});},t); t+=1300;
+    myoh(function(){veto(210,640,200,300,600,function(){y(yl,700);});},t); t+=1560;
+    myoh(function(){y(0,900);},t); t+=1500;
+    myoh(kierros,t);
   }
   return {kaynnista:kierros,pysayta:function(){T.forEach(clearTimeout);T=[];kaynnissa=false;},
     nayta:function(q){nollaa();hero.classList.add("sis");var m={anc:kohta("#a-anc",26),akku:kohta("#a-akku",26),loppu:sivu.offsetHeight-RUUTU};
@@ -1293,7 +1296,7 @@ window.__DATA={KK:{"saareke-taso-kivi": "data:image/webp;base64,UklGRjIpAABXRUJQ
   var Av=window.__teeAv(KL.av.set,KL.av.clear)($("av"),D.AV);
   var Ph=window.__teePh(KL.ph.set,KL.ph.clear)($("ph"));
   Lk.nayta("keittio");Lk.kaynnista();KL.lk.kelaa(600);
-  Ph.kaynnista();KL.ph.kelaa(1800);KL.ph.set(phLentoAja,2200);
+  Ph.kaynnista();KL.ph.kelaa(1800);KL.ph.set(phLentoAja,1500);   /* v13: lento 1,5 s siitä, kun puhelin tulee näkyviin */
   Av.kaynnista();KL.av.kelaa(2500);
 
   /* ---------- näytöt: leveyden mukaan tai sovitettuna alueeseen; käynnissä vain näkyvissä ---------- */
@@ -1305,7 +1308,7 @@ window.__DATA={KK:{"saareke-taso-kivi": "data:image/webp;base64,UklGRjIpAABXRUJQ
       o.el.style.height=(o.h*k).toFixed(1)+"px";o.m.style.transform="scale("+k.toFixed(5)+")";o.el.style.setProperty("--r",(o.r*k).toFixed(1)+"px");});
     var pl=document.querySelector(".p-lista");if(pl)pl.style.setProperty("--pk",pl.clientHeight+"px");}
   if("IntersectionObserver" in window){
-    var io=new IntersectionObserver(function(es){es.forEach(function(e){var id=e.target.querySelector(".s-m").id,kl=KK[id],v=e.isIntersecting&&e.intersectionRatio>.2;
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){var id=e.target.querySelector(".s-m").id,kl=KK[id],v=e.isIntersecting&&(id==="s-mph"?e.intersectionRatio>=.5:e.intersectionRatio>.2);   /* v13: puhelin vasta 50 %:sta */
       if(id==="s-mph"){phNak=v;if(phLento)return;}if(v)kl.jatka();else kl.seis();});},{threshold:[0,.2,.5]});
     NAY.forEach(function(o){io.observe(o.el);});
   }else{KL.lk.jatka();KL.ph.jatka();KL.av.jatka();}
@@ -1421,7 +1424,7 @@ window.__DATA={KK:{"saareke-taso-kivi": "data:image/webp;base64,UklGRjIpAABXRUJQ
   };
   function phLentoAja(){
     if(lkLento){KL.ph.seis();setTimeout(function(){if(phNak)KL.ph.jatka();phLentoAja();},250);return;}
-    KL.ph.set(phLentoAja,29100);
+    KL.ph.set(phLentoAja,13230);   /* v13: sama jakso kuin puhelimen kierros */
     var tu=$("ph").querySelector(".a-tuote");if(rm||!tu||!phT||document.hidden||!phNak)return;
     var R=phT.getBoundingClientRect(),T=tu.getBoundingClientRect(),P=phN.getBoundingClientRect();if(T.width<20)return;
     KL.ph.seis();phLento=true;
