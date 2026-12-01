@@ -20,6 +20,13 @@
 //  4. Lopuksi tarkistukset: ei kommentteja, ei localStoragea, sessionStoragea eikä ?testi-tilaa, ja luettelo sisäisistä sanoista.
 //  5. Kuvakansio kuvat/ (sivu.html:n kuvat erillisinä tiedostoina) kopioidaan sellaisenaan. Julkaisu pysähtyy, jos sivu.html viittaa
 //     kuvaan, jota kansiossa ei ole, jos kansiossa on kuva, johon sivu ei viittaa, tai jos sivulle on jäänyt sisäisiä base64-kuvia.
+//  6. Etusivun tekstiosio hakuroboteille (index.html:n <main id="teksti">, SOS WT-165) generoidaan sivu.html:stä: ensinäkymän otsikko ja
+//     tekstit, palvelut, Näin se etenee, yhteystiedot mailto- ja tel-linkkeinä, alatunniste ja Tietosuoja-linkki. Demojen tekstit
+//     (laskuri, Sointi One, chat), lomake ja napit jäävät pois. Käsin ylläpidettävää kopiota ei ole: lähteen index.html:ssä paikka on tyhjä.
+//     Julkaisu pysähtyy, jos paikka ei ole tyhjä, jos sivu.html:n rakenne on muuttunut niin, ettei jotain kohtaa löydy, tai jos valmiin
+//     etusivun osion teksti ei täsmää valmiin sivu.html:n tekstiin (tarkistus lukee tekstin eri reittiä kuin generointi).
+//     Samalla tarkistetaan, että JSON-LD:n sähköposti ja puhelin ovat samat kuin sivulla, ja sitemap.xml saa lastmod-päivät
+//     (lähteen viimeisin git-commit kullekin osoitteelle, joten sama commit tuottaa saman tiedoston).
 //
 // Käyttö:  cd tyokalut && npm install && node julkaisu-siivous.mjs <lähdekansio> <tyhjä kohdekansio>
 //          (esim. node julkaisu-siivous.mjs .. ../../sinoetic-com-julkaisu)
@@ -27,6 +34,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
+import { execFileSync } from 'node:child_process';
 import { minify as htmlMinify } from 'html-minifier-terser';
 import { minify as terserMinify } from 'terser';
 import * as acorn from 'acorn';
@@ -34,6 +42,13 @@ import * as acorn from 'acorn';
 const [, , LAHDE, KOHDE] = process.argv;
 if (!LAHDE || !KOHDE) { console.error('Käyttö: node julkaisu-siivous.mjs <lähdekansio> <tyhjä kohdekansio>'); process.exit(2); }
 if (fs.existsSync(KOHDE) && fs.readdirSync(KOHDE).length) { console.error(`Kohdekansio ${KOHDE} ei ole tyhjä: ei kirjoiteta päälle.`); process.exit(2); }
+// Jos rakennus pysähtyy virheeseen (esim. tekstiosion täsmäystarkistus), kohdekansioon jää selvä merkki: keskeneräistä kansiota ei julkaista.
+function keskeyta(e) {
+  const viesti = String((e && e.stack) || e);
+  try { if (fs.existsSync(KOHDE)) fs.writeFileSync(path.join(KOHDE, 'VIRHE-EI-JULKAISTA.txt'), `Rakennus pysähtyi virheeseen. Tätä kansiota ei saa julkaista.\n\n${viesti}\n`); } catch (x) {}
+  console.error(viesti); process.exit(1);
+}
+process.on('uncaughtException', keskeyta); process.on('unhandledRejection', keskeyta);
 
 // ---------- 1. mitä ei julkaista ----------
 const EI_JULKAISTA_KANSIOT = new Set(['tyokalut', '.git', 'node_modules']);
@@ -170,6 +185,137 @@ function sisaisetSanat(teksti) {
   return osumat;
 }
 
+// ---------- 6. tekstiosio hakuroboteille ----------
+// Pieni HTML-jäsennin sivuston omalle, hyvin muodostetulle HTML:lle: puu { tag, attr, lapset, vanhempi } ja tekstisolmut { teksti }.
+const TYHJAT = new Set(['area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'source', 'track', 'wbr']);
+function jasenna(html) {
+  const juuri = { tag: '#juuri', attr: {}, lapset: [], vanhempi: null }; let nyt = juuri, i = 0;
+  while (i < html.length) {
+    if (html.startsWith('<!--', i)) { const j = html.indexOf('-->', i); i = j < 0 ? html.length : j + 3; continue; }
+    if (html[i] === '<' && /[a-zA-Z\/!]/.test(html[i + 1] || '')) {
+      let j = i + 1, lainaus = null;                                 // tagin loppu: '>' lainausmerkkien ulkopuolella
+      for (; j < html.length; j++) { const c = html[j]; if (lainaus) { if (c === lainaus) lainaus = null; } else if (c === '"' || c === "'") lainaus = c; else if (c === '>') break; }
+      if (j >= html.length) throw new Error('jäsennys: tagi ei pääty');
+      const sis = html.slice(i + 1, j); i = j + 1;
+      if (sis[0] === '!') continue;                                  // doctype
+      if (sis[0] === '/') { const nimi = sis.slice(1).trim().toLowerCase(); let n = nyt; while (n && n.tag !== nimi) n = n.vanhempi; if (n && n.vanhempi) nyt = n.vanhempi; continue; }
+      const nimi = sis.match(/^[^\s\/]+/)[0].toLowerCase(), attr = {};
+      for (const m of sis.slice(nimi.length).matchAll(/([^\s=\/]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s]+)))?/g)) attr[m[1].toLowerCase()] = m[2] ?? m[3] ?? m[4] ?? '';
+      const solmu = { tag: nimi, attr, lapset: [], vanhempi: nyt }; nyt.lapset.push(solmu);
+      if (nimi === 'script' || nimi === 'style') { const loppu = html.toLowerCase().indexOf('</' + nimi, i); i = loppu < 0 ? html.length : html.indexOf('>', loppu) + 1; continue; }
+      if (!TYHJAT.has(nimi) && !sis.trimEnd().endsWith('/')) nyt = solmu;
+      continue;
+    }
+    let j = html.indexOf('<', i + 1); if (j < 0) j = html.length;
+    nyt.lapset.push({ teksti: html.slice(i, j), vanhempi: nyt }); i = j;
+  }
+  return juuri;
+}
+const luokat = (n) => (n.attr && n.attr.class ? n.attr.class.split(/\s+/) : []);
+function sopii(n, osa) {                                             // osa = tag, .luokka, #tunniste tai niiden yhdistelmä (esim. footer.s-ala)
+  if (!n.tag) return false;
+  const m = osa.match(/^([a-z0-9]*)((?:[.#][A-Za-z0-9_-]+)*)$/); if (!m) throw new Error('valitsin: ' + osa);
+  if (m[1] && n.tag !== m[1]) return false;
+  for (const x of m[2].match(/[.#][A-Za-z0-9_-]+/g) || []) { if (x[0] === '#' ? n.attr.id !== x.slice(1) : !luokat(n).includes(x.slice(1))) return false; }
+  return true;
+}
+function etsi(juuri, valitsin) {                                     // jälkeläisvalitsin "a b c", tulos dokumenttijärjestyksessä
+  let joukko = [juuri];
+  for (const osa of valitsin.trim().split(/\s+/)) {
+    const uusi = []; const kay = (n) => { for (const l of n.lapset || []) { if (sopii(l, osa)) uusi.push(l); kay(l); } };
+    for (const n of joukko) kay(n); joukko = [...new Set(uusi)];
+  }
+  return joukko;
+}
+// Mitä osioon EI oteta: demot, lomake, napit, koristenumerot ja tilamerkit sekä ruudunlukijalta piilotetut osat.
+const EI_OSIOON = ['b-alue', 'b-esim', 'b-valinta', 'w-koot', 's-nappi', 'p-nro', 'p-tila', 's-vieritys', 'a-iso'];
+function ohitetaan(n) {
+  if (!n.tag) return false;
+  if (['svg', 'canvas', 'form', 'script', 'style'].includes(n.tag) || n.attr['aria-hidden'] === 'true') return true;
+  if (luokat(n).some(l => EI_OSIOON.includes(l))) return true;
+  if (n.tag === 'span' && n.vanhempi && luokat(n.vanhempi).includes('s-luku')) return true;                             // osion numero 01–03
+  if (n.tag === 'b' && n.vanhempi && n.vanhempi.vanhempi && luokat(n.vanhempi.vanhempi).includes('y-askel')) return true; // askeleen numero
+  return false;
+}
+function tekstit(n, ulos = []) {                                     // näkyvät tekstisolmut järjestyksessä
+  if (n.teksti !== undefined) { const t = n.teksti.replace(/\s+/g, ' ').trim(); if (t) ulos.push(t); return ulos; }
+  if (ohitetaan(n)) return ulos;
+  for (const l of n.lapset) tekstit(l, ulos); return ulos;
+}
+const tx = (n) => tekstit(n).join(' ');
+const OSION_ALUEET = ['#alku .s-hero-sis', '#palvelut', '#eteneminen', '#yhteys'];
+// Generointi: valitsimilla poimittu, siisti HTML samassa järjestyksessä kuin sivulla.
+function teeTekstiosio(sivuHtml) {
+  const d = jasenna(sivuHtml);
+  const yksi = (juuri, v) => { const l = etsi(juuri, v); if (l.length !== 1) throw new Error(`tekstiosio: sivu.html:ssä kohta "${v}" löytyi ${l.length} kertaa (pitää olla 1)`); return l[0]; };
+  const monta = (juuri, v, n) => { const l = etsi(juuri, v); if (l.length < n) throw new Error(`tekstiosio: sivu.html:ssä kohtia "${v}" on ${l.length} (vähintään ${n})`); return l; };
+  const p = (juuri, v) => `<p>${tx(yksi(juuri, v))}</p>`;
+  const linkki = (a) => `<a href="${a.attr.href}">${tx(a)}</a>`;
+  const hero = yksi(d, '#alku .s-hero-sis'), palv = yksi(d, '#palvelut'), eten = yksi(d, '#eteneminen'), yht = yksi(d, '#yhteys'), ala = yksi(yht, 'footer.s-ala');
+  const r = ['<main id="teksti">', '<header>', p(hero, '.s-kicker'), `<h1>${tx(yksi(hero, 'h1.s-ots'))}</h1>`, p(hero, '.s-ingressi'),
+    '<ul>' + monta(hero, '.s-takuu li', 1).map(li => `<li>${tx(li)}</li>`).join('') + '</ul>', '</header>',
+    '<section id="palvelut">', p(palv, '.s-otsikko .s-luku'), `<h2>${tx(yksi(palv, '.s-otsikko h2.s-h2'))}</h2>`, p(palv, '.s-otsikko .s-sivu')];
+  for (const a of monta(palv, 'article.b-ruutu', 1)) r.push(`<article id="${a.attr.id}">`, p(a, '.b-ots .b-tunnus'), `<h3>${tx(yksi(a, '.b-ots h3'))}</h3>`, p(a, '.b-ots p'), '</article>');
+  r.push('</section>', '<section id="eteneminen">', p(eten, '.p-vasen .s-luku'), `<h2>${tx(yksi(eten, '.p-vasen h2.s-h2'))}</h2>`, p(eten, '.p-vasen .s-sivu'), p(eten, '.p-vasen .p-huom'),
+    '<ol>' + monta(eten, '.p-lista li', 1).map(li => `<li><h3>${tx(yksi(li, 'h3'))}</h3><p>${tx(yksi(li, '.p-teksti p'))}</p></li>`).join('\n') + '</ol>', '</section>');
+  const vas = yksi(yht, '.y-vasen'), suora = yksi(vas, '.y-suora');
+  r.push('<section id="yhteys">', p(vas, '.s-luku'), `<h2>${tx(yksi(vas, 'h2.s-h2'))}</h2>`, p(vas, '.s-sivu'),
+    '<ol>' + monta(vas, '.y-askel li', 1).map(li => `<li>${tx(li)}</li>`).join('') + '</ol>', p(suora, 'p'),
+    '<p>' + monta(suora, 'a', 2).map(linkki).join(' ') + '</p>', '</section>',
+    '<footer>', `<p>${tx(yksi(ala, '.a-brandi a'))}</p>`, p(ala, '.a-brandi p'));
+  for (const ryhma of monta(ala, '.a-linkit div', 1)) r.push(`<p>${tx(yksi(ryhma, 'b'))}</p>`, '<ul>' + monta(ryhma, 'a', 1).map(a => `<li>${linkki(a)}</li>`).join('') + '</ul>');
+  const alarivi = yksi(ala, '.a-ala'); r.push(`<p>${tekstit(alarivi.lapset.find(l => l.tag === 'span')).join(' ')}</p>`, `<p>${linkki(yksi(alarivi, 'a'))}</p>`, '</footer>', '</main>');
+  for (const a of etsi(jasenna(r.join('\n')), 'a')) {                // linkit: vain mailto, tel, tietosuoja.html ja osion omat ankkurit
+    const h = a.attr.href || '';
+    if (!/^(mailto:|tel:|tietosuoja\.html$)/.test(h) && !(h[0] === '#' && r.some(x => x.includes(`id="${h.slice(1)}"`)))) throw new Error(`tekstiosio: linkki ${h} ei johda mihinkään osiossa`);
+  }
+  return r.join('\n');
+}
+const TEKSTIN_PAIKKA = '<main id="teksti"></main>';
+function lisaaTekstiosio(indexHtml, sivuHtml) {
+  const n = indexHtml.split(TEKSTIN_PAIKKA).length - 1;
+  if (n !== 1) throw new Error(`index.html: tyhjä paikka ${TEKSTIN_PAIKKA} löytyi ${n} kertaa (pitää olla 1). Tekstiosiota ei kirjoiteta käsin: se generoidaan sivu.html:stä.`);
+  return indexHtml.replace(TEKSTIN_PAIKKA, () => teeTekstiosio(sivuHtml));
+}
+// Täsmäystarkistus valmiista tiedostoista: etusivun osion teksti = sivu.html:n alueiden näkyvä teksti (poislukien EI_OSIOON), sama järjestys.
+function tarkistaTekstiosio(indexHtml, sivuHtml) {
+  const osio = etsi(jasenna(indexHtml), 'main#teksti'); if (osio.length !== 1) throw new Error(`valmis index.html: main#teksti löytyi ${osio.length} kertaa`);
+  const d = jasenna(sivuHtml), alueet = OSION_ALUEET.map(v => { const l = etsi(d, v); if (l.length !== 1) throw new Error(`valmis sivu.html: alue ${v} löytyi ${l.length} kertaa`); return l[0]; });
+  const a = tx(osio[0]), b = alueet.map(tx).join(' ');
+  if (a !== b) {
+    let i = 0; while (i < a.length && a[i] === b[i]) i++;
+    throw new Error(`Etusivun tekstiosio ei täsmää sivu.html:n tekstiin (merkistä ${i} alkaen).\n  etusivu:   …${a.slice(Math.max(0, i - 40), i + 80)}…\n  sivu.html: …${b.slice(Math.max(0, i - 40), i + 80)}…`);
+  }
+  if (!a.length) throw new Error('Etusivun tekstiosio on tyhjä');
+  const h1 = etsi(osio[0], 'h1'); if (h1.length !== 1) throw new Error(`Etusivun tekstiosiossa on ${h1.length} h1-otsikkoa (pitää olla 1)`);
+  return { merkkeja: a.length, h1: tx(h1[0]) };
+}
+// JSON-LD: sähköposti ja puhelin samat kuin sivu.html:n yhteystiedoissa.
+function tarkistaJsonLd(indexHtml, sivuHtml) {
+  const m = indexHtml.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/); if (!m) throw new Error('index.html: JSON-LD-lohko puuttuu');
+  const g = JSON.parse(m[1])['@graph'] || [], org = g.find(x => x['@type'] === 'Organization'), ws = g.find(x => x['@type'] === 'WebSite');
+  if (!org || !ws) throw new Error('index.html: JSON-LD:stä puuttuu WebSite tai Organization');
+  const suora = etsi(jasenna(sivuHtml), '#yhteys .y-suora a'), posti = suora.find(a => a.attr.href.startsWith('mailto:')), puh = suora.find(a => a.attr.href.startsWith('tel:'));
+  if (!posti || !puh) throw new Error('sivu.html: yhteystietojen mailto- tai tel-linkki puuttuu');
+  if (org.email !== posti.attr.href.slice(7) || org.email !== tx(posti)) throw new Error(`JSON-LD:n sähköposti ${org.email} ei ole sama kuin sivulla (${tx(posti)})`);
+  if (org.telephone !== tx(puh) || org.telephone.replace(/\s/g, '') !== puh.attr.href.slice(4)) throw new Error(`JSON-LD:n puhelin ${org.telephone} ei ole sama kuin sivulla (${tx(puh)})`);
+  const kielletyt = ['logo', 'legalName', 'vatID', 'taxID', 'address'].filter(k => k in org); if (kielletyt.length) throw new Error(`JSON-LD: kentät ${kielletyt.join(', ')} odottavat yhtiötietoja, eivät saa olla mukana`);
+  return { WebSite: ws.name + ' ' + ws.url, Organization: `${org.name}, ${org.email}, ${org.telephone}` };
+}
+// sitemap.xml: lastmod = lähteen viimeisin git-commit osoitteen tiedostoille (etusivu: kaikki paitsi tietosuoja.html ja työkalut).
+function lisaaLastmod(xml) {
+  const paiva = (...polut) => {
+    let p; try { p = execFileSync('git', ['-C', LAHDE, 'log', '-1', '--format=%cs', '--', ...polut], { encoding: 'utf8' }).trim(); } catch (e) { p = ''; }
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(p)) throw new Error(`sitemap: lastmod-päivää ei saatu gitistä (${polut.join(' ')}). Lähteen pitää olla git-työpuu.`);
+    return p;
+  };
+  const POLUT = { 'https://sinoetic.com/': ['.', ':(exclude)tietosuoja.html', ':(exclude)tyokalut', ':(exclude)docs', ':(exclude)sitemap.xml', ':(exclude)robots.txt'], 'https://sinoetic.com/tietosuoja.html': ['tietosuoja.html'] };
+  let n = 0;
+  const ulos = xml.replace(/<url><loc>([^<]+)<\/loc>(?:<lastmod>[^<]*<\/lastmod>)?<\/url>/g, (_, loc) => { if (!POLUT[loc]) throw new Error(`sitemap: tuntematon osoite ${loc}`); n++; return `<url><loc>${loc}</loc><lastmod>${paiva(...POLUT[loc])}</lastmod></url>`; });
+  if (n !== Object.keys(POLUT).length) throw new Error(`sitemap: osoitteita ${n}, odotettu ${Object.keys(POLUT).length}`);
+  return ulos;
+}
+
 // ---------- ajo ----------
 const sha = (b) => crypto.createHash('sha256').update(b).digest('hex');
 const tiedostot = [];
@@ -190,11 +336,12 @@ for (const s of tiedostot) {
   if (/\.(html|js)$/i.test(s)) {
     let teksti = lahde.toString('utf8');
     if (TESTITYOKALUT[s]) { const r = poistaTestityokalut(s, teksti); teksti = r.s; raportti.testityokalut[s] = r.tehty; }
+    if (s === 'index.html') teksti = lisaaTekstiosio(teksti, fs.readFileSync(path.join(LAHDE, 'sivu.html'), 'utf8'));
     teksti = s.endsWith('.js') ? await siivoaJs(teksti, laskuri) : await siivoaHtml(teksti, laskuri);
     if (s.endsWith('.html') && laskeHtmlKommentit(teksti)) throw new Error(`${s}: HTML-kommentteja jäi`);
     ulos = Buffer.from(teksti, 'utf8');
     raportti.sanat[s] = sisaisetSanat(teksti);
-  }
+  } else if (s === 'sitemap.xml') ulos = Buffer.from(lisaaLastmod(lahde.toString('utf8')), 'utf8');
   const kohde = path.join(KOHDE, s); fs.mkdirSync(path.dirname(kohde), { recursive: true }); fs.writeFileSync(kohde, ulos);
   raportti.tiedostot.push({ tiedosto: s, ennen: lahde.length, jalkeen: ulos.length, sha256: sha(ulos), kommentit: laskuri });
 }
@@ -211,10 +358,19 @@ for (const s of tiedostot) {
   raportti.kuvat = { kpl: mukana.size, tavua: raportti.tiedostot.filter(t => t.tiedosto.startsWith('kuvat/')).reduce((a, t) => a + t.jalkeen, 0) };
 }
 
+// ---------- 6. tekstiosio, JSON-LD ja sitemap valmiista tiedostoista ----------
+{
+  const idx = fs.readFileSync(path.join(KOHDE, 'index.html'), 'utf8'), sivu = fs.readFileSync(path.join(KOHDE, 'sivu.html'), 'utf8');
+  raportti.tekstiosio = tarkistaTekstiosio(idx, sivu); raportti.jsonld = tarkistaJsonLd(idx, sivu);
+  raportti.sitemap = [...fs.readFileSync(path.join(KOHDE, 'sitemap.xml'), 'utf8').matchAll(/<loc>([^<]+)<\/loc><lastmod>([^<]+)<\/lastmod>/g)].map(m => m[1] + ' ' + m[2]);
+}
+
 // tuloste
 const yht = (k) => raportti.tiedostot.reduce((a, t) => a + t[k], 0);
 console.log(`Julkaistaan ${raportti.tiedostot.length} tiedostoa, ${yht('ennen')} -> ${yht('jalkeen')} tavua.`);
 console.log(`Kuvakansio kuvat/: ${raportti.kuvat.kpl} tiedostoa, ${raportti.kuvat.tavua} tavua; kaikki sivu.html:n viittaukset löytyvät.`);
+console.log(`Etusivun tekstiosio: ${raportti.tekstiosio.merkkeja} merkkiä, h1 "${raportti.tekstiosio.h1}"; teksti täsmää sivu.html:n tekstiin.`);
+console.log(`JSON-LD: WebSite ${raportti.jsonld.WebSite}; Organization ${raportti.jsonld.Organization}. Sitemap: ${raportti.sitemap.join('; ')}`);
 console.log('Ei julkaista:'); for (const p of raportti.poistettu) console.log(`  ${p.tiedosto} (${p.koko} t): ${p.syy}`);
 console.log('Siivotut tiedostot (kommentit: HTML / CSS / JS-lohko / JS-rivi):');
 for (const t of raportti.tiedostot.filter(t => /\.(html|js)$/.test(t.tiedosto))) {
