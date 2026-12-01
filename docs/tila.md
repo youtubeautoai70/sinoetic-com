@@ -2,6 +2,26 @@
 
 Tähän kirjataan vain todennettu tila commit-tunnisteineen.
 
+## 1.12.2026 klo 17.38 – WT-163 ja WT-165: v13 jatko V6–V10 työhaarassa (EI julkaistu)
+
+- Tehtävänanto: Perämiehen "CODE-TEHTÄVÄ: sinoetic.com v13, jatko (V6–V10)" 1.12. Ei generointeja, 0 krediittiä. Ei julkaisua.
+- `landing-v1`: `9ecec3f` = `merge --no-ff tila-v13` (V6, Kapteenin lupa 1.12. klo 16.20).
+- Haara `v13-ulkoasu`, kaikki pushattu, ei squashia, rebasea eikä force pushia:
+  - `971878a` V7: laskuri kävijän käyttöön (vihje "Kokeile itse", napit Keittiö / Autotalli, myyjän näkymä, työtason lähikuva; automaattinen esittely poistettu)
+  - `794e9da` V8: Kapteenin valitsemat tekstit (index.html:stä vain title)
+  - `b63e203` V9: kuvat kansioon `kuvat/` (87 tiedostoa), sivu.html 2 874 550 → 296 797 tavua
+  - `81d8d21` V10: etusivun tekstiosio hakuroboteille, JSON-LD ja sitemapin lastmod (index.html: vain sallitut rivit)
+  - `d6714d2` docs: avoimet kysymykset ja suunnitelma
+- `gh-pages` (`dc54c19`), `sivusto-lahde` (`b1b15a8`) ja sinoetic.com ennallaan.
+- **Todennettu (pikatarkistus, kukin kerran, taustaselain 1280×600@1,5 ja 390×844@3):**
+  - **V7:** laskuri ei liiku itsestään, vihje näkyy ja häviää, napit vaihtavat keittiön ja tallin (myös näppäimistöllä), lähikuva aukeaa Työtasossa ja kuvat ladataan vasta silloin, myyjän näkymä aukeaa ja sulkeutuu molemmissa (Esc, kohdistus palaa nappiin). 0 virhettä. Kortin ja laskurin mitat tietokoneella ennallaan; puhelimella kortti 58 px korkeampi (napit tekstin alla).
+  - **V8:** otsikko ei vuoda eikä sana katkea leveyksillä 320–1920 px (puhelimella kolme riviä). Intro ajettu kerran: valmis 17,8 s, 0 virhettä.
+  - **V9:** ensinäkymä, laskurikortti ja Sointi One ennen ja jälkeen 0 eroavaa pikseliä (1280×600@1,5). Tallin 36 yhdistelmää klikattu läpi, 0 virhettä. Hitaalla verkolla vanha kuva pysyy, kunnes uusi on valmis.
+  - **V10 (rakennettu versio):** JavaScript päällä tekstiosio ei näy yhdessäkään kuvassa (kone ja puhelinpolku), kuvavertailu edelliseen 0 eroavaa pikseliä. JavaScript pois: tekstisivu näkyy ja vierii. Raaka-HTML:ssä 2 951 merkkiä tekstiä, yksi sisällöllinen h1. Rakennus menee läpi (142 tiedostoa) ja pysähtyy, kun tekstiä muutetaan tahallaan (kolme koetta).
+- **Todentamatta, tehtävä ennen julkaisua:** täysi testaus kolmessa koossa, intro luonnollisena ajona V9:n ja V10:n jälkeen, oikea puhelin, Safari ja Firefox, tekstinpoimijat ja robottitunnisteet julkaistusta sivusta, 11 koon ja tekstien tarkistus.
+- Avoimet kysymykset: `docs/avoimet-kysymykset.md` haarassa `v13-ulkoasu` (9 kpl; tärkein: tallin 27 uutta kuvaa samasta sarjasta ja intron sovitus uusiin teksteihin).
+- Raportti: `_vertailu/v13/RAPORTTI-v13-jatko.md` (ei repossa).
+
 ## 1.12.2026 klo 15.57 – WT-163: v13-ulkoasu työhaarassa (EI julkaistu)
 
 - Tehtävänanto: `_vertailu/v13/CODE-TEHTAVA-v13.md` (SOS WT-163). Ei generointeja, 0 krediittiä. Ei julkaisua eikä mergeä.
