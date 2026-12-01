@@ -18,6 +18,8 @@
 //       vain kommentit ja ylimääräiset välilyönnit lähtevät.
 //     - CSS: oma pieni lukija, joka poistaa vain /* … */ -kommentit merkkijonojen ulkopuolelta (ei muuta CSS:ää).
 //  4. Lopuksi tarkistukset: ei kommentteja, ei localStoragea, sessionStoragea eikä ?testi-tilaa, ja luettelo sisäisistä sanoista.
+//  5. Kuvakansio kuvat/ (sivu.html:n kuvat erillisinä tiedostoina) kopioidaan sellaisenaan. Julkaisu pysähtyy, jos sivu.html viittaa
+//     kuvaan, jota kansiossa ei ole, jos kansiossa on kuva, johon sivu ei viittaa, tai jos sivulle on jäänyt sisäisiä base64-kuvia.
 //
 // Käyttö:  cd tyokalut && npm install && node julkaisu-siivous.mjs <lähdekansio> <tyhjä kohdekansio>
 //          (esim. node julkaisu-siivous.mjs .. ../../sinoetic-com-julkaisu)
@@ -197,9 +199,22 @@ for (const s of tiedostot) {
   raportti.tiedostot.push({ tiedosto: s, ennen: lahde.length, jalkeen: ulos.length, sha256: sha(ulos), kommentit: laskuri });
 }
 
+// ---------- 5. kuvakansio ----------
+{
+  const sivu = fs.readFileSync(path.join(KOHDE, 'sivu.html'), 'utf8');
+  const viitteet = new Set(sivu.match(/kuvat\/[A-Za-z0-9._-]+\.(?:webp|jpg|png|avif)/g) || []);
+  const mukana = new Set(raportti.tiedostot.map(t => t.tiedosto).filter(t => t.startsWith('kuvat/')));
+  const puuttuu = [...viitteet].filter(v => !mukana.has(v)), ylim = [...mukana].filter(m => !viitteet.has(m));
+  if (puuttuu.length) throw new Error(`sivu.html viittaa kuviin, joita ei ole kansiossa kuvat/: ${puuttuu.join(', ')}`);
+  if (ylim.length) throw new Error(`kansiossa kuvat/ on tiedostoja, joihin sivu.html ei viittaa: ${ylim.join(', ')}`);
+  if (/data:image\/(?:webp|jpeg|png|avif);base64,/.test(sivu)) throw new Error('sivu.html: sivun sisäisiä base64-kuvia jäi');
+  raportti.kuvat = { kpl: mukana.size, tavua: raportti.tiedostot.filter(t => t.tiedosto.startsWith('kuvat/')).reduce((a, t) => a + t.jalkeen, 0) };
+}
+
 // tuloste
 const yht = (k) => raportti.tiedostot.reduce((a, t) => a + t[k], 0);
 console.log(`Julkaistaan ${raportti.tiedostot.length} tiedostoa, ${yht('ennen')} -> ${yht('jalkeen')} tavua.`);
+console.log(`Kuvakansio kuvat/: ${raportti.kuvat.kpl} tiedostoa, ${raportti.kuvat.tavua} tavua; kaikki sivu.html:n viittaukset löytyvät.`);
 console.log('Ei julkaista:'); for (const p of raportti.poistettu) console.log(`  ${p.tiedosto} (${p.koko} t): ${p.syy}`);
 console.log('Siivotut tiedostot (kommentit: HTML / CSS / JS-lohko / JS-rivi):');
 for (const t of raportti.tiedostot.filter(t => /\.(html|js)$/.test(t.tiedosto))) {
