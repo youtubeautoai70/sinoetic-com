@@ -2,6 +2,31 @@
 
 Tähän kirjataan vain todennettu tila commit-tunnisteineen.
 
+## 1.12.2026 klo 15.57 – WT-163: v13-ulkoasu työhaarassa (EI julkaistu)
+
+- Tehtävänanto: `_vertailu/v13/CODE-TEHTAVA-v13.md` (SOS WT-163). Ei generointeja, 0 krediittiä. Ei julkaisua eikä mergeä.
+- Haara `v13-ulkoasu` (pohjana `sivusto-lahde` `b1b15a8`), kaikki pushattu:
+  - `779ed89` V0 suunnitelma
+  - `0209c39` V1 ulkoasu
+  - `f544b33` V2 projektikortti
+  - `d550895` V3 Sointi One
+  - `b1b7c3a` V4 hintalaskuri kokeiltavaksi
+  - `007c178` V5 suunnitelma ja `docs/avoimet-kysymykset.md`
+- sivu.html sha256 `9c91897c5f9ed9b51afafe1b81907658c31c41de1eb206192531777d70d8ba7a`. gh-pages ja sinoetic.com ennallaan (`dc54c19`).
+- **Todennettu:**
+  - **V1:** laskettu tyyli = prototyyppi `sinoetic-v13b.html` kahdeksassa koossa (1440×790, 1280×600@1,5, 390×844@3, 1920×1080, 834×1112@2, 600×900, 760×900, 1024×768). Ainoat erot ovat prototyypin poistetut `::before`-viivat ja valokeilan alipikseli.
+  - **V2:** vaihekestot ±14 ms odotetusta (vaihe 1 +233 ms, josta 220 ms on häivytys), tauko ja jatko samasta kohdasta, klikkaus ja Enter toimivat.
+  - **V3:** kierros 29,1 s → 13,2 s, ensimmäinen liike 2,2 s → 1,5 s, pysähdykset 0,59–0,62 s, ei etenemistä 35 %:ssa.
+  - **V4:** ensimmäinen klikkaus pysäyttää esittelyn, kuva ja hinta vaihtuvat, hiiri, näppäimistö ja napautus toimivat.
+  - Pikatarkistus jokaisen vaiheen jälkeen (1280×600@1,5, taustaselain): 0 konsoli- ja JS-virhettä.
+- **Todentamatta, tehtävä ennen julkaisua:**
+  - täysi testaus kolmessa koossa V2–V4:n jälkeen
+  - intro luonnollisena ajona V2–V4:n jälkeen
+  - oikea puhelin (pyyhkäisy laskurin päällä)
+  - 11 koon ja tekstien tarkistus
+  - siivousskriptin rakennus lopullisesta versiosta
+- Avoimet kysymykset: `docs/avoimet-kysymykset.md` haarassa `v13-ulkoasu`.
+
 ## 1.12.2026 klo 13.52 – WT-164: julkaistun sivun siivous julkaistu (kommentit ja testityökalut pois)
 
 - Tehtävänanto: `_vertailu/julkaisu/CODE-TEHTAVA-siivous.md` (SOS WT-164). Kapteenin julkaisulupa saatiin 1.12. Ei generointeja, 0 krediittiä.
