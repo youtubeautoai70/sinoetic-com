@@ -784,6 +784,9 @@ body::after{content:"";position:fixed;inset:0;z-index:60;pointer-events:none;opa
 #yhteys footer.s-ala{background:#05090E;box-shadow:0 0 0 100vmax #05090E;clip-path:inset(0 -100vmax -100vmax);padding-top:clamp(44px,5vw,72px)}
 /* Verkkosivut-kortin pikkusivun ylämerkki sivun omalla fontilla */
 .w-kick{font-family:"Schibsted Grotesk",system-ui,sans-serif;text-transform:none;letter-spacing:0}
+/* Hintalaskuri kokeiltavaksi: painikkeet näyttävät painettavilta, ja näppäimistön kohdistus näkyy */
+.lk [role="button"]{cursor:pointer}
+.lk [role="button"]:focus-visible{outline:2px solid var(--lk-k,#1E5C4B);outline-offset:-2px}
 @media (max-width:900px){#eteneminen .p-vasen,#eteneminen .p-projekti{grid-column:1/-1}}
 @media (max-width:600px){.pp-nimi{display:none}.pp-yla{flex-direction:column}#eteneminen .p-vasen .s-nappi{align-self:stretch}}
 </style><style id="v13-ensinakyma">
@@ -1052,7 +1055,7 @@ function LkKohtaus(el,C){
   el.innerHTML='<div class="lk-sel"><i></i><i></i><i></i><span><svg viewBox="0 0 10 10"><path d="M3 4.500V3a2 2 0 014 0v1.500M2.200 4.500h5.600v4H2.200z" fill="none" stroke="currentColor" stroke-width="1"/></svg>'+C.osoite+'</span><em></em></div>'+
    '<div class="lk-nav"><b><i></i>'+C.yritys+'</b>'+C.valikko.map(function(v,i){return "<span"+(i==2?' class="on"':"")+">"+v+"</span>"}).join("")+"<u>"+C.ylanappi+"</u></div>"+
    '<div class="lk-runko"><div class="lk-vasen"><div class="lk-kuva"><div class="lk-merkki"></div><div class="lk-havainne">Havainnekuva · päivittyy valintojen mukaan</div></div>'+
-   '<div class="lk-vaiheet" style="grid-template-columns:repeat('+C.VA.length+',1fr)"></div><div class="lk-kysymys"><div><b class="lk-q"></b><small class="lk-q2"></small></div><span class="lk-edell">‹ Edellinen</span><span class="lk-seur">Seuraava ›</span></div><div class="lk-kortit"></div></div>'+
+   '<div class="lk-vaiheet" style="grid-template-columns:repeat('+C.VA.length+',1fr)"></div><div class="lk-kysymys"><div><b class="lk-q"></b><small class="lk-q2"></small></div><span class="lk-edell" role="button" tabindex="0">‹ Edellinen</span><span class="lk-seur" role="button" tabindex="0">Seuraava ›</span></div><div class="lk-kortit"></div></div>'+
    '<aside class="lk-oikea"><small class="lk-ots">'+C.omasi+'</small><div class="lk-nimi"></div><div class="lk-hintaots"><small>Hinta-arvio</small><i>Esimerkkihinta</i></div>'+
    '<div class="lk-hinta"><span>noin</span> <b class="lk-hintaluku"></b> <span>€</span></div><div class="lk-kk">tai alkaen <b class="lk-kkluku"></b> €/kk · 60 kk</div><dl class="lk-erittely"></dl>'+
    '<p class="lk-huom">'+C.huom+'</p><div class="lk-cta">'+C.cta+'</div><div class="lk-linkit"><span>Kopioi linkki</span><span>Tallenna PDF</span></div><div class="lk-sino">Hintalaskuri · <b>Sinoetic</b></div></aside></div>'+
@@ -1065,9 +1068,9 @@ function LkKohtaus(el,C){
   function eur(x){return String(Math.round(x)).replace(/\B(?=(\d{3})+(?!\d))/g," ");}
   function summa(){return C.pohja+VA.reduce(function(s,v){return s+(v.o.length?opt(v.id,T[v.id])[2]:0)},0);}
   function vaiheet(){$(".lk-vaiheet").innerHTML=VA.map(function(v,i){var a=v.o.length?opt(v.id,T[v.id])[4]||opt(v.id,T[v.id])[1]:(nyt==VA.length-1?"Valmis":"–");
-    return '<div class="'+(i==nyt?"on":"")+(i<nyt?" tehty":"")+'"><small>'+v.n+"</small><b>"+a+"</b></div>";}).join("");}
+    return '<div class="'+(i==nyt?"on":"")+(i<nyt?" tehty":"")+'" role="button" tabindex="0" data-vi="'+i+'"'+(i==nyt?' aria-current="step"':'')+'><small>'+v.n+"</small><b>"+a+"</b></div>";}).join("");}
   function kortit(){var v=VA[nyt];$(".lk-q").textContent=v.q;$(".lk-q2").textContent=v.q2;$(".lk-kortit").classList.toggle("n4",v.o.length>=4);
-    $(".lk-kortit").innerHTML=v.o.map(function(o,i){return '<div class="lk-kortti'+(T[v.id]==o[0]?" on":"")+'" data-id="'+o[0]+'" style="animation-delay:'+(i*60)+'ms"><img src="'+C.THU[o[3]]+'" alt=""><div><b>'+o[1]+"</b><em"+(o[2]?"":' class="sis"')+">"+(o[2]?"+ "+eur(o[2])+" €":"Sisältyy")+"</em></div></div>";}).join("")||
+    $(".lk-kortit").innerHTML=v.o.map(function(o,i){return '<div class="lk-kortti'+(T[v.id]==o[0]?" on":"")+'" role="button" tabindex="0" aria-pressed="'+(T[v.id]==o[0])+'" data-id="'+o[0]+'" style="animation-delay:'+(i*60)+'ms"><img src="'+C.THU[o[3]]+'" alt=""><div><b>'+o[1]+"</b><em"+(o[2]?"":' class="sis"')+">"+(o[2]?"+ "+eur(o[2])+" €":"Sisältyy")+"</em></div></div>";}).join("")||
      '<div class="lk-kortti lk-valmis"><div><b>Valintasi on tallessa</b><em>Myyjä näkee saman kuvan ja erittelyn kuin sinä.</em></div></div><div class="lk-kortti lk-valmis"><div><b>Vastaus yhden arkipäivän kuluessa</b><em>Saat tarjouksen sähköpostiisi.</em></div></div>';}
   function erittely(vilkku){$(".lk-erittely").innerHTML=C.rivit(T,opt).map(function(r){return '<div class="'+(r[2]&&r[2]==vilkku?"vilkku":"")+'"><dt>'+r[0]+"</dt><dd>"+(typeof r[1]=="number"?(r[1]?eur(r[1])+" €":"sisältyy"):r[1])+"</dd></div>";}).join("");
     if(vilkku)setTimeout(function(){var e=el.querySelector(".vilkku");if(e)e.classList.remove("vilkku");},60);}
@@ -1096,7 +1099,22 @@ function LkKohtaus(el,C){
     myoh(valmis,t);
   }
   nollaa();
-  return {aja:aja,nollaa:nollaa,aseta:function(tila,vi){T=tila;aseta(vi||0,null,true);},kuva:kuva};
+  /* v13 (WT-163 V4): kävijä voi kokeilla laskuria. Ensimmäinen klikkaus tai näppäinpainallus pysäyttää automaattisen esittelyn (kun).
+     Vain click ja keydown: kosketus ei estä sivun vieritystä. Tarjouspyyntönappi ei ole kävijälle painettava (esittely näyttää sen lähetettynä). */
+  var kayt=false,kun=null;
+  function pysayta(){AJ.forEach(clearTimeout);AJ=[];hiiri.style.display="none";[].forEach.call(el.querySelectorAll(".paino"),function(e){e.classList.remove("paino");});}
+  function kohdista(sel){var e=el.querySelector(sel);if(e&&e.focus)e.focus({preventScroll:true});}
+  function toiminto(e){
+    var t=e.target.closest&&e.target.closest("[data-vi],[data-id],.lk-edell,.lk-seur");if(!t||!el.contains(t))return;
+    if(!kayt){kayt=true;if(kun)kun();pysayta();}
+    var fokus=t===document.activeElement;
+    if(t.hasAttribute("data-vi")){nyt=+t.getAttribute("data-vi");vaiheet();kortit();if(fokus)kohdista('[data-vi="'+nyt+'"]');}
+    else if(t.hasAttribute("data-id")){var id=t.getAttribute("data-id");aseta(nyt,id);if(fokus)kohdista('.lk-kortti[data-id="'+id+'"]');}
+    else{var u=nyt+(t.classList.contains("lk-seur")?1:-1);if(u>=0&&u<VA.length){nyt=u;vaiheet();kortit();}}
+  }
+  el.addEventListener("click",toiminto);
+  el.addEventListener("keydown",function(e){if((e.key==="Enter"||e.key===" ")&&e.target.getAttribute&&e.target.getAttribute("role")==="button"){e.preventDefault();toiminto(e);}});
+  return {aja:aja,nollaa:nollaa,aseta:function(tila,vi){T=tila;aseta(vi||0,null,true);},kuva:kuva,pysayta:pysayta,kun:function(f){kun=f;}};
 }
 function LkKeittio(KUV,THU){
   var LY=["valitila","ovet-savi","ovet-sininen","ovet-pahkina","taso-kompakti","taso-kivi","taso-keraaminen","koneet-parempi","koneet-paras","saareke","saareke-ovet-savi","saareke-ovet-sininen","saareke-ovet-pahkina","saareke-taso-kompakti","saareke-taso-kivi","saareke-taso-keraaminen","led-2"],IM={};
@@ -1142,8 +1160,10 @@ function LkOhjaus(root,KK,KT,TK,TT){
     uusiK.nollaa();uusi.classList.remove("piilo");uusi.classList.add("tulee");uusiK.kuva.classList.add("rak");valo.classList.remove("aja");void valo.getBoundingClientRect();valo.classList.add("aja");
     setTimeout(function(){vanha.classList.add("piilo");uusi.classList.remove("tulee");uusiK.kuva.classList.remove("rak");jalkeen();},1200);
   }
-  function k1(){K.aja(function(){vaihda(b,a,G,k2);});}
-  function k2(){G.aja(function(){vaihda(a,b,K,k1);});}
+  function k1(){if(kayt)return;K.aja(function(){if(!kayt)vaihda(b,a,G,k2);});}
+  function k2(){if(kayt)return;G.aja(function(){if(!kayt)vaihda(a,b,K,k1);});}
+  /* v13 (WT-163 V4): kävijän ensimmäinen klikkaus pysäyttää esittelyn ja vuorottelun; näkyvissä oleva laskuri jää kokeiltavaksi */
+  var kayt=false;function kayttaja(){kayt=true;K.pysayta();G.pysayta();}K.kun(kayttaja);G.kun(kayttaja);
   return {kaynnista:k1,K:K,G:G,nayta:function(kumpi){(kumpi=="talli"?a:b).classList.add("piilo");(kumpi=="talli"?b:a).classList.remove("piilo");},vaihda:function(){vaihda(b,a,G,function(){});}};
 }
 
