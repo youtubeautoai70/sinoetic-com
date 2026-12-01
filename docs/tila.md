@@ -2,6 +2,22 @@
 
 Tähän kirjataan vain todennettu tila commit-tunnisteineen.
 
+## 1.12.2026 klo 19.57 – WT-163: v13 jatko 2, V11–V13 työhaarassa (EI julkaistu)
+
+- Tehtävänanto: Perämiehen "CODE-TEHTÄVÄ: sinoetic.com v13, jatko 2 (V11–V13)" 1.12. Ei generointeja, 0 krediittiä. Ei julkaisua eikä yhdistyksiä. index.html:ään ei koskettu.
+- Haara `v13-ulkoasu`, kaikki pushattu, ei squashia, rebasea eikä force pushia:
+  - `6ffa5c2` V11: Näin se etenee = otsikkokortti ja neljä avautuvaa vaihetta (vaihtoehto C); `0dd5575` vaiheiden tunnisteet
+  - `375b6c0` V12: Verkkosivut-kortin laitenäkymät (läppäri, tabletti, puhelin), ruudulla sivu itse upotettuna
+  - `e126c9b` V13: avoimet kysymykset ja suunnitelma
+- `gh-pages` (`dc54c19`), `sivusto-lahde` (`b1b15a8`) ja sinoetic.com ennallaan.
+- **Todennettu (pikatarkistus, kukin kerran, taustaselain 1280×600@1,5 ja 390×844@3, 0 konsolivirhettä):**
+  - **V11:** vaiheet vaihtuvat itsestään (mitatut kestot 8,6–9,3 s, odotetut 8,5–9,2 s) ja painamalla tai Enterillä; siirtymän aikana otsikoiden rivitys ei muutu eikä mikään vuoda; palkki pysähtyy, kun osio ei näy; puhelimella kortin korkeus sama joka vaiheessa (492 px); ilman JavaScriptiä kaikki neljä vaihetta näkyvät; vähennetyllä liikkeellä ei automaattista vaihtoa.
+  - **V12:** kaikki kolme laitetta, yksi vaihto kesken siirtymän ja automaattinen vaihto (2,6 / 2,6 / 3,2 s); upotettu sivu täyttää ruudun leveydellä 1440, 834 ja 390 px ilman vuotoa; kehys luodaan vasta kortin lähestyessä; upotetussa sivussa ei ensinäkymää, laskuria, WebGL-taustaa eikä sisäkkäistä laitetta.
+  - **V13:** rakennus väliaikaiseen kansioon meni läpi (142 tiedostoa), etusivun tekstiosio 2 951 merkkiä ja täsmää sivu.html:n tekstiin.
+- **Todentamatta, tehtävä ennen julkaisua:** täysi testaus kolmessa koossa, intro luonnollisena ajona, oikea puhelin (erityisesti laitteen vaihdon sulavuus), Safari ja Firefox, 11 koon ja tekstien tarkistus.
+- Avoimet kysymykset: `docs/avoimet-kysymykset.md` haarassa `v13-ulkoasu` (8 kpl).
+- Raportti: `_vertailu/v13/RAPORTTI-v13-jatko-2.md` (ei repossa). Katselukopio: `_vertailu/v13/v13-jatko-2/sivu.html`.
+
 ## 1.12.2026 klo 17.38 – WT-163 ja WT-165: v13 jatko V6–V10 työhaarassa (EI julkaistu)
 
 - Tehtävänanto: Perämiehen "CODE-TEHTÄVÄ: sinoetic.com v13, jatko (V6–V10)" 1.12. Ei generointeja, 0 krediittiä. Ei julkaisua.
