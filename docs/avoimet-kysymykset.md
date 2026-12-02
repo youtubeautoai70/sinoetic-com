@@ -1,6 +1,6 @@
 # Avoimet kysymykset – sinoetic.com v13 (SOS WT-163, WT-165 ja WT-161)
 
-Päivitetty 2.12.2026 jatkon 4 välitavoitteen V18 jälkeen, haara `v13-ulkoasu`. Vastaukset antaa Kapteeni, ellei toisin mainita. Code ei ole arvannut näitä. Kohtien numerot ovat samat kuin aiemmissa versioissa, ja uudet kohdat jatkavat numerointia.
+Päivitetty 2.12.2026 jatkon 5 välitavoitteiden V20–V21 jälkeen, haara `v13-ulkoasu`. Vastaukset antaa Kapteeni, ellei toisin mainita. Code ei ole arvannut näitä. Kohtien numerot ovat samat kuin aiemmissa versioissa, ja uudet kohdat jatkavat numerointia.
 
 ## Avoimet
 
@@ -13,10 +13,14 @@ Päivitetty 2.12.2026 jatkon 4 välitavoitteen V18 jälkeen, haara `v13-ulkoasu`
   - Ruudulla on sivu itse upotettuna. Vaihdon aikana upotetun sivun leveys muuttuu joka kuvalla, mikä asettelee sen uudelleen.
   - Tietokoneen taustaselaimella tämä toimi virheittä, mutta sulavuutta oikealla puhelimella ei ole mitattu. Jos se nykii, vaihtoehto on kevyt pienoiskopio (tehtävänannon vaihtoehto 2).
   - V18 (2.12.): laitteen ulkoasu ja siirtymä korjattiin Kapteenin 2.12. palautteen mukaan (koneen kulmat ja näppäimistö, puhelimen ruudun kulmat, siirtymän ajoitus). Sisältö näkyy koko vaihdon ajan (Kapteenin valinta B), joten upotettu sivu asetellaan uudelleen joka ruudulla vaihdon ajan. Jos se nykii oikealla puhelimella, asia palaa Kapteenille.
+  - V20 (2.12.): puhelinleveydellä upotetun kopion reunavälejä levennettiin (390 px:ssä yläpalkki 14 px ja kortit 30 px reunasta), ja sivu alkaa laitteen saarekkeen alta (Kapteenin valinta A 2.12.). Kone ja tabletti sekä oikea sivu eivät muuttuneet. Kohta jää avoimeksi.
 - **9. Välilehden kuvake** odottaa logon valintaa. Nyt kuvake on tyhjä (`<link rel="icon" href="data:,">`).
 - **10. Analytiikka:** päätetään Cloudflare-siirron yhteydessä. Nyt sivulla ei ole analytiikkaa.
 - **11. AI-chatbot kokeiltavaksi:** tehdään omana tehtävänään julkaisun jälkeen.
 - **12. Tietosuojaselosteen päiväys** tarkistetaan julkaisupäivänä. Nyt päiväys on "Päivitetty 2.12.2026" (V15).
+- **13. Demojen pysähtyminen oikeassa taustavälilehdessä (tarkistetaan ennen julkaisua).**
+  - V21 (2.12.): demojen kellot käyvät vain, kun näyttö on näkyvissä ja välilehti on esillä, ja tekoälyavustajan kierros peruu edellisen kierroksen ajastimet (Kapteenin havainto: seitsemän samaa asiakkaan viestiä peräkkäin).
+  - Testattu vain jäljiteltynä (`document.hidden` ja `visibilitychange` taustaselaimessa). Oikeaa taustavälilehteä oikeassa Chromessa (ja puhelimella) ei ole kokeiltu.
 
 ## Ratkaistut (Kapteeni 2.12.2026)
 
