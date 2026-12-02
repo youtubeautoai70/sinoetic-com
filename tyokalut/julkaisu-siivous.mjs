@@ -26,7 +26,8 @@
 //     Julkaisu pysähtyy, jos paikka ei ole tyhjä, jos sivu.html:n rakenne on muuttunut niin, ettei jotain kohtaa löydy, tai jos valmiin
 //     etusivun osion teksti ei täsmää valmiin sivu.html:n tekstiin (tarkistus lukee tekstin eri reittiä kuin generointi).
 //     Samalla tarkistetaan, että JSON-LD:n sähköposti ja puhelin ovat samat kuin sivulla ja virallinen nimi (legalName) näkyy
-//     alatunnisteessa, ja sitemap.xml saa lastmod-päivät
+//     alatunnisteessa, että og:image-osoitteen jakokuva (jakokuva.jpg, tehdään reseptillä tyokalut/jakokuva.css) on julkaisussa
+//     og:image:width/height-rivien kokoisena, ja sitemap.xml saa lastmod-päivät
 //     (lähteen viimeisin git-commit kullekin osoitteelle, joten sama commit tuottaa saman tiedoston).
 //
 // Käyttö:  cd tyokalut && npm install && node julkaisu-siivous.mjs <lähdekansio> <tyhjä kohdekansio>
@@ -306,6 +307,17 @@ function tarkistaJsonLd(indexHtml, sivuHtml) {
   const kielletyt = ['logo', 'vatID', 'taxID', 'address'].filter(k => k in org); if (kielletyt.length) throw new Error(`JSON-LD: kentät ${kielletyt.join(', ')} eivät kuulu mukaan (Kapteeni 2.12.2026)`);
   return { WebSite: ws.name + ' ' + ws.url, Organization: `${org.name} (${org.legalName}), ${org.email}, ${org.telephone}` };
 }
+// Jakokuva (Open Graph, Kapteeni 2.12.2026): og:image-osoitteen tiedosto on julkaisussa, ja sen mitat ovat samat kuin og:image:width/height.
+function tarkistaJakokuva(indexHtml) {
+  const meta = (p) => { const m = indexHtml.match(new RegExp(`<meta property="${p}" content="([^"]*)">`)); return m ? m[1] : null; };
+  const osoite = meta('og:image'); if (!osoite) return 'ei og:image-riviä';
+  const m = osoite.match(/^https:\/\/sinoetic\.com\/([A-Za-z0-9._-]+\.jpg)$/); if (!m) throw new Error(`og:image ${osoite}: odotettu https://sinoetic.com/<nimi>.jpg`);
+  const tiedosto = path.join(KOHDE, m[1]); if (!fs.existsSync(tiedosto)) throw new Error(`og:image ${osoite}: tiedosto ${m[1]} puuttuu julkaisusta`);
+  const d = fs.readFileSync(tiedosto); let i = 2, koko = null;
+  while (i < d.length && d[i] === 0xFF) { const mk = d[i + 1], n = d.readUInt16BE(i + 2); if (mk >= 0xC0 && mk <= 0xC2) { koko = [d.readUInt16BE(i + 7), d.readUInt16BE(i + 5)]; break; } i += 2 + n; }
+  if (!koko || String(koko[0]) !== meta('og:image:width') || String(koko[1]) !== meta('og:image:height')) throw new Error(`og:image ${m[1]}: mitat ${koko} eivät täsmää og:image:width/height-riveihin`);
+  return `${m[1]} ${koko.join('x')}, ${d.length} tavua`;
+}
 // sitemap.xml: lastmod = lähteen viimeisin git-commit osoitteen tiedostoille (etusivu: kaikki paitsi tietosuoja.html ja työkalut).
 function lisaaLastmod(xml) {
   const paiva = (...polut) => {
@@ -365,7 +377,7 @@ for (const s of tiedostot) {
 // ---------- 6. tekstiosio, JSON-LD ja sitemap valmiista tiedostoista ----------
 {
   const idx = fs.readFileSync(path.join(KOHDE, 'index.html'), 'utf8'), sivu = fs.readFileSync(path.join(KOHDE, 'sivu.html'), 'utf8');
-  raportti.tekstiosio = tarkistaTekstiosio(idx, sivu); raportti.jsonld = tarkistaJsonLd(idx, sivu);
+  raportti.tekstiosio = tarkistaTekstiosio(idx, sivu); raportti.jsonld = tarkistaJsonLd(idx, sivu); raportti.jakokuva = tarkistaJakokuva(idx);
   raportti.sitemap = [...fs.readFileSync(path.join(KOHDE, 'sitemap.xml'), 'utf8').matchAll(/<loc>([^<]+)<\/loc><lastmod>([^<]+)<\/lastmod>/g)].map(m => m[1] + ' ' + m[2]);
 }
 
@@ -375,6 +387,7 @@ console.log(`Julkaistaan ${raportti.tiedostot.length} tiedostoa, ${yht('ennen')}
 console.log(`Kuvakansio kuvat/: ${raportti.kuvat.kpl} tiedostoa, ${raportti.kuvat.tavua} tavua; kaikki sivu.html:n viittaukset löytyvät.`);
 console.log(`Etusivun tekstiosio: ${raportti.tekstiosio.merkkeja} merkkiä, h1 "${raportti.tekstiosio.h1}"; teksti täsmää sivu.html:n tekstiin.`);
 console.log(`JSON-LD: WebSite ${raportti.jsonld.WebSite}; Organization ${raportti.jsonld.Organization}. Sitemap: ${raportti.sitemap.join('; ')}`);
+console.log(`Jakokuva (og:image): ${raportti.jakokuva}.`);
 console.log('Ei julkaista:'); for (const p of raportti.poistettu) console.log(`  ${p.tiedosto} (${p.koko} t): ${p.syy}`);
 console.log('Siivotut tiedostot (kommentit: HTML / CSS / JS-lohko / JS-rivi):');
 for (const t of raportti.tiedostot.filter(t => /\.(html|js)$/.test(t.tiedosto))) {
