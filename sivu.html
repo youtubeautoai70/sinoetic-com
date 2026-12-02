@@ -546,40 +546,47 @@ body::after{content:"";position:fixed;inset:0;z-index:60;pointer-events:none;opa
 .b-c{background:radial-gradient(70% 50% at 50% 80%,rgb(var(--ak)/.07),transparent 70%),linear-gradient(180deg,#0B1217,#080D11)}
 .s-m .lk{box-shadow:0 0 0 1px rgba(255,255,255,.12),0 40px 80px -30px rgba(0,0,0,.9)}
 
-/* verkkosivut-ruutu: yksi laite, joka muuttuu valinnan mukaan läppäristä tabletiksi ja puhelimeksi. Skripti laskee mitat lavan koosta,
-   ja vaihto on yksi liukuva muodonmuutos (1,1 s). Ruudulla on sivu itse upotettuna (ks. html.ruutu alempana). */
+/* verkkosivut-ruutu: yksi laite, joka muuttuu valinnan mukaan läppäristä tabletiksi ja puhelimeksi.
+   Skripti laskee mitat lavan koosta ja asettaa siirtymien ajoituksen. Sisältö näkyy koko vaihdon ajan.
+   Läppärin alaosa tulee esiin vasta, kun runko on läppärin muotoinen, ja lähtee ensin, kun läppäristä siirrytään pois. */
 .w-lava{flex:1;min-height:0}
 .w-laite{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;--e:cubic-bezier(.65,0,.25,1)}
-.w-laite.heti *{transition:none!important}
+.w-laite.heti,.w-laite.heti *{transition:none!important}
 .w-ryhma{position:relative;display:flex;flex-direction:column;align-items:center}
 /* runko: metallireunus, sen sisällä musta lasi ja ruutu */
 .w-keho{position:relative;z-index:2;flex:none;box-sizing:border-box;padding:2px;background:linear-gradient(160deg,#B3BAC0 0%,#7A828A 22%,#4E565D 55%,#8A9299 100%);
-  box-shadow:0 0 0 .5px rgba(0,0,0,.6),0 1px 0 rgba(255,255,255,.25) inset,0 30px 50px -28px rgba(0,0,0,.9);
-  transition:width 1.1s var(--e),height 1.1s var(--e),border-radius 1.1s var(--e)}
-.w-lasi{position:relative;box-sizing:border-box;width:100%;height:100%;background:#050607;box-shadow:inset 0 0 0 1px rgba(255,255,255,.05);transition:padding 1.1s var(--e),border-radius 1.1s var(--e)}
-.w-ruutu{position:relative;width:100%;height:100%;overflow:hidden;background:#fff;isolation:isolate;transition:border-radius 1.1s var(--e)}
+  box-shadow:0 0 0 .5px rgba(0,0,0,.6),0 1px 0 rgba(255,255,255,.25) inset,0 30px 50px -28px rgba(0,0,0,.9)}
+.w-lasi{position:relative;box-sizing:border-box;width:100%;height:100%;background:#050607;box-shadow:inset 0 0 0 1px rgba(255,255,255,.05)}
+/* ruutu: kulmat leikataan myös clip-pathilla, koska pelkkä border-radius ei leikkaa upotettua sivua kulmista */
+.w-ruutu{position:relative;width:100%;height:100%;overflow:hidden;background:#fff;isolation:isolate}
 .w-ruutu iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0;pointer-events:none;background:#fff}
 .w-kiilto{position:absolute;inset:0;z-index:4;pointer-events:none;border-radius:inherit;background:linear-gradient(118deg,rgba(255,255,255,.085) 0%,rgba(255,255,255,.035) 24%,rgba(255,255,255,0) 44%)}
-.w-kam{position:absolute;left:50%;z-index:5;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#2C3A46,#0B0F13 70%);box-shadow:0 0 0 .6px rgba(255,255,255,.08);transition:top 1.1s var(--e),opacity .5s}
-.w-saari{position:absolute;left:50%;z-index:5;transform:translateX(-50%);border-radius:99px;background:#050607;opacity:0;transition:opacity .5s}
+.w-kam{position:absolute;left:50%;z-index:5;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#2C3A46,#0B0F13 70%);box-shadow:0 0 0 .6px rgba(255,255,255,.08);transition:opacity .4s}
+.w-saari{position:absolute;left:50%;z-index:5;transform:translateX(-50%);border-radius:99px;background:#050607;opacity:0;transition:opacity .12s linear}
 /* sivunapit (tabletti .t ja puhelin .p) */
-.w-sivunappi{position:absolute;z-index:1;border-radius:1.5px;background:linear-gradient(180deg,#B4BBC1,#6B737A);opacity:0;transition:opacity .45s}
-.w-laite[data-t="1"] .w-sivunappi.t,.w-laite[data-t="2"] .w-sivunappi.p{opacity:1;transition-delay:.55s}
-/* läppärin alaosa: sarana, näppäimistökansi perspektiivissä ja etureuna */
-.w-ala{position:relative;z-index:1;flex:none;width:0;transition:height 1s var(--e),opacity .5s}
-.w-sarana{position:absolute;left:50%;top:-1px;z-index:3;transform:translateX(-50%);border-radius:0 0 3px 3px;background:linear-gradient(180deg,#0B0D0F,#1B2024)}
-.w-kansi{position:absolute;left:50%;top:0;transform-origin:50% 0;border-radius:0 0 3% 3%/0 0 5% 5%;background:linear-gradient(180deg,#5F676E 0%,#858D94 30%,#A5ACB2 100%);box-shadow:inset 0 1px 0 rgba(0,0,0,.35),inset 0 0 0 1px rgba(255,255,255,.12)}
-.w-napp{position:absolute;left:5.5%;right:5.5%;top:9%;height:50%;display:grid;grid-template-rows:.62fr repeat(4,1fr) 1fr;gap:2.4%;padding:1.1%;border-radius:1.5%;background:#14181B;box-shadow:inset 0 0 0 1px rgba(0,0,0,.6)}
-.w-napp div{display:grid;gap:1.1%}
-.w-napp i{display:block;border-radius:12%/22%;background:linear-gradient(180deg,#23292E,#0F1215);box-shadow:inset 0 1px 0 rgba(255,255,255,.07)}
-.w-lev{position:absolute;left:31%;top:64%;width:38%;height:31%;border-radius:3%/5%;background:linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,.16));box-shadow:inset 0 0 0 1px rgba(0,0,0,.22)}
-.w-huuli{position:absolute;left:50%;bottom:0;transform:translateX(-50%);border-radius:0 0 9px 9px/0 0 6px 6px;background:linear-gradient(180deg,#D5DADE 0%,#8D959C 45%,#4D555C 100%);box-shadow:0 16px 22px -12px rgba(0,0,0,.95)}
-.w-huuli i{position:absolute;left:50%;top:0;width:15%;height:45%;margin-left:-7.5%;border-radius:0 0 5px 5px;background:linear-gradient(180deg,#5A6269,#7E868D)}
-.w-laite[data-t="1"] .w-ala,.w-laite[data-t="2"] .w-ala{opacity:0}
+.w-sivunappi{position:absolute;z-index:1;border-radius:1.5px;background:linear-gradient(180deg,#B4BBC1,#6B737A);opacity:0;transition:opacity .25s}
+.w-laite[data-t="1"] .w-sivunappi.t,.w-laite[data-t="2"] .w-sivunappi.p{opacity:1;transition:opacity .4s .85s}
+/* läppärin alaosa: sarana, näppäimistötaso perspektiivissä ja etureuna */
+.w-ala{position:relative;z-index:1;flex:none;width:0;transform-origin:50% 0}
+.w-laite[data-t="1"] .w-ala,.w-laite[data-t="2"] .w-ala{opacity:0;transform:scaleY(.25)}
+.w-sarana{position:absolute;left:50%;top:-1px;z-index:3;transform:translateX(-50%);border-radius:0 0 3px 3px;background:linear-gradient(180deg,#07090A,#1A1F23)}
+.w-kansi{position:absolute;left:50%;top:0;transform-origin:50% 0;background:linear-gradient(180deg,#4A5259 0%,#7B838A 7%,#979EA5 42%,#B4BAC0 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),inset 0 3px 4px rgba(0,0,0,.4)}
+/* näppäimistö: musta syvennys ja kuusi näppäinriviä (toimintorivi matalampi, välilyönti leveä, nuolinäppäimet puolikorkeita) */
+.w-napp{position:absolute;left:6.4%;right:6.4%;top:7.5%;height:52%;box-sizing:border-box;display:grid;grid-template-rows:.56fr 1fr 1fr 1fr 1fr 1fr;row-gap:2.6%;padding:1.5% 1%;border-radius:1.3%/2.6%;background:#060809;box-shadow:inset 0 2px 3px #000,0 1px 0 rgba(255,255,255,.3)}
+.w-napp>div{display:grid;column-gap:.85%;min-height:0}
+.w-napp i,.w-napp u{display:block;min-height:0;border-radius:9%/15%;background:linear-gradient(180deg,#3A424A 0%,#22282E 45%,#161A1E 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.26),0 1px 1px #000}
+.w-napp s{display:grid;grid-template-rows:1fr 1fr;row-gap:8%;min-height:0;text-decoration:none}
+.w-napp .pu{align-self:end;height:46%}
+/* kaiutinritilät näppäimistön molemmin puolin */
+.w-kaiutin{position:absolute;top:9.5%;width:3.1%;height:48%;opacity:.55;background-image:radial-gradient(circle,rgba(0,0,0,.75) 0 34%,transparent 38%);background-size:3px 3px}
+.w-kaiutin.v{left:1.9%}.w-kaiutin.o{right:1.9%}
+.w-lev{position:absolute;left:30%;top:64%;width:40%;height:32%;border-radius:2.5%/5%;background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.15));box-shadow:inset 0 0 0 1px rgba(0,0,0,.2),0 1px 0 rgba(255,255,255,.28)}
+.w-huuli{position:absolute;left:50%;bottom:0;transform:translateX(-50%);border-radius:0 0 12px 12px/0 0 8px 8px;background:linear-gradient(180deg,#EDF0F2 0%,#C2C8CD 16%,#8C949B 55%,#4F575E 100%);box-shadow:0 16px 22px -12px rgba(0,0,0,.95)}
+.w-huuli i{position:absolute;left:50%;top:0;width:14%;height:42%;margin-left:-7%;border-radius:0 0 5px 5px;background:linear-gradient(180deg,#5A6269,#868E95)}
 .w-laite[data-t="2"] .w-kam{opacity:0}
-.w-laite[data-t="2"] .w-saari{opacity:1;transition-delay:.5s}
+.w-laite[data-t="2"] .w-saari{opacity:1;transition:opacity .3s .9s}
 /* varjo alustaan */
-.w-varjo{position:absolute;left:50%;top:100%;z-index:0;height:20px;margin-top:-9px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.8),rgba(0,0,0,0));filter:blur(5px);transition:width 1.1s var(--e)}
+.w-varjo{position:absolute;left:50%;top:100%;z-index:0;height:20px;margin-top:-9px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.8),rgba(0,0,0,0));filter:blur(5px)}
 @media (prefers-reduced-motion:reduce){.w-laite *{transition:none!important}}
 .w-koot{position:relative;z-index:2;display:flex;align-items:center;gap:4px;margin-top:16px;font-family:var(--mono);font-size:11px;letter-spacing:.04em;text-transform:uppercase}
 .w-koot span{padding:5px 10px;border-radius:999px;color:rgba(240,245,246,.45);transition:color .4s,background .4s}
@@ -791,6 +798,8 @@ body::after{content:"";position:fixed;inset:0;z-index:60;pointer-events:none;opa
 /* Laitteen ruudun kopio (html.ruutu, osoite sivu.html?ruutu=eteneminen): sama sivu upotettuna Verkkosivut-kortin laitteen ruudulle.
    Näkyvissä ovat yläpalkki ja sivu Näin se etenee -osiosta alaspäin. Ensinäkymä ja palvelukortit ovat poissa, eikä sivua voi vierittää. */
 html.ruutu,html.ruutu body{overflow:hidden}
+/* upotetussa kopiossa ei taustasumennusta: sumennettu kerros ei leikkaudu laitteen ruudun pyöreisiin kulmiin */
+html.ruutu *{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 html.ruutu .s-hero,html.ruutu #palvelut{display:none}
 html.ruutu #eteneminen .s-kehys{padding-top:calc(var(--rako) + clamp(56px,8.5vh,66px) + clamp(26px,3vw,46px))}
 </style><style id="v13-ensinakyma">
@@ -990,7 +999,7 @@ html.ruutu #eteneminen .s-kehys{padding-top:calc(var(--rako) + clamp(56px,8.5vh,
                 <i class="w-sivunappi t" data-n="t1"></i><i class="w-sivunappi t" data-n="t2"></i><i class="w-sivunappi t" data-n="t3"></i><i class="w-sivunappi p" data-n="p1"></i><i class="w-sivunappi p" data-n="p2"></i><i class="w-sivunappi p" data-n="p3"></i><i class="w-sivunappi p" data-n="p4"></i>
                 <div class="w-lasi"><i class="w-kam"></i><div class="w-ruutu"><i class="w-saari"></i><i class="w-kiilto"></i></div></div>
               </div>
-              <div class="w-ala"><i class="w-sarana"></i><div class="w-kansi"><div class="w-napp"></div><i class="w-lev"></i></div><div class="w-huuli"><i></i></div></div>
+              <div class="w-ala"><i class="w-sarana"></i><div class="w-kansi"><i class="w-kaiutin v"></i><i class="w-kaiutin o"></i><div class="w-napp"></div><i class="w-lev"></i></div><div class="w-huuli"><i></i></div></div>
               <i class="w-varjo"></i>
             </div>
           </div>
@@ -1434,67 +1443,82 @@ window.__DATA={KK:{"saareke-taso-kivi":"kuvat/keittio-saareke-taso-kivi.webp","s
   /* ---------- ruutujen reunavalo seuraa hiirtä ---------- */
   [].forEach.call(document.querySelectorAll(".b-ruutu,.y-kortti"),function(r){r.addEventListener("pointermove",function(e){var b=r.getBoundingClientRect();r.style.setProperty("--x",(e.clientX-b.left)+"px");r.style.setProperty("--y",(e.clientY-b.top)+"px");});});
 
-  /* ---------- verkkosivut-ruutu: yksi laite, joka muuttuu läppäristä tabletiksi ja puhelimeksi (WT-163 V12) ----------
-     Kone = läppäri, Tabletti = tabletti, Puhelin = puhelin. Laitteen mitat lasketaan lavan koosta, ja vaihto on yksi liukuva muodonmuutos:
-     runko muuttaa kokoa ja kulmia, ja läppärin alaosa, sivunapit ja puhelimen saareke häipyvät esiin ja pois (CSS, 1,1 s).
-     Ruudulla on sivu itse upotettuna (sivu.html?ruutu=eteneminen, ks. html.ruutu) laitteen leveydellä 1440, 834 tai 390 px ja pienennettynä ruutuun.
-     Vaihdon aikana upotetun sivun leveys liukuu koosta toiseen ruudun leveyden mukana, joten sisältö asettuu uudelleen kuin selainikkunaa muutettaessa.
-     Kehys luodaan vasta, kun kortti lähestyy näkyvää aluetta. Sisältöä ei voi painaa eikä vierittää. */
+  /* ---------- verkkosivut-ruutu: yksi laite, joka muuttuu läppäristä tabletiksi ja puhelimeksi ----------
+     Kone = läppäri, Tabletti = tabletti, Puhelin = puhelin. Laitteen mitat lasketaan lavan koosta.
+     Vaihdossa runko muuttaa kokoa ja kulmia, ja upotettu sivu näkyy koko ajan: sen leveys seuraa ruudun leveyttä (1440, 834 tai 390 px).
+     Läppärin alaosa lähtee ensin, kun läppäristä siirrytään pois, ja tulee viimeisenä, kun läppäriin palataan. */
   (function(){
-    if(RUUTU)return;                                               /* laitteen ruudulla olevassa kopiossa ei ole laitetta (ei sisäkkäistä toistoa) */
+    if(RUUTU)return;
     var lava=$("w-lava"),d=$("w-laite"),koot=[].slice.call(document.querySelectorAll("#w-koot span")),px=$("w-px");
     var q=function(s){return d.querySelector(s);},keho=q(".w-keho"),lasi=q(".w-lasi"),ruutu=q(".w-ruutu"),ala=q(".w-ala"),kansi=q(".w-kansi"),huuli=q(".w-huuli"),
         sarana=q(".w-sarana"),kam=q(".w-kam"),saari=q(".w-saari"),varjo=q(".w-varjo"),fr=null;
     var VW=[1440,834,390],tila=-1,vw=VW[0],mista=null,raf=0,loppu=0,kello=null,nak=false;
-    /* näppäimistö: viisi näppäinriviä ja välilyöntirivi (koriste) */
-    var nh="";[14,14,14,13,12].forEach(function(n){nh+='<div style="grid-template-columns:repeat('+n+',1fr)">'+new Array(n+1).join("<i></i>")+"</div>";});
-    q(".w-napp").innerHTML=nh+'<div style="grid-template-columns:1fr 1fr 1fr 1.25fr 5.2fr 1.25fr 1fr 1fr 1fr 1fr">'+new Array(11).join("<i></i>")+"</div>";
-    /* läppärin kansi: näppäimistötaso 82 asteen kulmassa perspektiivissä; ALAK = sen näkyvä korkeus ja ALAL = etureunan leveys suhteessa ruudun leveyteen */
-    var KUL=82*Math.PI/180,SYV=.62,PERSP=2.9,KLEV=.985,SK=PERSP/(PERSP-SYV*Math.sin(KUL)),ALAK=SYV*Math.cos(KUL)*SK,ALAL=KLEV*SK,HUULI=.014;
-    /* mitat lavan koosta: w ja h = rungon ulkomitat, r ja ry = musta lasireunus, kul = rungon kulmat, rk = ruudun kulma */
+    /* näppäimistö (koriste): toimintorivi, neljä kirjainriviä ja alarivi, jossa välilyönti ja nuolinäppäimet */
+    function rivi(l,loppuosa){return '<div style="grid-template-columns:'+l.map(function(x){return x+"fr";}).join(" ")+(loppuosa?" 1fr 1fr 1fr":"")+'">'+l.map(function(){return "<i></i>";}).join("")+(loppuosa||"")+"</div>";}
+    function monta(n,a,b){var l=[];if(a)l.push(a);for(var i=0;i<n;i++)l.push(1);if(b)l.push(b);return l;}
+    q(".w-napp").innerHTML=rivi(monta(13,1.5))+rivi(monta(13,0,1.5))+rivi(monta(13,1.5))+rivi(monta(11,1.75,1.75))+rivi(monta(10,2.25,2.25))
+      +rivi([1,1,1,1.25,5,1.25,1],'<i class="pu"></i><s><u></u><u></u></s><i class="pu"></i>');
+    /* läppärin näppäimistötaso 78 asteen kulmassa perspektiivissä; ALAK = sen näkyvä korkeus ja ALAL = etureunan leveys suhteessa ruudun leveyteen.
+       Tason takareuna on täsmälleen ruudun levyinen (KLEV 1), jotta kulmiin ei jää rakoa. */
+    var ASTE=78,KUL=ASTE*Math.PI/180,SYV=.62,PERSP=2.9,KLEV=1,SK=PERSP/(PERSP-SYV*Math.sin(KUL)),ALAK=SYV*Math.cos(KUL)*SK,ALAL=KLEV*SK,HUULI=.015;
     function mitat(i){
       var W=lava.clientWidth,H=lava.clientHeight-10;
-      if(i===0){var w=Math.min(H/(1/1.56+ALAK+HUULI),W/ALAL*.985),k=(w*.026).toFixed(1)+"px";return {w:w,h:w/1.56,r:Math.max(5,w*.014),ry:Math.max(6,w*.018),kul:k+" "+k+" 3px 3px",rk:"3px"};}
+      if(i===0){var w=Math.min(H/(1/1.56+ALAK+HUULI),W/ALAL*.985),k=(w*.026).toFixed(1)+"px";return {w:w,h:w/1.56,r:Math.max(5,w*.014),ry:Math.max(6,w*.018),kul:k+" "+k+" 1px 1px",rk:3};}
       var s=i===1?.715:.487,h=H,w2=h*s;if(w2>W){w2=W;h=w2/s;}
-      return i===1?{w:w2,h:h,r:Math.max(6,w2*.04),kul:(w2*.085).toFixed(1)+"px",rk:(w2*.045).toFixed(1)+"px"}
-                  :{w:w2,h:h,r:Math.max(3.5,w2*.03),kul:(w2*.19).toFixed(1)+"px",rk:(w2*.155).toFixed(1)+"px"};
+      /* ruudun kulma = rungon kulma - reunus, jotta musta reunus on kulmissakin tasapaksu */
+      return i===1?{w:w2,h:h,r:Math.max(6,w2*.04),kul:(w2*.085).toFixed(1)+"px",rk:Math.max(3,w2*.085-2-Math.max(6,w2*.04))}
+                  :{w:w2,h:h,r:Math.max(3.5,w2*.03),kul:(w2*.19).toFixed(1)+"px",rk:Math.max(3,w2*.19-2-Math.max(3.5,w2*.03))};
     }
-    /* upotettu sivu ruutuun: leveys = laitteen leveys (siirtymän aikana lähtö- ja kohdeleveyden väliltä ruudun leveyden mukaan), pienennys = ruudun leveys / sivun leveys */
     function sovita(){
-      var sw=ruutu.clientWidth,sh=ruutu.clientHeight;if(!sw||!sh)return;
-      var m=mitat(tila),kohde=m.w-4-2*m.r;vw=VW[tila];
-      if(mista&&Math.abs(kohde-mista[0])>1){var t=Math.max(0,Math.min(1,(sw-mista[0])/(kohde-mista[0])));vw=mista[1]+(VW[tila]-mista[1])*t;}
-      if(!fr)return;
-      var k=sw/vw;fr.style.width=vw.toFixed(1)+"px";fr.style.height=(sh/k).toFixed(1)+"px";fr.style.transform="scale("+k.toFixed(5)+")";
+      var sw=ruutu.clientWidth,sh=ruutu.clientHeight;if(!sw||!sh||!fr)return;
+      var v=vw;
+      if(mista){var kohde=mitat(tila).w-4-2*mitat(tila).r;if(Math.abs(kohde-mista[0])>1){var t=Math.max(0,Math.min(1,(sw-mista[0])/(kohde-mista[0])));v=mista[1]+(VW[tila]-mista[1])*t;}}
+      var k=sw/v;fr.style.width=v.toFixed(1)+"px";fr.style.height=(sh/k).toFixed(1)+"px";fr.style.transform="scale("+k.toFixed(5)+")";
+      /* myös kehys itse leikataan ruudun kulmien mukaan (kulma kehyksen omissa mitoissa) */
+      fr.style.clipPath="inset(0 round "+((parseFloat(getComputedStyle(ruutu).borderTopLeftRadius)||0)/k).toFixed(1)+"px)";
     }
-    function kierros(){sovita();if(performance.now()<loppu)raf=requestAnimationFrame(kierros);else{mista=null;sovita();}}
+    function kierros(){sovita();if(performance.now()<loppu)raf=requestAnimationFrame(kierros);else{mista=null;vw=VW[tila];sovita();}}
     function sivunappi(n,l,t,w,h){var e=q('.w-sivunappi[data-n="'+n+'"]');e.style.left=l;e.style.top=t;e.style.width=w;e.style.height=h;}
+    function siirtyma(el,omin,kesto,viive){el.style.transition=omin.map(function(o){return o+" "+kesto+"s var(--e) "+viive+"s";}).join(",");}
     function aseta(i,heti){
+      var ed=tila,m=mitat(i),kul=m.kul.split(" ")[0],kv=.14,kd=.85;
+      cancelAnimationFrame(raf);
       if(heti)d.classList.add("heti");
-      if(tila>=0&&!heti)mista=[ruutu.clientWidth,vw];
-      tila=i;d.setAttribute("data-t",i);var m=mitat(i),kul=m.kul.split(" ")[0];
+      else{
+        /* ajoitus: läppäristä pois = alaosa ensin (0,32 s), sitten runko; läppäriin = runko ensin, alaosa lopuksi */
+        if(ed===0){kv=.26;ala.style.transition="height .34s var(--e),opacity .2s ease,transform .34s var(--e)";}
+        else if(i===0){ala.style.transition="height .44s var(--e) .7s,opacity .26s ease .8s,transform .44s var(--e) .7s";}
+        siirtyma(keho,["width","height","border-radius"],kd,kv);siirtyma(lasi,["padding","border-radius"],kd,kv);
+        siirtyma(ruutu,["border-radius","clip-path"],kd,kv);siirtyma(varjo,["width"],kd,kv);kam.style.transition="top "+kd+"s var(--e) "+kv+"s,opacity .4s";
+        mista=[ruutu.clientWidth,vw];
+      }
+      tila=i;d.setAttribute("data-t",i);
       keho.style.width=m.w.toFixed(1)+"px";keho.style.height=m.h.toFixed(1)+"px";keho.style.borderRadius=m.kul;
       lasi.style.padding=i===0?m.ry.toFixed(1)+"px "+m.r.toFixed(1)+"px "+(m.ry*1.15).toFixed(1)+"px":m.r.toFixed(1)+"px";
-      lasi.style.borderRadius="calc("+kul+" - 2px)"+(i===0?" calc("+kul+" - 2px) 2px 2px":"");ruutu.style.borderRadius=m.rk;
+      lasi.style.borderRadius="calc("+kul+" - 2px)"+(i===0?" calc("+kul+" - 2px) 0px 0px":"");
+      ruutu.style.borderRadius=m.rk.toFixed(1)+"px";ruutu.style.clipPath="inset(0 round "+m.rk.toFixed(1)+"px)";
       kam.style.top=(i===0?m.ry*.5-2:m.r*.5-2).toFixed(1)+"px";
-      var sw=m.w-4-2*m.r;saari.style.width=(sw*.3).toFixed(1)+"px";saari.style.height=(sw*.088).toFixed(1)+"px";saari.style.top=(sw*.03).toFixed(1)+"px";
+      /* saarekkeen mitat vain puhelimelle, jotta se ei veny muihin laitteisiin siirryttäessä ennen kuin on häipynyt */
+      if(i===2){var sw=m.w-4-2*m.r;saari.style.width=(sw*.3).toFixed(1)+"px";saari.style.height=(sw*.088).toFixed(1)+"px";saari.style.top=(sw*.03).toFixed(1)+"px";}
       if(i===0){var w=m.w;ala.style.height=(w*(ALAK+HUULI)).toFixed(1)+"px";
-        kansi.style.width=(w*KLEV).toFixed(1)+"px";kansi.style.marginLeft=(-w*KLEV/2).toFixed(1)+"px";kansi.style.height=(w*SYV).toFixed(1)+"px";kansi.style.transform="perspective("+(w*PERSP).toFixed(0)+"px) rotateX(82deg)";
-        huuli.style.width=(w*ALAL).toFixed(1)+"px";huuli.style.height=(w*HUULI+1).toFixed(1)+"px";sarana.style.width=(w*.8).toFixed(1)+"px";sarana.style.height=Math.max(2.5,w*.008).toFixed(1)+"px";
+        kansi.style.width=(w*KLEV).toFixed(1)+"px";kansi.style.marginLeft=(-w*KLEV/2).toFixed(1)+"px";kansi.style.height=(w*SYV).toFixed(1)+"px";kansi.style.transform="perspective("+(w*PERSP).toFixed(0)+"px) rotateX("+ASTE+"deg)";
+        /* etureuna peittää tason etukulmat (1 px päällekkäin), jotta kulmiin ei jää rakoa */
+        huuli.style.width=(w*ALAL+2).toFixed(1)+"px";huuli.style.height=(w*HUULI+2).toFixed(1)+"px";sarana.style.width=(w*.82).toFixed(1)+"px";sarana.style.height=Math.max(2.5,w*.008).toFixed(1)+"px";
         varjo.style.width=(w*ALAL*1.04).toFixed(1)+"px";
       }else{ala.style.height="0px";varjo.style.width=(m.w*1.05).toFixed(1)+"px";}
       if(i===1){sivunappi("t1","78%","-2px","9%","2px");sivunappi("t2","100%","9%","2px","6%");sivunappi("t3","100%","16.5%","2px","6%");}
       if(i===2){sivunappi("p1","-2px","17%","2px","4.5%");sivunappi("p2","-2px","25%","2px","8%");sivunappi("p3","-2px","35%","2px","8%");sivunappi("p4","100%","27%","2px","12%");}
       koot.forEach(function(s,n){s.classList.toggle("on",n===i);});px.textContent=VW[i]+" px";
-      cancelAnimationFrame(raf);
-      if(heti){mista=null;void keho.offsetWidth;sovita();d.classList.remove("heti");}else{loppu=performance.now()+1250;raf=requestAnimationFrame(kierros);}
+      if(heti||rm){mista=null;vw=VW[i];void keho.offsetWidth;sovita();d.classList.remove("heti");return;}
+      /* sivun leveyttä seurataan joka ruudulla siirtymän loppuun asti (läppäriin palatessa alaosa tulee vielä rungon jälkeen) */
+      loppu=performance.now()+(kv+kd)*1000+(i===0?410:210);raf=requestAnimationFrame(kierros);
     }
-    function seur(){aseta((tila+1)%3);kello=setTimeout(seur,tila===0?3200:2600);}
-    koot.forEach(function(s,n){s.style.cursor="pointer";s.addEventListener("click",function(){clearTimeout(kello);if(n!==tila)aseta(n);if(nak)kello=setTimeout(seur,4200);});});
+    function seur(){aseta((tila+1)%3);kello=setTimeout(seur,tila===0?3600:3000);}
+    koot.forEach(function(s,n){s.style.cursor="pointer";s.addEventListener("click",function(){clearTimeout(kello);if(n!==tila)aseta(n);if(nak)kello=setTimeout(seur,4400);});});
     aseta(0,true);
     if("ResizeObserver" in window){new ResizeObserver(function(){aseta(tila,true);}).observe(lava);new ResizeObserver(sovita).observe(ruutu);}
     else addEventListener("resize",function(){aseta(tila,true);});
-    if("IntersectionObserver" in window&&!rm)new IntersectionObserver(function(es){nak=es[0].isIntersecting;clearTimeout(kello);if(nak)kello=setTimeout(seur,1800);}).observe(lava);
+    if("IntersectionObserver" in window&&!rm)new IntersectionObserver(function(es){nak=es[0].isIntersecting;clearTimeout(kello);if(nak)kello=setTimeout(seur,2000);}).observe(lava);
     lahella(lava,function(){
       fr=document.createElement("iframe");fr.tabIndex=-1;fr.title="";fr.setAttribute("scrolling","no");fr.setAttribute("inert","");
       fr.src=(location.pathname.split("/").pop()||"sivu.html")+"?ruutu=eteneminen";
