@@ -800,8 +800,14 @@ body::after{content:"";position:fixed;inset:0;z-index:60;pointer-events:none;opa
 html.ruutu,html.ruutu body{overflow:hidden}
 /* upotetussa kopiossa ei taustasumennusta: sumennettu kerros ei leikkaudu laitteen ruudun pyöreisiin kulmiin */
 html.ruutu *{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+/* puhelinleveydellä upotetun kopion reunavälit ovat leveämmät ja sivu alkaa laitteen saarekkeen alta:
+   pienoiskoossa kapea valkoinen kaista näytti reunaviivalta ja saareke osui Pyydä demo -nappiin.
+   Arvot muuttuvat leveyden mukaan portaattomasti. 390 px leveällä: yläpalkin reunaväli 14 px, korttien reunaväli 30 px, saarekkeen tila 46 px.
+   600 px:stä ylöspäin --pad ja 834 px:stä ylöspäin --rako ja --saari ovat samat kuin sivulla itsellään, joten kone ja tabletti eivät muutu. */
+html.ruutu{--pad:clamp(30px,5vw,80px);--rako:max(clamp(8px,1.2vw,16px),calc(17.514px - .9009vw));--saari:max(0px,calc(86.405px - 10.3604vw))}
+html.ruutu .s-yla{top:calc(var(--rako) + var(--saari))}
 html.ruutu .s-hero,html.ruutu #palvelut{display:none}
-html.ruutu #eteneminen .s-kehys{padding-top:calc(var(--rako) + clamp(56px,8.5vh,66px) + clamp(26px,3vw,46px))}
+html.ruutu #eteneminen .s-kehys{padding-top:calc(var(--saari) + var(--rako) + clamp(56px,8.5vh,66px) + clamp(26px,3vw,46px))}
 </style><style id="v13-ensinakyma">
 /* ===== v13 ensinäkymä (Kapteeni 30.11.2026 klo 18.06–18.22): julkaistu ensinäkymä hillittynä ja korttina. Tekstit ja rakenne ennallaan.
    Oma lohkonsa, koska ensinäkymän tekstit ja asettelu vaihtuvat vielä. Pois: tähdet, valokeila, vierityskuvake, merkin ja valikon kehykset,
