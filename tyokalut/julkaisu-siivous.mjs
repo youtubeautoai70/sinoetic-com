@@ -25,7 +25,8 @@
 //     (laskuri, Sointi One, chat), lomake ja napit jäävät pois. Käsin ylläpidettävää kopiota ei ole: lähteen index.html:ssä paikka on tyhjä.
 //     Julkaisu pysähtyy, jos paikka ei ole tyhjä, jos sivu.html:n rakenne on muuttunut niin, ettei jotain kohtaa löydy, tai jos valmiin
 //     etusivun osion teksti ei täsmää valmiin sivu.html:n tekstiin (tarkistus lukee tekstin eri reittiä kuin generointi).
-//     Samalla tarkistetaan, että JSON-LD:n sähköposti ja puhelin ovat samat kuin sivulla, ja sitemap.xml saa lastmod-päivät
+//     Samalla tarkistetaan, että JSON-LD:n sähköposti ja puhelin ovat samat kuin sivulla ja virallinen nimi (legalName) näkyy
+//     alatunnisteessa, ja sitemap.xml saa lastmod-päivät
 //     (lähteen viimeisin git-commit kullekin osoitteelle, joten sama commit tuottaa saman tiedoston).
 //
 // Käyttö:  cd tyokalut && npm install && node julkaisu-siivous.mjs <lähdekansio> <tyhjä kohdekansio>
@@ -299,8 +300,11 @@ function tarkistaJsonLd(indexHtml, sivuHtml) {
   if (!posti || !puh) throw new Error('sivu.html: yhteystietojen mailto- tai tel-linkki puuttuu');
   if (org.email !== posti.attr.href.slice(7) || org.email !== tx(posti)) throw new Error(`JSON-LD:n sähköposti ${org.email} ei ole sama kuin sivulla (${tx(posti)})`);
   if (org.telephone !== tx(puh) || org.telephone.replace(/\s/g, '') !== puh.attr.href.slice(4)) throw new Error(`JSON-LD:n puhelin ${org.telephone} ei ole sama kuin sivulla (${tx(puh)})`);
-  const kielletyt = ['logo', 'legalName', 'vatID', 'taxID', 'address'].filter(k => k in org); if (kielletyt.length) throw new Error(`JSON-LD: kentät ${kielletyt.join(', ')} odottavat yhtiötietoja, eivät saa olla mukana`);
-  return { WebSite: ws.name + ' ' + ws.url, Organization: `${org.name}, ${org.email}, ${org.telephone}` };
+  // legalName (Sinoetic Oy, Kapteeni 2.12.2026) pitää näkyä myös sivun alatunnisteessa; vatID, address ja logo eivät kuulu mukaan.
+  if (!org.legalName) throw new Error('JSON-LD: Organization-kohdasta puuttuu legalName');
+  const alarivi = etsi(jasenna(sivuHtml), '.a-ala')[0]; if (!alarivi || !tx(alarivi).includes(org.legalName)) throw new Error(`JSON-LD:n legalName ${org.legalName} ei näy sivun alatunnisteessa (${alarivi ? tx(alarivi) : 'ei .a-ala'})`);
+  const kielletyt = ['logo', 'vatID', 'taxID', 'address'].filter(k => k in org); if (kielletyt.length) throw new Error(`JSON-LD: kentät ${kielletyt.join(', ')} eivät kuulu mukaan (Kapteeni 2.12.2026)`);
+  return { WebSite: ws.name + ' ' + ws.url, Organization: `${org.name} (${org.legalName}), ${org.email}, ${org.telephone}` };
 }
 // sitemap.xml: lastmod = lähteen viimeisin git-commit osoitteen tiedostoille (etusivu: kaikki paitsi tietosuoja.html ja työkalut).
 function lisaaLastmod(xml) {
