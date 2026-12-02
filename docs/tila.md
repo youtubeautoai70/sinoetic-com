@@ -2,6 +2,25 @@
 
 Tähän kirjataan vain todennettu tila commit-tunnisteineen.
 
+## 2.12.2026 klo 10.20 – WT-163 ja WT-161: v13 jatko 3, V14–V17 työhaarassa (EI julkaistu)
+
+- Tehtävänanto: `_vertailu/v13/CODE-TEHTAVA-v13-jatko-3.md` (Perämies 2.12., Kapteenin päätökset 2.12. aamupäivällä). Ei ulkoasumuutoksia, ei generointeja, 0 krediittiä. Ei julkaisua eikä yhdistyksiä.
+- Haara `v13-ulkoasu`, kaikki pushattu, ei squashia, rebasea eikä force pushia:
+  - `7f44f33` V14: tekstit (pääotsikko ja title "Kotisivut ja tekoälyratkaisut yrityksille", meta description, Palvelut-kuvaus, korttien tunnisteet ja tekstit, lomakkeen vaihtoehdot ja logiikka, alatunniste, laskurin merkintä)
+  - `335c381` V15: yhtiötiedot Sinoetic Oy, Y-tunnus 3673486-6 (alatunnisteet, tietosuojaselosteen kohta 1 ja päiväys 2.12.2026, JSON-LD `legalName`)
+  - `64bc85e` V16: `jakokuva.jpg` sivusta itse (resepti `tyokalut/jakokuva.css`), Open Graph- ja Twitter-rivit, `theme-color` #FFFFFF
+  - `1a67fb1` V17: avoimet kysymykset ja suunnitelma
+- index.html: tämän tehtävän aikana muuttuivat vain sallitut `<head>`-rivit (title, meta description, theme-color, 11 uutta og- ja twitter-riviä, JSON-LD), +15 / −4.
+- `gh-pages` (`dc54c19`), `sivusto-lahde` (`b1b15a8`) ja sinoetic.com ennallaan.
+- **Todennettu (pikatarkistus, kukin kerran, taustaselain, sivu tiedostosta, 0 konsoli- ja JS-virhettä):**
+  - **V14 (1280×600@1,5 ja 390×844@3):** otsikko koneella 2 riviä ja puhelimella 3 riviä ("Kotisivut ja" / "tekoälyratkaisut" / "yrityksille."), ei katkenneita sanoja, ei ylivuotoa eikä sivuttaisvieritystä. Kortit, lomake, alatunniste ja laskurin merkintä (keittiö ja talli) näyttävät uudet tekstit. Lomakkeen sähköposti: Kotisivut yksin = "Verkkosivudemo – …" ja demopyyntö; Kotisivut + AI-chatbot = demopyyntö "…Olen kiinnostunut myös AI-chatbotista."; pelkkä Konfiguraattori = "Yhteydenottopyyntö – …" ja "Olen kiinnostunut konfiguraattorista…".
+  - **V15:** sivu.html:n ja tietosuoja.html:n alatunniste "© 2026 Sinoetic Oy · Y-tunnus 3673486-6", tietosuojaselosteen kohta 1 "Sinoetic Oy (Y-tunnus 3673486-6) / Helsinki" ja yhteystiedot. Haussa ei merkkijonoja `Arvilommi` eikä `3630340` tiedostoissa index.html, sivu.html ja tietosuoja.html.
+  - **V16:** `jakokuva.jpg` 1200×630, 91 587 tavua; JPEG:ssä vain JFIF-otsake (ei APP1–APP15-lohkoja eli ei EXIF:iä, XMP:tä eikä C2PA:ta), ei merkkijonoja c2pa, jumb, Claude eikä Anthropic. Rinnakkain mallin kanssa sama asettelu, ja revontulen hehku näkyy oikeassa reunassa (keskimääräinen ero malliin 4,5 / 255).
+  - **V17:** rakennus väliaikaiseen kansioon meni läpi (143 tiedostoa, jakokuva mukana), etusivun tekstiosio 3 055 merkkiä ja täsmää sivu.html:n tekstiin; JSON-LD:n legalName näkyy alatunnisteessa; rakennetun index.html:n `<head>`-osassa ei tekoälytyökalujen nimiä.
+- **Todentamatta, tehtävä ennen julkaisua:** täysi testaus kolmessa koossa, intro luonnollisena ajona (index.html:ää ei ajettu selaimessa tässä tehtävässä), oikea puhelin (laitteen vaihto, valkoinen selainpalkki), Safari ja Firefox, jakokuvan esikatselu jakopalveluissa (vasta julkaistusta osoitteesta), 11 koon ja tekstien tarkistus.
+- Avoimet kysymykset: `docs/avoimet-kysymykset.md` haarassa `v13-ulkoasu` (6 kpl: intron sovitus, laite oikealla puhelimella, välilehden kuvake, analytiikka, AI-chatbot kokeiltavaksi, tietosuojaselosteen päiväys julkaisupäivänä).
+- Raportti: `_vertailu/v13/RAPORTTI-v13-jatko-3.md` (ei repossa). Katselukopio: `_vertailu/v13/v13-jatko-3/sivu.html`.
+
 ## 1.12.2026 klo 19.57 – WT-163: v13 jatko 2, V11–V13 työhaarassa (EI julkaistu)
 
 - Tehtävänanto: Perämiehen "CODE-TEHTÄVÄ: sinoetic.com v13, jatko 2 (V11–V13)" 1.12. Ei generointeja, 0 krediittiä. Ei julkaisua eikä yhdistyksiä. index.html:ään ei koskettu.
