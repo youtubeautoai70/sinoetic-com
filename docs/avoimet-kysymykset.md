@@ -1,6 +1,6 @@
 # Avoimet kysymykset – sinoetic.com v13 (SOS WT-163, WT-165 ja WT-161)
 
-Päivitetty 2.12.2026 jatkon 3 välitavoitteiden V14–V16 jälkeen, haara `v13-ulkoasu`. Vastaukset antaa Kapteeni, ellei toisin mainita. Code ei ole arvannut näitä. Kohtien numerot ovat samat kuin aiemmissa versioissa, ja uudet kohdat jatkavat numerointia.
+Päivitetty 2.12.2026 jatkon 4 välitavoitteen V18 jälkeen, haara `v13-ulkoasu`. Vastaukset antaa Kapteeni, ellei toisin mainita. Code ei ole arvannut näitä. Kohtien numerot ovat samat kuin aiemmissa versioissa, ja uudet kohdat jatkavat numerointia.
 
 ## Avoimet
 
@@ -12,6 +12,7 @@ Päivitetty 2.12.2026 jatkon 3 välitavoitteiden V14–V16 jälkeen, haara `v13-
 - **8. Verkkosivut-kortin laite oikealla puhelimella (ennen julkaisua).**
   - Ruudulla on sivu itse upotettuna. Vaihdon aikana upotetun sivun leveys muuttuu joka kuvalla, mikä asettelee sen uudelleen.
   - Tietokoneen taustaselaimella tämä toimi virheittä, mutta sulavuutta oikealla puhelimella ei ole mitattu. Jos se nykii, vaihtoehto on kevyt pienoiskopio (tehtävänannon vaihtoehto 2).
+  - V18 (2.12.): laitteen ulkoasu ja siirtymä korjattiin Kapteenin 2.12. palautteen mukaan (koneen kulmat ja näppäimistö, puhelimen ruudun kulmat, siirtymän ajoitus). Sisältö näkyy koko vaihdon ajan (Kapteenin valinta B), joten upotettu sivu asetellaan uudelleen joka ruudulla vaihdon ajan. Jos se nykii oikealla puhelimella, asia palaa Kapteenille.
 - **9. Välilehden kuvake** odottaa logon valintaa. Nyt kuvake on tyhjä (`<link rel="icon" href="data:,">`).
 - **10. Analytiikka:** päätetään Cloudflare-siirron yhteydessä. Nyt sivulla ei ole analytiikkaa.
 - **11. AI-chatbot kokeiltavaksi:** tehdään omana tehtävänään julkaisun jälkeen.
