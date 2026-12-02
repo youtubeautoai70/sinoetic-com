@@ -1265,6 +1265,7 @@ function Avustaja(root,KUVA){
   function laheta(jalkeen){lah.classList.add("paino");T.push(setTimeout(function(){lah.classList.remove("paino","valmis");kirj.textContent="";kentta.classList.remove("akt");T.push(setTimeout(jalkeen,140));},150));}
   var LAHDE='<svg viewBox="0 0 12 12"><path d="M3 1.500h4l2 2v7H3z M7 1.500v2h2" fill="none" stroke="currentColor" stroke-width="1"/></svg>';
   function kierros(){
+    T.forEach(clearTimeout);T=[];   /* edellisen kierroksen kesken jääneet ketjut (kirjoitus, tekstin virta) eivät saa jatkua uuteen kierrokseen */
     sis.innerHTML="";kello=[13,56];kirjEl=null;tilaEl=null;ehd.innerHTML="";
     lisaa("<i>"+TAHTI+"</i><b>Hei, olen tekoälyavustaja.</b><p>Tunnen Keittiöyrityksen hinnaston, malliston ja kalenterin. Kysy mitä vain.</p><ul><li><b>Hinnat</b>arvio heti</li><li><b>Ajanvaraus</b>suoraan kalenteriin</li><li><b>24/7</b>myös iltaisin</li></ul>","av-tervetulo");
     ehdotukset(["Paljonko keittiö maksaa?","Varaa suunnitteluaika","Toimitusajat","Takuu"]);
@@ -1423,11 +1424,16 @@ window.__DATA={KK:{"saareke-taso-kivi":"kuvat/keittio-saareke-taso-kivi.webp","s
       if(o.sov){var p=o.el.parentNode;k=Math.min(p.clientWidth/o.w,p.clientHeight/o.h);o.el.style.width=(o.w*k).toFixed(1)+"px";}
       else k=o.el.clientWidth/o.w;
       o.el.style.height=(o.h*k).toFixed(1)+"px";o.m.style.transform="scale("+k.toFixed(5)+")";o.m.style.setProperty("--k",k.toFixed(4));o.el.style.setProperty("--r",(o.r*k).toFixed(1)+"px");});}
+  /* Demot käyvät vain, kun näyttö on näkyvissä JA välilehti on esillä. Taustalla selain harventaa ajastimia (jopa kerran minuutissa),
+     jolloin ketjutetut ajastimet jäävät jälkeen muusta: tekoälyavustajaan kertyi palatessa kymmeniä samoja viestejä (Kapteeni 2.12.2026). */
+  var NAK={};
+  function tahti(id){if(id==="s-mph"&&phLento)return;if(NAK[id]&&!document.hidden)KK[id].jatka();else KK[id].seis();}
   if("IntersectionObserver" in window){
-    var io=new IntersectionObserver(function(es){es.forEach(function(e){var id=e.target.querySelector(".s-m").id,kl=KK[id],v=e.isIntersecting&&(id==="s-mph"?e.intersectionRatio>=.5:e.intersectionRatio>.2);   /* v13: puhelin vasta 50 %:sta */
-      if(id==="s-mph"){phNak=v;if(phLento)return;}if(v)kl.jatka();else kl.seis();});},{threshold:[0,.2,.5]});
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){var id=e.target.querySelector(".s-m").id,v=e.isIntersecting&&(id==="s-mph"?e.intersectionRatio>=.5:e.intersectionRatio>.2);   /* v13: puhelin vasta 50 %:sta */
+      NAK[id]=v;if(id==="s-mph")phNak=v;tahti(id);});},{threshold:[0,.2,.5]});
     NAY.forEach(function(o){io.observe(o.el);});
-  }else{KL.lk.jatka();KL.ph.jatka();KL.av.jatka();}
+  }else{for(var kid in KK){NAK[kid]=true;tahti(kid);}}
+  document.addEventListener("visibilitychange",function(){for(var id in KK)tahti(id);});
 
   /* ---------- yläpalkki ---------- */
   var yla=$("s-yla");function vier(){yla.classList.toggle("kiinni",RUUTU||scrollY>30);}addEventListener("scroll",vier,{passive:true});vier();
@@ -1569,7 +1575,7 @@ window.__DATA={KK:{"saareke-taso-kivi":"kuvat/keittio-saareke-taso-kivi.webp","s
       var v=document.createElement("i");v.className="a-irti-valo";
       v.style.cssText="left:"+(T.left-R.left+bw*.28).toFixed(1)+"px;top:"+(T.top-R.top+T.height*.62).toFixed(1)+"px;width:"+(bw*.44).toFixed(1)+"px;height:"+(T.height*.26).toFixed(1)+"px";
       phT.appendChild(v);v.animate([{opacity:0},{opacity:1,offset:.25},{opacity:0}],{duration:900,easing:"ease-out"}).onfinish=function(){v.remove();};
-      phLento=false;if(phNak)KL.ph.jatka();
+      phLento=false;tahti("s-mph");
     },4030);
   }
   if(/[?&]lento\b/.test(location.search))window.__lento=phLentoAja;   /* testaukseen */
