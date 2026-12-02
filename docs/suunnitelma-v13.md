@@ -130,6 +130,16 @@ Tehtävänanto: Perämiehen "CODE-TEHTÄVÄ: sinoetic.com v13, jatko 2 (V11–V1
   - Osoitteessa on kyselyosa eikä ankkuri, koska osa selaimista ei lataa kehykseen samaa osoitetta kuin sivulla itsellään.
 - **V13:** avoimet kysymykset päivitetty, ja rakennus `tyokalut/julkaisu-siivous.mjs` ajettu väliaikaiseen kansioon (täsmäystarkistus läpi).
 
+## Jatko 3: V14–V17 (2.12.2026, toteutettu)
+
+Tehtävänanto: Perämiehen "CODE-TEHTÄVÄ: sinoetic.com v13, jatko 3 (V14–V17)" (SOS WT-163 ja WT-161). Ei ulkoasumuutoksia.
+
+- **V14, tekstit:** pääotsikko ja title "Kotisivut ja tekoälyratkaisut yrityksille", meta description, Palvelut-osion kuvaus, korttien tunnisteet ja tekstit (Konfiguraattori, AI-chatbot, Kotisivut), lomakkeen vaihtoehdot, alatunnisteen linkit ja rivi sekä laskurin merkintä. Lomake tunnistaa demovalinnan tekstistä "Kotisivut", ja taivutustaulussa `ELAT` on uudet avaimet. Tunnisteet ja ankkurit (`#hintalaskuri`, `#tekoalymyyja`, `#verkkosivut`, `#verkkokauppa`) ovat ennallaan.
+- **V15, yhtiötiedot (WT-161):** Sinoetic Oy, Y-tunnus 3673486-6 alatunnisteissa ja tietosuojaselosteen kohdassa 1 (Helsinki, ei katuosoitetta). JSON-LD:ssä `legalName`. Julkaisuskripti tarkistaa, että sama nimi näkyy sivun alatunnisteessa.
+- **V16, jakotiedot:** `jakokuva.jpg` (1200 × 630) tehdään sivusta itse reseptillä `tyokalut/jakokuva.css`. index.html:ssä on Open Graph- ja Twitter-rivit, ja `theme-color` on #FFFFFF. Julkaisuskripti tarkistaa, että og:image-tiedosto on julkaisussa oikean kokoisena.
+  - Revontulen kuvio riippuu piirtäjästä (kohinan `fract(sin())`-tiiviste) ja ajasta sivun latauksesta. Kuva tehdään siksi oikealla näytönohjaimella noin 3,7 s latauksen jälkeen. Ohjelmistopiirrolla (SwiftShader) hehku jää oikeassa reunassa himmeäksi.
+- **V17:** avoimet kysymykset päivitetty (6 avointa), rakennus väliaikaiseen kansioon (143 tiedostoa, tekstiosio 3 055 merkkiä, täsmäys läpi).
+
 ## Riskit
 
 - **Intro-animaatio (lukittu, index.html ja k3/):**

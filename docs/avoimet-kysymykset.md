@@ -1,19 +1,32 @@
-# Avoimet kysymykset – sinoetic.com v13 (SOS WT-163 ja WT-165)
+# Avoimet kysymykset – sinoetic.com v13 (SOS WT-163, WT-165 ja WT-161)
 
-Päivitetty 1.12.2026 välitavoitteiden V11–V13 jälkeen, haara `v13-ulkoasu`. Vastaukset antaa Kapteeni, ellei toisin mainita. Code ei ole arvannut näitä: kohdissa, joissa työ piti tehdä, on käytetty alla kerrottua oletusta, ja se on helppo perua.
+Päivitetty 2.12.2026 jatkon 3 välitavoitteiden V14–V16 jälkeen, haara `v13-ulkoasu`. Vastaukset antaa Kapteeni, ellei toisin mainita. Code ei ole arvannut näitä. Kohtien numerot ovat samat kuin aiemmissa versioissa, ja uudet kohdat jatkavat numerointia.
 
 ## Avoimet
 
-1. **Intron sovitus uusiin teksteihin ja v13-ulkoasuun (tehdään viimeisenä, Kapteenin päätös 1.12.).**
-   - Intro näyttää yhä lauseen "Jos sen voi kuvitella, sen voi rakentaa.", ja se vaihtuu sukelluksen lopussa lennosta sivun uuteen otsikkoon. Valkoinen reunus ja tähtipöly näkyvät sukelluksessa.
-   - Vielä valittava: A (lause pysyy introssa, loppuun hallittu ristihäivytys, noin 2–4 h) vai B (intro kokoaa uuden otsikon, noin 5–9 h). Arviot ja kohdat ovat raportissa `_vertailu/v13/RAPORTTI-v13-jatko.md`.
-2. **Pääotsikko puhelimella kolmella rivillä.** Alle noin 430 px:n leveydellä rivit ovat "Kotisivut ja" / "konfiguraattorit" / "yrityksille.". Sana ei katkea eikä mikään vuoda yli. Hyväksytäänkö, vai pienennetäänkö puhelimen otsikkoa?
-3. **Vihje "Kokeile itse" pienessä laskurissa (oletus).** Vihje suurenee pienessä laskurissa, jotta teksti on puhelimella luettava (noin 10 px eikä 6 px), ja häviää painalluksesta eikä kosketuksen alusta. Peruminen: yksi CSS-arvo (`.lk-vihje`, `scale(...)`).
-4. **Tekstit, joita ei ole vielä muutettu (käydään läpi myöhemmin).** Vanhaa sanastoa on yhä: kuvausteksti (meta description), Palvelut-osion kuvausteksti, korttien tunnisteet ja tekstit, lomakkeen vaihtoehdot, alatunnisteen rivi "Verkkosivut ja tekoälyratkaisut yrityksille." ja alatunnisteen linkit sekä laskurin sisäinen merkintä "Hintalaskuri · Sinoetic". Etusivun tekstiosio generoidaan sivusta, joten se päivittyy itsestään.
-5. **Puhelimen selainpalkin väri.** `theme-color` on #04070A (tumma), mutta sivu on valkoinen ja ensinäkymä tumma kortti. Pidetäänkö tumma palkki, vai vaihdetaanko valkoiseksi?
-6. **Yhtiötiedot (WT-161).** JSON-LD:ssä ei ole `legalName`-, `vatID`-, `address`- eikä `logo`-kenttää. Etusivun tekstiosiossa näkyy alatunnisteen rivi sellaisenaan ("© 2026 Sinoetic · Arvilommi Group, Y-tunnus 3630340-9"). Se vaihtuu, kun alatunniste vaihdetaan.
-7. **Näin se etenee, tablettileveys 761–980 px (V11, oletus).** Rivissä olevat suljetut paneelit ovat näillä leveyksillä kapeita (sisäleveys 80–110 px). Jotta otsikot mahtuvat, suljetun paneelin otsikko on 14 px (muuten 15–18 px) ja paneelin sivureunus 14 px. Vaihtoehto olisi näyttää paneelit allekkain jo alle 900 px:n leveydellä, mutta silloin Verkkosivut-kortin tabletti näyttäisi saman näkymän kuin puhelin. Kelpaako nykyinen?
-8. **Verkkosivut-kortin laite oikealla puhelimella (V12).** Ruudulla on sivu itse upotettuna. Vaihdon aikana upotetun sivun leveys muuttuu joka kuvalla, mikä asettelee sen uudelleen. Tietokoneen taustaselaimella tämä toimi virheittä, mutta sulavuutta oikealla puhelimella ei ole mitattu. Jos se nykii, vaihtoehto on kevyt pienoiskopio (tehtävänannon vaihtoehto 2).
+- **1. Intron sovitus uusiin teksteihin ja v13-ulkoasuun (tehdään viimeisenä, Kapteenin päätös 1.12.).**
+  - Kapteeni valitsee A:n tai B:n vasta silloin, kun sovitus tehdään.
+  - Intro näyttää yhä lauseen "Jos sen voi kuvitella, sen voi rakentaa.", ja se vaihtuu sukelluksen lopussa lennosta sivun otsikkoon. Valkoinen reunus ja tähtipöly näkyvät sukelluksessa.
+  - Huom.: sivun pääotsikko on nyt "Kotisivut ja tekoälyratkaisut yrityksille." (V14, 2.12.).
+  - Vaihtoehdot: A (lause pysyy introssa, loppuun hallittu ristihäivytys, noin 2–4 h) tai B (intro kokoaa uuden otsikon, noin 5–9 h). Arviot ja kohdat ovat raportissa `_vertailu/v13/RAPORTTI-v13-jatko.md`.
+- **8. Verkkosivut-kortin laite oikealla puhelimella (ennen julkaisua).**
+  - Ruudulla on sivu itse upotettuna. Vaihdon aikana upotetun sivun leveys muuttuu joka kuvalla, mikä asettelee sen uudelleen.
+  - Tietokoneen taustaselaimella tämä toimi virheittä, mutta sulavuutta oikealla puhelimella ei ole mitattu. Jos se nykii, vaihtoehto on kevyt pienoiskopio (tehtävänannon vaihtoehto 2).
+- **9. Välilehden kuvake** odottaa logon valintaa. Nyt kuvake on tyhjä (`<link rel="icon" href="data:,">`).
+- **10. Analytiikka:** päätetään Cloudflare-siirron yhteydessä. Nyt sivulla ei ole analytiikkaa.
+- **11. AI-chatbot kokeiltavaksi:** tehdään omana tehtävänään julkaisun jälkeen.
+- **12. Tietosuojaselosteen päiväys** tarkistetaan julkaisupäivänä. Nyt päiväys on "Päivitetty 2.12.2026" (V15).
+
+## Ratkaistut (Kapteeni 2.12.2026)
+
+- **2. Pääotsikko puhelimella:** saa olla kolmella rivillä. Otsikko vaihtui (V14): puhelimella rivit ovat "Kotisivut ja" / "tekoälyratkaisut" / "yrityksille.", fonttikoko ennallaan.
+- **3. Vihje "Kokeile itse" pienessä laskurissa:** kelpaa nykyisellä oletuksella (suurennettu vihje, häviää painalluksesta).
+- **4. Tekstit:** päivitetty (V14): pääotsikko ja title, meta description, Palvelut-osion kuvaus, korttien tunnisteet ja tekstit, lomakkeen vaihtoehdot, alatunnisteen linkit ja rivi sekä laskurin merkintä.
+- **5. Puhelimen selainpalkki:** valkoinen, `theme-color` #FFFFFF (V16).
+- **6. Yhtiötiedot (WT-161):** Sinoetic Oy, Y-tunnus 3673486-6, ei katuosoitetta (V15). JSON-LD:ssä on `legalName`, ei `vatID`-, `address`- eikä `logo`-kenttää.
+- **7. Näin se etenee tablettileveydellä 761–980 px:** nykyinen ratkaisu kelpaa (suljetun paneelin otsikko 14 px ja sivureunus 14 px).
+- **Työtason lähikuva:** hyväksytty.
+- **Jakokuva:** hyväksytty. Kuva tehdään sivusta itse (`jakokuva.jpg`, resepti `tyokalut/jakokuva.css`), eikä siihen eikä jakotietoihin tule tekoälytyökalujen nimiä (V16).
 
 ## Ratkaistut (Kapteeni 1.12.2026)
 
