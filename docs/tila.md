@@ -2,6 +2,24 @@
 
 Tähän kirjataan vain todennettu tila commit-tunnisteineen.
 
+## 2.12.2026 klo 20.20 – WT-163: v13 jatko 5, V20–V22 työhaarassa (EI julkaistu)
+
+- Tehtävänanto: `_vertailu/v13/CODE-TEHTAVA-v13-jatko-5.md` (Perämies 2.12. klo 18.30; Kapteenin valinta A klo 16.36 ja hyväksyntä klo 18.16). Ei generointeja, 0 krediittiä. Ei julkaisua eikä yhdistyksiä. index.html:ään, tietosuoja.html:ään, jakokuva.jpg:hen, kuvat/-kansioon ja laitteen skriptiin ja tyyleihin (`.w-…`) ei koskettu.
+- Haara `v13-ulkoasu`, kaikki pushattu, ei squashia, rebasea eikä force pushia:
+  - `f8cecc4` V20: Verkkosivut-kortin puhelin, upotetun kopion reunavälit ja saarekkeen tila; `sivu.html` sha256 `2bd190d4d9efb35bc14911b7fcc7ad3aeec177352ff522598199e6e9b1af2324` = malli `puhelin-v5-malli.html`
+  - `8233490` V21: demot pysähtyvät taustavälilehdessä, tekoälyavustajan kierros peruu vanhat ajastimet; `sivu.html` sha256 `0b570df74c9b08843d0e499d6ae0d2e0e8386fcdcb35afa8dfc746d9377970f8` = malli `seuraava-tehtava-malli.html`
+  - `dd82e92` V22: avoimet kysymykset (kohta 8 täydennetty, uusi kohta 13)
+- `gh-pages` (`dc54c19`), `sivusto-lahde` (`b1b15a8`) ja sinoetic.com ennallaan.
+- **Todennettu (pikatarkistus, taustaselain ohjelmistopiirrolla, 1280×600@1,5, sivu tiedostosta, 0 konsoli- ja JS-virhettä):**
+  - **V20, puhelin:** upotetun sivun leveys 390 px, yläpalkki 14 px ja kortit 30 px reunasta (ennen 8 ja 20 px), saarekkeen tila 46 px; yläpalkin yläreuna 6,3 px saarekkeen alapuolella, saareke ei osu Pyydä demo -nappiin (ennen osui).
+  - **V20, kone ja tabletti:** samat kuin ennen (kone 1440 px: 16 ja 72 px; tabletti 834 px: 10 ja 41,7 px), saarekkeen tila 0. Oikea sivu ilman `?ruutu=` leveyksillä 390, 834, 1280 ja 1440 täsmälleen sama kuin ennen.
+  - **V20, portaattomuus:** leveyspyyhkäisy 390–1440 px yhden pikselin askelin: yläpalkin yläreuna muuttuu enintään 0,125 px askeleella; korttien reunaväli sama kuin ennen 600 px:stä ja yläpalkki 834 px:stä ylöspäin. Siirtymät Puhelin → Kone ja Tabletti → Puhelin oikealla näytönohjaimella (Intel UHD, näkyvä Chrome näytön ulkopuolella): saarekkeen tila vastaa joka ruudulla hetken leveyttä (poikkeama enintään 0,04 px), kuvasarjoissa ei hyppäystä.
+  - **V21:** välilehti esillä: avustajan kierros etenee ja alkaa alusta, asiakkaan viestit järjestyksessä; verkkokaupan kuulokkeet lentävät (4,0 s) ja kauppa jatkaa; konfiguraattorin valinta vaihtaa nimen ja hinnan; vierittäessä pois avustaja pysähtyy ja jatkaa. Jäljitelty taustatila (`document.hidden` + `visibilitychange`) kesken asiakkaan kirjoituksen: `#av-sis` ei muuttunut 30 s aikana; paluun jälkeen kirjoitus jatkui samasta kohdasta, eikä samaa asiakkaan viestiä tullut kahta peräkkäin.
+  - **V22:** rakennus väliaikaiseen kansioon meni läpi (143 tiedostoa), etusivun tekstiosio 3 055 merkkiä ja täsmää sivu.html:n tekstiin; rakennettu sivu ja katselukopio latautuvat, 0 virhettä; V21-tarkistus rakennetulla (tiivistetyllä) sivulla antoi samat tulokset.
+- **Todentamatta, tehtävä ennen julkaisua:** oikea taustavälilehti oikeassa Chromessa ja puhelimella (avoin kohta 13), oikea puhelin (laitteen vaihto, avoin kohta 8), täysi testaus kolmessa koossa, Safari ja Firefox, intro luonnollisena ajona, jakokuvan esikatselu jakopalveluissa, 11 koon ja tekstien tarkistus.
+- Avoimet kysymykset: `docs/avoimet-kysymykset.md` haarassa `v13-ulkoasu` (7 kpl: 1, 8, 9, 10, 11, 12 ja uusi 13).
+- Raportti: `_vertailu/v13/RAPORTTI-v13-jatko-5.md` (ei repossa). Katselukopio: `_vertailu/v13/v13-jatko-5/sivu.html`.
+
 ## 2.12.2026 klo 11.55 – WT-163: v13 jatko 4, V18–V19 työhaarassa (EI julkaistu)
 
 - Tehtävänanto: `_vertailu/v13/CODE-TEHTAVA-v13-jatko-4.md` (Perämies 2.12., Kapteenin palaute laitteesta klo 11.15 ja prototyypin hyväksyntä klo 11.36). Ei generointeja, 0 krediittiä. Ei julkaisua eikä yhdistyksiä. index.html:ään, tietosuoja.html:ään, jakokuva.jpg:hen ja kuvat/-kansioon ei koskettu.
