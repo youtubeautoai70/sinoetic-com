@@ -2,6 +2,23 @@
 
 Tähän kirjataan vain todennettu tila commit-tunnisteineen.
 
+## 2.12.2026 klo 11.55 – WT-163: v13 jatko 4, V18–V19 työhaarassa (EI julkaistu)
+
+- Tehtävänanto: `_vertailu/v13/CODE-TEHTAVA-v13-jatko-4.md` (Perämies 2.12., Kapteenin palaute laitteesta klo 11.15 ja prototyypin hyväksyntä klo 11.36). Ei generointeja, 0 krediittiä. Ei julkaisua eikä yhdistyksiä. index.html:ään, tietosuoja.html:ään, jakokuva.jpg:hen ja kuvat/-kansioon ei koskettu.
+- Haara `v13-ulkoasu`, kaikki pushattu, ei squashia, rebasea eikä force pushia:
+  - `decafa9` V18: Verkkosivut-kortin laite (kulmat, näppäimistö, ruudun leikkaus ja siirtymä); vain `sivu.html` muuttui
+  - `b9c169e` V19: avoimet kysymykset (kohta 8)
+- `sivu.html` sha256 `40b4ff9804b95b16aca7282b6ddb7793d529c03863012afc4f25151e3fabf18c` = Kapteenin hyväksymä malli `_vertailu/v13/v13-jatko-3/laitteet-v4-malli.html` tavu tavulta.
+- `gh-pages` (`dc54c19`), `sivusto-lahde` (`b1b15a8`) ja sinoetic.com ennallaan.
+- **Todennettu (pikatarkistus kerran, taustaselain ohjelmistopiirrolla, 1280×600@1,5, sivu tiedostosta, 0 konsoli- ja JS-virhettä):**
+  - **Kone:** näppäimistötason takareuna = rungon leveys (472,5 px), tason kulmat suorat, etureuna 1 px tason etukulmien yli kummallakin puolella; suurennoksissa alakulmissa ei rakoa. Näppäimistössä 6 riviä, välilyönti (145,6 px, tavallinen näppäin 32,6 px), nuolinäppäimet, kosketuslevy ja kaksi kaiutinritilää. Ei sivuttaisvieritystä.
+  - **Puhelin:** ruutu ja upotettu kehys leikataan `clip-path`-säännöllä (ruudun kulma 28,2 px, rungon 35,8 px), upotetussa sivussa 0 elementtiä, joissa `backdrop-filter`. Ruudun yläkulmien kaaren ulkopuolella pikselit ovat mustaa lasia (kirkkain 13,14,15), ei harmaata kulmaa.
+  - **Siirtymät** Puhelin → Kone, Kone → Tabletti ja Tabletti → Puhelin (mittaus joka ruudulla ja kuvasarja): sisältö näkyy joka ruudulla ja kehys peittää ruudun. Koneen alaosa alkaa näkyä, kun runko on 98,5 % / 100,7 % lopullisesta koosta; koneesta pois lähdettäessä alaosa on näkymätön ennen kuin runko alkaa muuttua.
+  - **V19:** rakennus väliaikaiseen kansioon meni läpi (143 tiedostoa), etusivun tekstiosio 3 055 merkkiä ja täsmää sivu.html:n tekstiin; rakennettu sivu ja katselukopio latautuvat, laitteen kolme kokoa painettu läpi, 0 virhettä.
+- **Todentamatta, tehtävä ennen julkaisua:** täysi testaus kolmessa koossa, oikea puhelin (laitteen vaihdon sulavuus, kun sisältö asetellaan uudelleen joka ruudulla), oikea näytönohjain, Safari ja Firefox, intro luonnollisena ajona, jakokuvan esikatselu jakopalveluissa, 11 koon ja tekstien tarkistus.
+- Avoimet kysymykset: `docs/avoimet-kysymykset.md` haarassa `v13-ulkoasu` (6 kpl, ennallaan; kohtaan 8 lisätty V18:n korjaukset).
+- Raportti: `_vertailu/v13/RAPORTTI-v13-jatko-4.md` (ei repossa). Katselukopio: `_vertailu/v13/v13-jatko-4/sivu.html`.
+
 ## 2.12.2026 klo 10.20 – WT-163 ja WT-161: v13 jatko 3, V14–V17 työhaarassa (EI julkaistu)
 
 - Tehtävänanto: `_vertailu/v13/CODE-TEHTAVA-v13-jatko-3.md` (Perämies 2.12., Kapteenin päätökset 2.12. aamupäivällä). Ei ulkoasumuutoksia, ei generointeja, 0 krediittiä. Ei julkaisua eikä yhdistyksiä.
