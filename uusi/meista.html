@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="fi"><head><meta charset="utf-8"><script>if(/[?&]ruutu=/.test(location.search))document.documentElement.className="ruutu";</script><meta name="format-detection" content="telephone=no">
+<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><meta name="googlebot" content="noindex">
+<meta name="description" content="Sinoetic Oy on helsinkiläinen yritys, joka tekee yrityksille kotisivuja, konfiguraattoreita, AI-chatbotteja ja verkkokauppoja. Ota yhteyttä."><title>Meistä | Sinoetic</title>
+<link rel="stylesheet" href="yhteinen.css">
+<style>
+/* ===== Meistä (uusi/meista.html). Vain tämän sivun tyylit; yhteinen.css pysyy ennallaan. ===== */
+
+/* 1. Mitä teemme: neljä palvelua riveinä valkoisella pohjalla (nimi, yksi virke, linkki), ohuet viivat, ei ikoneita.
+      Rivit eivätkä palstat, jotta osio ei näytä samalta kuin Miten toimimme -kortin kolme palstaa. */
+.me-lista{margin:clamp(30px,3.4vw,50px) 0 0;padding:0;list-style:none;border-bottom:1px solid rgba(11,16,19,.14)}
+.me-lista li{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,6fr) minmax(0,2fr);gap:clamp(20px,3vw,48px);align-items:baseline;padding:clamp(18px,2vw,26px) 0;border-top:1px solid rgba(11,16,19,.14)}
+.me-lista h3{margin:0;font-size:clamp(18px,1.45vw,21px);font-weight:600;letter-spacing:-.015em;color:var(--muste)}
+.me-lista p{margin:0;max-width:640px;font-size:15.5px;line-height:1.6;color:var(--muste2)}
+.me-lisaa{justify-self:end;font-size:14.5px;font-weight:500;white-space:nowrap;color:var(--muste);text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:rgba(15,102,87,.4);text-underline-offset:4px;transition:color .2s,text-decoration-color .2s}
+.me-lisaa:hover{color:var(--syva);text-decoration-color:var(--syva)}
+.me-lisaa:focus-visible{outline:2px solid var(--syva);outline-offset:3px;border-radius:3px}
+@media (max-width:760px){
+  .me-lista li{grid-template-columns:1fr;gap:8px;padding:18px 0 10px}
+  .me-lisaa{justify-self:start;display:inline-flex;align-items:center;min-height:44px}
+}
+
+/* 2. Miten toimimme: musta kortti, otsikkorivi ja kolme lupausta palstoina ohuin viivoin */
+.me-tapa{padding:clamp(26px,3vw,44px)}
+.me-tapa-yla{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(24px,5vw,90px);align-items:end}
+.me-tapa .s-luku{margin-bottom:18px}
+.me-tapa .s-h2{margin:0;color:#F0F5F6}
+.me-tapa-linkki{justify-self:start;font-size:15px;color:rgba(240,245,246,.8);text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:rgba(240,245,246,.3);text-underline-offset:4px;transition:color .2s,text-decoration-color .2s}
+.me-tapa-linkki:hover{color:#fff;text-decoration-color:rgb(var(--ak))}
+.me-tapa-linkki:focus-visible{outline:2px solid rgb(var(--ak));outline-offset:3px;border-radius:3px}
+.me-lupaukset{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,48px);margin:clamp(30px,3.4vw,48px) 0 0;padding:0;list-style:none}
+.me-lupaukset li{padding-top:20px;border-top:1px solid rgba(255,255,255,.12)}
+.me-lupaukset h3{margin:0;font-size:clamp(17px,1.3vw,19px);font-weight:600;letter-spacing:-.015em;color:#F0F5F6}
+.me-lupaukset p{margin:10px 0 0;font-size:15px;line-height:1.6;color:var(--hil)}
+@media (max-width:900px){.me-tapa-yla{grid-template-columns:1fr;gap:16px}}
+@media (max-width:760px){.me-lupaukset{grid-template-columns:1fr;gap:22px}}
+@media (max-width:600px){.me-tapa{padding:26px 20px 30px}.me-tapa-yla{gap:6px}.me-tapa-linkki{display:inline-flex;align-items:center;min-height:44px}.me-lupaukset{margin-top:22px}}
+
+/* 3. Yritystiedot yhteydenottokortissa (tavallisen "Voit myös soittaa…" -rivin paikalla; y-suora antaa paikan ja järjestyksen puhelimella) */
+.me-tiedot dl{margin:0}
+.me-tiedot dl div{display:grid;grid-template-columns:minmax(96px,120px) minmax(0,1fr);gap:16px;align-items:baseline;padding:9px 0;border-bottom:1px solid var(--viiva)}
+.me-tiedot dl div:last-child{border-bottom:0}
+.me-tiedot dt{font-size:14px;color:var(--hil)}
+.me-tiedot dd{margin:0;font-size:15px;color:rgba(240,245,246,.9)}
+.y-suora.me-tiedot a{display:inline;font-size:inherit}
+.y-suora.me-tiedot a:focus-visible{outline:2px solid rgb(var(--ak));outline-offset:3px;border-radius:3px}
+@media (max-width:600px){.me-tiedot dl div{padding:0;min-height:44px;align-items:center}}
+
+/* 4. Osio-otsikot selvästi pienemmiksi kuin sivun otsikko (sama kuin Kotisivut A ja Konfiguraattorit A) */
+body .s-osio .s-h2{font-size:clamp(26px,min(2.9vw,6vh),44px)}
+
+/* 5. Leijuvan yläpalkin yläpuolelle sivun pohjan värinen kaista (sama ratkaisu kuin etusivu B:ssä ja muilla alasivuilla) */
+.s-yla::before{content:"";position:absolute;left:calc(-1*var(--rako) - 1px);right:calc(-1*var(--rako) - 1px);bottom:100%;height:calc(var(--rako) + 2px);
+  background:var(--b-nauha,#fff);opacity:0;pointer-events:none}
+.s-yla.kiinni::before{opacity:1}
+
+/* 6. Lomakkeen ilmoitus lähetyksen jälkeen brändisävyyn (esimerkit.js asettaa vanhan sävyn suoraan elementille) */
+#y-pieni[style*="240, 196"]{color:rgb(var(--ak))!important}
+</style>
+</head><body>
+
+<header class="s-yla" id="s-yla">
+  <a class="s-sana" href="index.html" aria-label="Sinoetic, etusivu">Sinoetic</a>
+  <nav class="s-nav" aria-label="Päävalikko">
+    <div class="s-alas"><a class="s-alas-nappi" href="index.html#palvelut">Palvelut</a><div class="s-alas-lista"><a href="kotisivut-a.html">Kotisivut</a><a href="konfiguraattorit-a.html">Konfiguraattorit</a><a href="ai-chatbotit.html">AI-chatbotit</a><a href="verkkokaupat.html">Verkkokaupat</a></div></div><a href="index.html#eteneminen">Näin se etenee</a><a href="meista.html" aria-current="page">Meistä</a><a href="#yhteys">Yhteys</a>
+  </nav>
+  <a class="s-nappi s-nappi-v s-pieni" href="#yhteys">Pyydä demo</a>
+  <a class="s-valikko" href="#alavalikko" aria-label="Valikko"><i></i><i></i></a>
+</header>
+
+<section class="s-hero s-hero-ala" id="alku" data-vari="c" data-koko="pieni">
+  <canvas class="s-gl" id="s-gl" aria-hidden="true"></canvas>
+  <canvas class="s-piirros" id="s-piirros" aria-hidden="true"></canvas>
+  <i class="s-valo" id="s-valo" aria-hidden="true"></i>
+  <div class="s-hero-sis">
+    <h1 class="s-ots">Sinoetic tekee kotisivuja ja tekoälyratkaisuja yrityksille.</h1>
+    <p class="s-ingressi">Olemme helsinkiläinen Sinoetic Oy. Suunnittelemme ja rakennamme jokaisen ratkaisun yrityksesi omien palvelujen ja tuotteiden pohjalta.</p>
+    <div class="s-napit"><a class="s-nappi s-nappi-p" href="#yhteys">Pyydä ilmainen demo<i class="s-nuoli" aria-hidden="true"></i></a></div>
+  </div>
+</section>
+
+<section class="s-osio s-vaalea" id="mita-teemme">
+  <div class="s-kehys">
+    <div class="s-otsikko">
+      <div>
+        <p class="s-luku"><span>01</span>Mitä teemme</p>
+        <h2 class="s-h2">Tätä rakennamme yrityksille.</h2>
+      </div>
+      <p class="s-sivu">Esimerkit näet etusivulla ja palvelujen omilla sivuilla. Tämänkin sivuston olemme suunnitelleet ja rakentaneet itse.</p>
+    </div>
+    <ul class="me-lista">
+      <li><h3>Kotisivut</h3><p>Nopeat, mobiiliystävälliset ja hakukoneoptimoidut verkkosivut. Selkeä sisältö auttaa asiakasta ymmärtämään palvelusi ja ottamaan yhteyttä.</p><a class="me-lisaa" href="kotisivut-a.html" aria-label="Lue lisää kotisivuista">Lue lisää</a></li>
+      <li><h3>Konfiguraattorit</h3><p>Asiakas valitsee mallin, värit ja varusteet ja näkee lopputuloksen kuvana. Saat tarjouspyynnön, jossa valinnat ovat valmiiksi mukana.</p><a class="me-lisaa" href="konfiguraattorit-a.html" aria-label="Lue lisää konfiguraattoreista">Lue lisää</a></li>
+      <li><h3>AI-chatbotit</h3><p>Yrityksesi palvelut tunteva AI-chatbot vastaa kysymyksiin, kartoittaa asiakkaan tarpeet ja ohjaa yhteydenottoon tai ajanvaraukseen.</p><a class="me-lisaa" href="ai-chatbotit.html" aria-label="Lue lisää AI-chatboteista">Lue lisää</a></li>
+      <li><h3>Verkkokaupat</h3><p>Selkeät tuotesivut ja sujuva ostopolku auttavat asiakasta tuotevalinnasta kassalle puhelimella ja tietokoneella.</p><a class="me-lisaa" href="verkkokaupat.html" aria-label="Lue lisää verkkokaupoista">Lue lisää</a></li>
+    </ul>
+  </div>
+</section>
+
+<section class="s-osio s-vaalea" id="miten-toimimme">
+  <div class="s-kehys">
+    <article class="b-ruutu me-tapa">
+      <div class="me-tapa-yla">
+        <div>
+          <p class="s-luku"><span>02</span>Miten toimimme</p>
+          <h2 class="s-h2">Aloitetaan <em>ilmaisella demolla.</em></h2>
+        </div>
+        <a class="me-tapa-linkki" href="index.html#eteneminen">Katso, miten työ etenee</a>
+      </div>
+      <ul class="me-lupaukset">
+        <li><h3>Ilmainen demo</h3><p>Kerro yrityksestäsi. Teemme demon, josta näet, miltä uudet sivusi voisivat näyttää. Demo ei maksa mitään eikä sido tilaamaan.</p></li>
+        <li><h3>Näet sivusi ennen päätöstä</h3><p>Käymme ehdotuksen yhdessä läpi ja kuuntelemme toiveesi. Mitään ei tilata ennen kuin olet nähnyt, mitä saat.</p></li>
+        <li><h3>Selkeä tarjous</h3><p>Saat tarjouksen, josta näet työn sisällön, hinnan ja aikataulun. Päätös jatkosta on sinun.</p></li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+<section class="s-osio s-yht" id="yhteys">
+  <div class="s-kehys">
+    <div class="y-kortti" id="y-kortti">
+      <div class="y-vasen">
+        <p class="s-luku"><span>03</span>Ota yhteyttä</p>
+        <h2 class="s-h2">Kerro, mitä <em>yrityksesi tarvitsee.</em></h2>
+        <p class="s-sivu">Jätä yhteystietosi, niin käymme toiveesi läpi ja kerromme, miten voisimme auttaa. Voit myös soittaa tai lähettää sähköpostia.</p>
+        <div class="y-suora me-tiedot">
+          <p>Yritystiedot</p>
+          <dl>
+            <div><dt>Yritys</dt><dd>Sinoetic Oy</dd></div>
+            <div><dt>Y-tunnus</dt><dd>3673486-6</dd></div>
+            <div><dt>Sijainti</dt><dd>Helsinki</dd></div>
+            <div><dt>Puhelin</dt><dd><a href="tel:+358442113902" target="_top">+358 44 211 3902</a></dd></div>
+            <div><dt>Sähköposti</dt><dd><a href="mailto:info@sinoetic.com" target="_top">info@sinoetic.com</a></dd></div>
+          </dl>
+        </div>
+      </div>
+      <form class="y-lomake" id="y-lomake">
+        <fieldset class="y-valinnat"><legend>Mitä yrityksesi tarvitsee?</legend><button type="button" class="on">Kotisivut</button><button type="button">AI-chatbot</button><button type="button">Konfiguraattori</button><button type="button">Verkkokauppa</button><button type="button">Muu ratkaisu</button></fieldset>
+        <div class="y-rivi"><label><span>Nimi</span><input type="text" autocomplete="name" placeholder="Oma nimesi" required></label><label><span>Yritys</span><input type="text" autocomplete="organization" placeholder="Yrityksesi nimi"></label></div>
+        <label><span>Sähköposti</span><input type="email" autocomplete="email" placeholder="Sähköpostiosoitteesi"></label>
+        <label><span>Kerro toiveistasi (vapaaehtoinen)</span><textarea rows="6" placeholder="Mitä haluaisit toteuttaa tai parantaa? Mitä sivuilla tai ratkaisulla pitäisi pystyä tekemään? Voit myös linkittää nykyiset sivusi tai esimerkin, josta pidät."></textarea><small class="y-ohje">Kerro sen verran kuin haluat. Pelkät yhteystiedotkin riittävät alkuun.</small></label>
+        <button class="s-nappi s-nappi-p y-laheta" type="submit"><span class="y-teksti">Pyydä ilmainen demo</span><i class="s-nuoli" aria-hidden="true"></i></button>
+        <p class="y-pieni" id="y-pieni">Demo on ilmainen eikä sido tilaamaan. Otamme sinuun yhteyttä ja käymme toiveesi läpi.</p>
+      </form>
+    </div>
+  </div>
+  <footer class="s-ala">
+    <div class="a-yla">
+      <div class="a-brandi"><a class="s-sana" href="index.html">Sinoetic</a><p>Kotisivut ja tekoälyratkaisut yrityksille.</p></div>
+      <nav class="a-linkit" id="alavalikko" aria-label="Alavalikko"><div><b>Ota yhteyttä</b><a href="mailto:info@sinoetic.com" target="_top">info@sinoetic.com</a><a href="tel:+358442113902" target="_top">+358 44 211 3902</a></div><div><b>Palvelut</b><a href="kotisivut-a.html">Kotisivut</a><a href="ai-chatbotit.html">AI-chatbotit</a><a href="konfiguraattorit-a.html">Konfiguraattorit</a><a href="verkkokaupat.html">Verkkokaupat</a></div><div><b>Sinoetic</b><a href="meista.html" aria-current="page">Meistä</a><a href="index.html#eteneminen">Näin se etenee</a><a href="#yhteys">Pyydä ilmainen demo</a></div></nav>
+    </div>
+    <div class="a-iso" aria-hidden="true">Sinoetic</div>
+    <div class="a-ala"><span>© 2026 Sinoetic Oy · <span class="a-yt">Y-tunnus 3673486-6</span></span><a href="../tietosuoja.html" target="_blank" rel="noopener">Tietosuoja</a></div>
+  </footer>
+</section>
+
+<script>
+/* Meistä: yläpalkin yläpuolisen kaistan väri alatunnisteen kohdalla (ks. tyylilohkon kohta 5). */
+(function(){var yla=document.getElementById("s-yla"),ala=document.querySelector(".s-ala");if(!yla||!ala)return;var tumma=false;
+  function tarkista(){var t=ala.getBoundingClientRect().top<=yla.getBoundingClientRect().top;if(t!==tumma){tumma=t;yla.style.setProperty("--b-nauha",t?"#05090E":"#fff");}}
+  addEventListener("scroll",tarkista,{passive:true});addEventListener("resize",tarkista);tarkista();})();
+</script>
+<script src="yhteinen.js"></script><script src="esimerkit.js"></script>
+</body></html>
