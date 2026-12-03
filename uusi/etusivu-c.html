@@ -47,7 +47,13 @@ html:not(.c-js) .c-lava .b-otsrivi{display:block}
 #hintalaskuri.c-auki>.b-alue{display:flex;align-items:center;justify-content:center}
 #hintalaskuri .b-alue .s-naytto{width:min(100%,calc(var(--c-h)*1040/694));flex:none}
 .c-auki>.b-esim{position:static;grid-column:1;grid-row:4;justify-self:start;align-self:end}
-#verkkosivut.c-auki>.w-koot{grid-column:1;grid-row:4;align-self:end;margin:0}
+/* Kotisivut: Kone / Tabletti / Puhelin -valinta px-lukemineen oikeassa palstassa laitteen alla (korjauskierros 1).
+   Laitteen alue on valinnan verran matalampi, joten kortin korkeus pysyy samana kuin muilla palveluilla. */
+@media (min-width:981px){
+  #verkkosivut.c-auki>.b-alue{grid-row:1/4;height:calc(var(--c-h) - 40px);align-self:start}
+  #verkkosivut.c-auki>.w-koot{grid-column:2;grid-row:4;justify-self:center;align-self:end;margin:14px 0 0}
+  #verkkosivut .w-koot b{margin-left:14px;min-width:5.4em;text-align:right}   /* lukeman leveys vakio, jotta keskitetty valinta ei siirry */
+}
 /* korttien oma hehku esimerkin taakse (esimerkki on oikealla palstalla eikä keskellä korttia) */
 .c-lava>.b-b{background:radial-gradient(40% 62% at 68% 72%,rgba(46,110,255,.16),transparent 70%),linear-gradient(180deg,#0B1217,#070B10)}
 .c-lava>.b-c{background:radial-gradient(36% 56% at 68% 80%,rgb(var(--ak)/.07),transparent 70%),linear-gradient(180deg,#0B1217,#080D11)}
@@ -63,6 +69,8 @@ html:not(.c-js) .c-lava .b-otsrivi{display:block}
 .c-valitsin button[aria-selected="true"]{color:#F3F6F7;background:rgba(255,255,255,.07)}
 .c-valitsin button[aria-selected="true"] i{background:rgb(var(--ak));box-shadow:0 0 8px rgb(var(--ak))}
 .c-valitsin button:focus-visible{outline:2px solid rgb(var(--ak));outline-offset:-2px}
+/* tietokoneella ei-valitut nimet kirkkaampina, jotta ne luetaan valittavina vaihtoehtoina (korjauskierros 1; puhelimen napit ennallaan) */
+@media (min-width:981px){.c-valitsin button{color:rgba(240,245,246,.72)}}
 
 /* esimerkin vaihtuessa lyhyt häivytys (vain kun kävijä vaihtaa, ei sivun latautuessa) */
 @keyframes c-esiin{from{opacity:0}to{opacity:1}}
