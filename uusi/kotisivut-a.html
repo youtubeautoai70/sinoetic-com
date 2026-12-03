@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="fi"><head><meta charset="utf-8"><script>if(/[?&]ruutu=/.test(location.search))document.documentElement.className="ruutu";</script><meta name="format-detection" content="telephone=no">
+<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><meta name="googlebot" content="noindex">
+<meta name="description" content="Sinoetic tekee yrityksille nopeat, mobiiliystävälliset ja hakukoneoptimoidut kotisivut. Pyydä ilmainen demo ja näe sivusi ennen päätöstä."><title>Kotisivut yrityksille | Sinoetic</title>
+<link rel="stylesheet" href="yhteinen.css">
+<style>
+/* ===== Kotisivut, vaihtoehto A (uusi/kotisivut-a.html). Vain tämän sivun tyylit; yhteinen.css pysyy ennallaan. ===== */
+
+/* 1. Laite isona: musta kortti, vasemmalla teksti ja laitevalinta, oikealla etusivun laite.
+      Kortin korkeus seuraa näkymää, jotta koko laite näkyy kerralla yläpalkin alla myös matalalla näytöllä. */
+.ks-laite{display:grid;grid-template-columns:minmax(240px,320px) minmax(0,1fr);grid-template-rows:1fr auto auto 1fr;
+  grid-template-areas:". lava" "teksti lava" "koot lava" ". lava";column-gap:clamp(28px,4vw,64px);
+  height:clamp(440px,calc(100svh - 2*var(--rako) - clamp(56px,8.5vh,66px) - 36px),660px);padding:clamp(24px,3vw,44px)}
+.ks-teksti{grid-area:teksti}
+.ks-laite .s-luku{margin-bottom:18px}
+.ks-laite .s-h2{color:#F0F5F6;font-size:clamp(28px,2.7vw,40px)}
+.ks-kuvaus{margin:18px 0 0;font-size:clamp(15px,1.1vw,16.5px);line-height:1.6;color:var(--hil)}
+.ks-laite .w-lava{grid-area:lava;margin:0;min-height:0}
+.ks-laite .w-koot{grid-area:koot;margin-top:28px;font-size:12px}
+.ks-laite .w-koot span{padding:7px 12px}
+.ks-laite .w-koot span:focus-visible{outline:2px solid rgb(var(--ak));outline-offset:2px}
+.ks-laite .w-koot span:not(.on):hover{color:rgba(240,245,246,.8)}
+@media (max-width:900px){
+  .ks-laite{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto;grid-template-areas:"teksti" "lava" "koot";height:auto}
+  .ks-laite .w-lava{height:clamp(380px,62vw,520px);margin-top:26px}
+  .ks-laite .w-koot{margin-top:18px}
+}
+@media (max-width:600px){
+  .ks-laite .w-lava{height:clamp(360px,108vw,440px)}
+  .ks-laite .w-koot span{display:inline-flex;align-items:center;min-height:44px;padding:0 14px}
+}
+
+/* 2. Mitä sivuihin kuuluu: neljä kohtaa valkoisella pohjalla, ohuet viivat, ei ikoneita */
+.ks-lista{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,2.6vw,40px);margin:clamp(30px,3.4vw,50px) 0 0;padding:0;list-style:none}
+.ks-lista li{padding-top:20px;border-top:1px solid rgba(11,16,19,.14)}
+.ks-lista h3{margin:0;font-size:clamp(17px,1.3vw,19px);font-weight:600;letter-spacing:-.015em;color:var(--muste)}
+.ks-lista p{margin:10px 0 0;font-size:15px;line-height:1.6;color:var(--muste2)}
+@media (max-width:980px){.ks-lista{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.ks-lista{grid-template-columns:1fr;gap:22px}.ks-lista li{padding-top:18px}}
+
+/* 3. Leijuvan yläpalkin yläpuolelle sivun pohjan värinen kaista, jotta vieritetty sisältö ei näy kapeana kaistana palkin yllä
+      (sama ratkaisu kuin etusivu B:ssä). Alatunnisteen kohdalla kaista on alatunnisteen värinen (sivun skripti vaihtaa --b-nauha). */
+.s-yla::before{content:"";position:absolute;left:calc(-1*var(--rako) - 1px);right:calc(-1*var(--rako) - 1px);bottom:100%;height:calc(var(--rako) + 2px);
+  background:var(--b-nauha,#fff);opacity:0;pointer-events:none}
+.s-yla.kiinni::before{opacity:1}
+
+/* 4. Lomakkeen ilmoitus lähetyksen jälkeen brändisävyyn (esimerkit.js asettaa vanhan sävyn suoraan elementille) */
+#y-pieni[style*="240, 196"]{color:rgb(var(--ak))!important}
+</style>
+</head><body>
+
+<header class="s-yla" id="s-yla">
+  <a class="s-sana" href="index.html" aria-label="Sinoetic, etusivu">Sinoetic</a>
+  <nav class="s-nav" aria-label="Päävalikko">
+    <div class="s-alas"><a class="s-alas-nappi" href="index.html#palvelut">Palvelut</a><div class="s-alas-lista"><a href="kotisivut-a.html" aria-current="page">Kotisivut</a><a href="konfiguraattorit-a.html">Konfiguraattorit</a><a href="ai-chatbotit.html">AI-chatbotit</a><a href="verkkokaupat.html">Verkkokaupat</a></div></div><a href="#eteneminen">Näin se etenee</a><a href="meista.html">Meistä</a><a href="#yhteys">Yhteys</a>
+  </nav>
+  <a class="s-nappi s-nappi-v s-pieni" href="#yhteys">Pyydä demo</a>
+  <a class="s-valikko" href="#alavalikko" aria-label="Valikko"><i></i><i></i></a>
+</header>
+
+<section class="s-hero s-hero-ala" id="alku" data-vari="c" data-koko="pieni">
+  <canvas class="s-gl" id="s-gl" aria-hidden="true"></canvas>
+  <canvas class="s-piirros" id="s-piirros" aria-hidden="true"></canvas>
+  <i class="s-valo" id="s-valo" aria-hidden="true"></i>
+  <div class="s-hero-sis">
+    <h1 class="s-ots">Kotisivut, jotka ohjaavat yhteydenottoon.</h1>
+    <p class="s-ingressi">Rakennamme yrityksellesi nopeat ja selkeät sivut, jotka toimivat puhelimella ja löytyvät hausta. Näet ilmaisen demon ennen kuin päätät mitään.</p>
+    <div class="s-napit"><a class="s-nappi s-nappi-p" href="#yhteys">Pyydä ilmainen demo<i class="s-nuoli" aria-hidden="true"></i></a></div>
+  </div>
+</section>
+
+<section class="s-osio s-vaalea" id="esimerkki">
+  <div class="s-kehys">
+    <article class="b-ruutu ks-laite" id="verkkosivut">
+      <div class="ks-teksti">
+        <p class="s-luku"><span>01</span>Esimerkki</p>
+        <h2 class="s-h2">Sama sivu koneella, tabletilla ja puhelimella.</h2>
+        <p class="ks-kuvaus">Laitteen ruudulla on oma sivustomme. Valitse laite ja katso, miten sama sivu asettuu eri näytöille.</p>
+      </div>
+      <div class="b-alue w-lava" id="w-lava" data-ruutu="index.html?ruutu=eteneminen">
+        <div class="w-laite" id="w-laite" data-t="0" aria-hidden="true">
+          <div class="w-ryhma">
+            <div class="w-keho">
+              <i class="w-sivunappi t" data-n="t1"></i><i class="w-sivunappi t" data-n="t2"></i><i class="w-sivunappi t" data-n="t3"></i><i class="w-sivunappi p" data-n="p1"></i><i class="w-sivunappi p" data-n="p2"></i><i class="w-sivunappi p" data-n="p3"></i><i class="w-sivunappi p" data-n="p4"></i>
+              <div class="w-lasi"><i class="w-kam"></i><div class="w-ruutu"><i class="w-saari"></i><i class="w-kiilto"></i></div></div>
+            </div>
+            <div class="w-ala"><i class="w-sarana"></i><div class="w-kansi"><i class="w-kaiutin v"></i><i class="w-kaiutin o"></i><div class="w-napp"></div><i class="w-lev"></i></div><div class="w-huuli"><i></i></div></div>
+            <i class="w-varjo"></i>
+          </div>
+        </div>
+      </div>
+      <div class="w-koot" id="w-koot"><span class="on" data-k="0">Kone</span><span data-k="1">Tabletti</span><span data-k="2">Puhelin</span><b id="w-px">1440 px</b></div>
+    </article>
+  </div>
+</section>
+
+<section class="s-osio s-vaalea" id="mita-saat">
+  <div class="s-kehys">
+    <div class="s-otsikko">
+      <div>
+        <p class="s-luku"><span>02</span>Mitä saat</p>
+        <h2 class="s-h2">Tämä kuuluu jokaisiin sivuihin.</h2>
+      </div>
+      <p class="s-sivu">Sisältö ja ulkoasu suunnitellaan yrityksesi mukaan. Nämä neljä asiaa ovat mukana aina.</p>
+    </div>
+    <ul class="ks-lista">
+      <li><h3>Nopeat</h3><p>Sivut latautuvat nopeasti myös puhelimella. Kuvat pakataan oikean kokoisiksi ja ladataan vasta, kun niitä tarvitaan.</p></li>
+      <li><h3>Toimivat puhelimella</h3><p>Suunnittelemme sivut puhelimelle yhtä huolella kuin tietokoneelle. Puhelinnumero ja sähköposti avautuvat yhdellä painalluksella.</p></li>
+      <li><h3>Löytyvät hausta</h3><p>Rakennamme sivut niin, että hakukone ymmärtää, mitä yrityksesi tekee ja missä. Jokaisella sivulla on oma otsikko ja kuvaus.</p></li>
+      <li><h3>Ohjaavat yhteydenottoon</h3><p>Kävijä näkee heti, mitä tarjoat, ja yhteydenotto on aina lähellä: soitto, sähköposti tai lomake.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="s-osio s-pros" id="eteneminen">
+  <div class="s-kehys p-ruudukko">
+    <div class="p-vasen">
+      <p class="s-luku"><span>03</span>Näin se etenee</p>
+      <h2 class="s-h2">Aloitetaan <em>ilmaisella demolla.</em></h2>
+      <p class="s-sivu">Kerro yrityksestäsi. Me teemme ilmaisen demon, josta näet, miltä uudet verkkosivusi voisivat näyttää. Saat konkreettisen ehdotuksen ja tiedät toteutuksen hinnan ennen tilaamista.</p>
+      <a class="s-nappi s-nappi-p" href="#yhteys">Pyydä ilmainen demo<i class="s-nuoli" aria-hidden="true"></i></a>
+      <p class="p-huom">Demo ei maksa mitään eikä sido tilaamaan.</p>
+    </div>
+    <ol class="p-lista">
+      <li><span class="p-nro" aria-hidden="true">1</span><div class="p-teksti"><h3><button type="button" aria-expanded="true" aria-controls="p-kuvaus-1">Oma demo yrityksellesi</button></h3><p id="p-kuvaus-1">Suunnittelemme demon yrityksesi palvelujen ja tavoitteiden pohjalta. Näet, miten esittelisimme yrityksesi ja tekisimme yhteydenotosta helppoa asiakkaillesi.</p></div><i class="p-palkki" aria-hidden="true"><i></i></i></li>
+      <li><span class="p-nro" aria-hidden="true">2</span><div class="p-teksti"><h3><button type="button" aria-expanded="true" aria-controls="p-kuvaus-2">Selkeä tarjous toteutuksesta</button></h3><p id="p-kuvaus-2">Käymme ehdotuksen yhdessä läpi ja kuuntelemme toiveesi. Saat tarjouksen, josta näet työn sisällön, hinnan ja aikataulun. Päätös jatkosta on sinun.</p></div><i class="p-palkki" aria-hidden="true"><i></i></i></li>
+      <li><span class="p-nro" aria-hidden="true">3</span><div class="p-teksti"><h3><button type="button" aria-expanded="true" aria-controls="p-kuvaus-3">Me teemme sivut valmiiksi</button></h3><p id="p-kuvaus-3">Kun hyväksyt tarjouksen, rakennamme sivut ja sovitut toiminnot. Saat sivuston katsottavaksi ja viimeistelemme sen kanssasi ennen julkaisua.</p></div><i class="p-palkki" aria-hidden="true"><i></i></i></li>
+      <li><span class="p-nro" aria-hidden="true">4</span><div class="p-teksti"><h3><button type="button" aria-expanded="true" aria-controls="p-kuvaus-4">Uudet sivusi käyttöön</button></h3><p id="p-kuvaus-4">Testaamme, että sivut toimivat puhelimella ja tietokoneella ja yhteydenotot tulevat perille. Hoidamme julkaisun, jotta voit alkaa ohjata asiakkaita uusille sivuillesi.</p></div><i class="p-palkki" aria-hidden="true"><i></i></i></li>
+    </ol>
+  </div>
+</section>
+
+<section class="s-osio s-yht" id="yhteys">
+  <div class="s-kehys">
+    <div class="y-kortti" id="y-kortti">
+      <div class="y-vasen">
+        <p class="s-luku"><span>04</span>Ota yhteyttä</p>
+        <h2 class="s-h2">Miltä sinun yrityksesi <em>uudet sivut näyttäisivät?</em></h2>
+        <p class="s-sivu">Otetaan siitä selvää. Jätä yhteystietosi, niin käymme toiveesi läpi ja suunnittelemme sinulle ilmaisen verkkosivudemon. Näet ehdotuksen ennen kuin päätät tilaamisesta.</p>
+        <div class="y-suora"><p>Voit myös soittaa tai lähettää sähköpostia.</p><a href="tel:+358442113902" target="_top"><b><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.2 2.5H3.5a1 1 0 0 0-1 1.1c.5 5.3 4.6 9.4 9.9 9.9a1 1 0 0 0 1.1-1v-1.7a1 1 0 0 0-.8-1l-2-.4a1 1 0 0 0-.9.3l-.8.8a8.3 8.3 0 0 1-3.4-3.4l.8-.8a1 1 0 0 0 .3-.9l-.4-2a1 1 0 0 0-1-.8z"/></svg></b>+358 44 211 3902</a><a href="mailto:info@sinoetic.com" target="_top"><b><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3.5" width="12" height="9" rx="1.6"/><path d="M2.6 4.6 8 8.6l5.4-4"/></svg></b>info@sinoetic.com</a></div>
+      </div>
+      <form class="y-lomake" id="y-lomake">
+        <fieldset class="y-valinnat"><legend>Mitä yrityksesi tarvitsee?</legend><button type="button" class="on">Kotisivut</button><button type="button">AI-chatbot</button><button type="button">Konfiguraattori</button><button type="button">Verkkokauppa</button><button type="button">Muu ratkaisu</button></fieldset>
+        <div class="y-rivi"><label><span>Nimi</span><input type="text" autocomplete="name" placeholder="Oma nimesi" required></label><label><span>Yritys</span><input type="text" autocomplete="organization" placeholder="Yrityksesi nimi"></label></div>
+        <label><span>Sähköposti</span><input type="email" autocomplete="email" placeholder="Sähköpostiosoitteesi"></label>
+        <label><span>Kerro toiveistasi (vapaaehtoinen)</span><textarea rows="6" placeholder="Mitä haluaisit toteuttaa tai parantaa? Mitä sivuilla tai ratkaisulla pitäisi pystyä tekemään? Voit myös linkittää nykyiset sivusi tai esimerkin, josta pidät."></textarea><small class="y-ohje">Kerro sen verran kuin haluat. Pelkät yhteystiedotkin riittävät alkuun.</small></label>
+        <button class="s-nappi s-nappi-p y-laheta" type="submit"><span class="y-teksti">Pyydä ilmainen demo</span><i class="s-nuoli" aria-hidden="true"></i></button>
+        <p class="y-pieni" id="y-pieni">Demo on ilmainen eikä sido tilaamaan. Otamme sinuun yhteyttä ja käymme toiveesi läpi.</p>
+      </form>
+    </div>
+  </div>
+  <footer class="s-ala">
+    <div class="a-yla">
+      <div class="a-brandi"><a class="s-sana" href="index.html">Sinoetic</a><p>Kotisivut ja tekoälyratkaisut yrityksille.</p></div>
+      <nav class="a-linkit" id="alavalikko" aria-label="Alavalikko"><div><b>Ota yhteyttä</b><a href="mailto:info@sinoetic.com" target="_top">info@sinoetic.com</a><a href="tel:+358442113902" target="_top">+358 44 211 3902</a></div><div><b>Palvelut</b><a href="kotisivut-a.html" aria-current="page">Kotisivut</a><a href="ai-chatbotit.html">AI-chatbotit</a><a href="konfiguraattorit-a.html">Konfiguraattorit</a><a href="verkkokaupat.html">Verkkokaupat</a></div><div><b>Sinoetic</b><a href="meista.html">Meistä</a><a href="#eteneminen">Näin se etenee</a><a href="#yhteys">Pyydä ilmainen demo</a></div></nav>
+    </div>
+    <div class="a-iso" aria-hidden="true">Sinoetic</div>
+    <div class="a-ala"><span>© 2026 Sinoetic Oy · <span class="a-yt">Y-tunnus 3673486-6</span></span><a href="../tietosuoja.html" target="_blank" rel="noopener">Tietosuoja</a></div>
+  </footer>
+</section>
+
+<script>
+/* Kotisivut A: 1) yläpalkin yläpuolisen kaistan väri alatunnisteen kohdalla (ks. tyylilohkon kohta 3),
+   2) laitevalinta (Kone, Tabletti, Puhelin) toimii myös näppäimistöllä. esimerkit.js hoitaa itse vaihdon napsautuksesta. */
+(function(){var yla=document.getElementById("s-yla"),ala=document.querySelector(".s-ala");if(!yla||!ala)return;var tumma=false;
+  function tarkista(){var t=ala.getBoundingClientRect().top<=yla.getBoundingClientRect().top;if(t!==tumma){tumma=t;yla.style.setProperty("--b-nauha",t?"#05090E":"#fff");}}
+  addEventListener("scroll",tarkista,{passive:true});addEventListener("resize",tarkista);tarkista();})();
+(function(){var koot=document.getElementById("w-koot");if(!koot)return;koot.setAttribute("role","group");koot.setAttribute("aria-label","Laitteen koko");
+  [].forEach.call(koot.querySelectorAll("span"),function(s){s.setAttribute("role","button");s.tabIndex=0;
+    s.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();s.click();}});});})();
+</script>
+<script src="yhteinen.js"></script><script src="esimerkit.js"></script>
+</body></html>
