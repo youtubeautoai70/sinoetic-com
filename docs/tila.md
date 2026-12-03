@@ -2,6 +2,28 @@
 
 Tähän kirjataan vain todennettu tila commit-tunnisteineen.
 
+## 3.12.2026 klo 11.20 – WT-163: v13 jatko 6, V23–V24 työhaarassa, julkaisutyökaluun tila ilman introa (EI julkaistu)
+
+- Tehtävänanto: `_vertailu/v13/CODE-TEHTAVA-v13-jatko-6.md` (Perämies 3.12. klo 10.35; Kapteenin päätös 3.12. klo 10.30: ensimmäinen julkaisu ilman introa ja ilman englantia). Ei generointeja, 0 krediittiä. Ei julkaisua eikä yhdistyksiä.
+- Haara `v13-ulkoasu`, kaikki pushattu, ei squashia, rebasea eikä force pushia:
+  - `6dd0d88` V23: `tyokalut/julkaisu-siivous.mjs`, valitsin `--ilman-introa`
+  - `0012c4e` V24: avoimet kysymykset (kohta 1: Kapteenin päätös 3.12.; uusi kohta 14: englanninkielinen versio)
+- Lähteen sivustotiedostot ennallaan (`dd82e92..0012c4e` muutti vain `tyokalut/`- ja `docs/`-kansioita): intro `index.html` sha256 `fd5bff8b2bfdd3712ee447a348c978246978fddb3d7a7eb23b3ff7f082655370`, `sivu.html` `0b570df74c9b08843d0e499d6ae0d2e0e8386fcdcb35afa8dfc746d9377970f8`.
+- `gh-pages` (`dc54c19`), `sivusto-lahde` (`b1b15a8`) ja sinoetic.com ennallaan.
+- **Todennettu:**
+  - **Vanha tila (ilman valitsinta):** rakennus ennen muutosta ja sen jälkeen: 143 tiedostoa, tiivisteet, raportti.json ja tuloste tavu tavulta samat.
+  - **Tila ilman introa:** 95 tiedostoa, 5 672 764 tavua: `index.html` (= siivottu `sivu.html`), `tietosuoja.html`, `schibsted-grotesk.woff2`, `jakokuva.jpg`, `CNAME`, `.nojekyll`, `robots.txt`, `sitemap.xml` ja `kuvat/` (87). Intro ja sen 53 tiedostoa (17,47 Mt) sekä erillinen `sivu.html` eivät ole mukana. Lista on tarkistettu verkkopyynnöistä: sivu lataa vain itsensä ja `kuvat/`-kuvia, tietosuojaseloste vain itsensä ja fontin.
+  - **index.html:n pää:** title, description, viewport, format-detection ja ruutu-skripti sekä lähteen index.html:stä sellaisenaan theme-color, canonical, icon, 10 og:-riviä, twitter:card ja JSON-LD, kukin tasan kerran. Ei robots- eikä googlebot-riviä; sana noindex esiintyy 0 kertaa. Ero vanhan rakennuksen `sivu.html`:ään on vain nämä päärivit ja laitteen ruudun varaosoite `"./"`. Muut 94 tiedostoa ovat tavu tavulta samat kuin vanhassa rakennuksessa (sitemap lastmod 2026-12-02).
+  - **Pikatarkistus** (http-palvelin, taustaselain ohjelmistopiirrolla): `/` ja `/index.html` leveyksillä 1280 ja 390 sekä `file://…/index.html`.
+    - 0 konsoli- ja JS-virhettä, 0 epäonnistunutta pyyntöä, 0 4xx-vastausta.
+    - Laitteen ruutu lataa saman tiedoston (`./?ruutu=eteneminen`, `index.html?ruutu=eteneminen`); koot 390, 834 ja 1440 px vaihtuvat.
+    - Verkkokauppa ja tekoälymyyjä käynnistyvät näkyviin tullessa. Laite vaihtaa kokoa itsestään 2 s näkyviin tulon jälkeen. Konfiguraattori ei liiku itsestään (tarkoituksella) ja reagoi painallukseen.
+    - `tietosuoja.html` aukeaa alatunnisteesta uuteen välilehteen ja palaa etusivulle (sivulle, ei introon).
+- **Todentamatta:** täysi testaus (Perämies koerakennuksesta), oikea näytönohjain ja puhelin, Safari ja Firefox, oikea taustavälilehti (avoin kohta 13), jakokuvan esikatselu jakopalveluissa, julkaisu itse.
+- Koerakennus ja katselukopio: `_vertailu/v13/julkaisu-ilman-introa/` (ei repossa).
+- Avoimet kysymykset: `docs/avoimet-kysymykset.md` haarassa `v13-ulkoasu` (8 kpl: 1, 8, 9, 10, 11, 12, 13 ja uusi 14).
+- Raportti: `_vertailu/v13/RAPORTTI-v13-jatko-6.md` (ei repossa).
+
 ## 2.12.2026 klo 20.20 – WT-163: v13 jatko 5, V20–V22 työhaarassa (EI julkaistu)
 
 - Tehtävänanto: `_vertailu/v13/CODE-TEHTAVA-v13-jatko-5.md` (Perämies 2.12. klo 18.30; Kapteenin valinta A klo 16.36 ja hyväksyntä klo 18.16). Ei generointeja, 0 krediittiä. Ei julkaisua eikä yhdistyksiä. index.html:ään, tietosuoja.html:ään, jakokuva.jpg:hen, kuvat/-kansioon ja laitteen skriptiin ja tyyleihin (`.w-…`) ei koskettu.
