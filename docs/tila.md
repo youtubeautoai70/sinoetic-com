@@ -2,6 +2,31 @@
 
 Tähän kirjataan vain todennettu tila commit-tunnisteineen.
 
+## 3.12.2026 klo 11.43 – WT-163: v13-sivu julkaistu sinoetic.comiin ilman introa
+
+- Tehtävänanto: `_vertailu/v13/CODE-TEHTAVA-v13-julkaisu-ilman-introa.md` (Perämies 3.12.). Kapteenin julkaisulupa 3.12.2026 klo 11.37. Ei generointeja, 0 krediittiä.
+- Commitit (kaikki pushattu, yhdistykset `--no-ff`, ei squashia, rebasea eikä force pushia):
+  - `7b592ea` (`v13-ulkoasu`) V25: tietosuojaselosteen päiväys "Päivitetty 3.12.2026" (1 kohta); avoin kohta 12 ratkaistuihin
+  - `0ebb299` (`sivusto-lahde`): `merge --no-ff origin/v13-ulkoasu`, puu = `v13-ulkoasu` `7b592ea`
+  - `980e328` (haara `julkaisu-ilman-introa`, ei pushattu): rakennus `node julkaisu-siivous.mjs --ilman-introa` `origin/gh-pages`:n päälle, 95 tiedostoa
+  - `2a6bb3a` (`gh-pages`): `merge --no-ff julkaisu-ilman-introa`, push klo 11.43.10. Pages-rakennus `built` klo 11.43.37.
+- Intro (`index.html` `fd5bff8b…5370`) ja `sivu.html` (`0b570df7…70f8`) ennallaan lähteessä. `sivu-v16`:een ei viety mitään.
+- **Todennettu ennen pushia:**
+  - Rakennus = koerakennus `_vertailu/v13/julkaisu-ilman-introa/` 93 tiedostossa tavu tavulta. Erot vain `tietosuoja.html`:n päiväysrivissä ja `sitemap.xml`:n `/tietosuoja.html`-lastmodissa (2026-12-02 → 2026-12-03). Tiedostoja 95.
+  - Julkaisuhaaran commitin 95 tiedostoa = rakennus tavu tavulta.
+- **Todennettu julkaisun jälkeen** (klo 11.44–11.55, kertakäyttöinen kyselyosa):
+  - **HTTP:** verkosta haetut `/`, `/index.html`, `/tietosuoja.html`, `/jakokuva.jpg`, `/robots.txt`, `/sitemap.xml`, `CNAME`, fontti ja näytekuva vastaavat rakennusta tavu tavulta (200). `/sivu.html`, `/alkunakyma-vanha.html`, `/geometria.js`, `/video-60.mp4` ja `/k3/…` palauttavat 404:n. `http://` ohjautuu `https://`:ään.
+  - **Varmenne:** Let's Encrypt (sinoetic.com ja www.sinoetic.com), voimassa 23.2.2027 asti, TLS 1.3. Selain ja urllib ilman varmennevirheitä.
+  - **Lähdekoodi:** canonical 1, og:-rivejä 10, JSON-LD 1, noindex 0, robots- ja googlebot-rivejä 0.
+  - **Selain** (taustaselain ohjelmistopiirrolla), `/` ja `/index.html` leveyksillä 1280 ja 390:
+    - uusi sivu, ei introa
+    - 0 konsoli- ja JS-virhettä, 0 epäonnistunutta pyyntöä, 0 4xx-vastausta, 0 ulkoista pyyntöä
+    - laitteen ruutu lataa sivun (`?ruutu=eteneminen`, luokka ruutu), ja koon vaihto saavuttaa kohdekoon 1,0–2,5 s:ssa
+  - **Tietosuojaseloste:** aukeaa alatunnisteesta, päiväys "Päivitetty 3.12.2026", Sinoetic Oy mainittu. Etusivun linkki palaa sivulle.
+- **Todentamatta:** oikea puhelin ja näytönohjain julkaistulla sivulla, Safari ja Firefox, jakokuvan esikatselu jakopalveluissa, hakukoneiden indeksointi.
+- Palautus tarvittaessa: `git revert -m 1 2a6bb3a` haarassa `gh-pages` ja `git push origin gh-pages`.
+- Raportti: `_vertailu/v13/RAPORTTI-v13-julkaisu-ilman-introa.md` (ei repossa).
+
 ## 3.12.2026 klo 11.20 – WT-163: v13 jatko 6, V23–V24 työhaarassa, julkaisutyökaluun tila ilman introa (EI julkaistu)
 
 - Tehtävänanto: `_vertailu/v13/CODE-TEHTAVA-v13-jatko-6.md` (Perämies 3.12. klo 10.35; Kapteenin päätös 3.12. klo 10.30: ensimmäinen julkaisu ilman introa ja ilman englantia). Ei generointeja, 0 krediittiä. Ei julkaisua eikä yhdistyksiä.
