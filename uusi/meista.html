@@ -14,10 +14,14 @@
 .me-lista p{margin:0;max-width:640px;font-size:15.5px;line-height:1.6;color:var(--muste2)}
 .me-lisaa{justify-self:end;font-size:14.5px;font-weight:500;white-space:nowrap;color:var(--muste);text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:rgba(15,102,87,.4);text-underline-offset:4px;transition:color .2s,text-decoration-color .2s}
 .me-lisaa:hover{color:var(--syva);text-decoration-color:var(--syva)}
-.me-lisaa:focus-visible{outline:2px solid var(--syva);outline-offset:3px;border-radius:3px}
+.me-lisaa:focus-visible,.me-nimi:focus-visible{outline:2px solid var(--syva);outline-offset:3px;border-radius:3px}
+/* Palvelun nimi linkkinä nuolen kera vain puhelimella; työpöydällä nimi on tekstiä ja linkki on rivin oikeassa reunassa (Lue lisää). */
+.me-nimi{display:none}
 @media (max-width:760px){
-  .me-lista li{grid-template-columns:1fr;gap:8px;padding:18px 0 10px}
-  .me-lisaa{justify-self:start;display:inline-flex;align-items:center;min-height:44px}
+  .me-lista li{grid-template-columns:1fr;gap:4px;padding:12px 0 18px}
+  .me-nimi-t,.me-lisaa{display:none}
+  .me-nimi{display:inline-flex;align-items:center;gap:10px;min-height:44px;color:var(--muste)}
+  .me-nimi .s-nuoli{display:inline-block;color:var(--syva)}
 }
 
 /* 2. Miten toimimme: musta kortti, otsikkorivi ja kolme lupausta palstoina ohuin viivoin */
@@ -36,15 +40,23 @@
 @media (max-width:760px){.me-lupaukset{grid-template-columns:1fr;gap:22px}}
 @media (max-width:600px){.me-tapa{padding:26px 20px 30px}.me-tapa-yla{gap:6px}.me-tapa-linkki{display:inline-flex;align-items:center;min-height:44px}.me-lupaukset{margin-top:22px}}
 
-/* 3. Yritystiedot yhteydenottokortissa (tavallisen "Voit myös soittaa…" -rivin paikalla; y-suora antaa paikan ja järjestyksen puhelimella) */
-.me-tiedot dl{margin:0}
-.me-tiedot dl div{display:grid;grid-template-columns:minmax(96px,120px) minmax(0,1fr);gap:16px;align-items:baseline;padding:9px 0;border-bottom:1px solid var(--viiva)}
-.me-tiedot dl div:last-child{border-bottom:0}
-.me-tiedot dt{font-size:14px;color:var(--hil)}
-.me-tiedot dd{margin:0;font-size:15px;color:rgba(240,245,246,.9)}
-.y-suora.me-tiedot a{display:inline;font-size:inherit}
-.y-suora.me-tiedot a:focus-visible{outline:2px solid rgb(var(--ak));outline-offset:3px;border-radius:3px}
-@media (max-width:600px){.me-tiedot dl div{padding:0;min-height:44px;align-items:center}}
+/* 3. Yritystiedot heti yläosan jälkeen: sama viiden rivin dl, valkoisella pohjalla yhtenä rivinä ohuiden viivojen välissä.
+      Ei korttia eikä isoja numeroita; pieni otsake ja tavallisen kokoinen teksti. Puhelimella rivit allekkain. */
+#yritys .s-kehys{padding-top:clamp(30px,4.5vw,60px)}
+.me-tiedot-ots{margin:0 0 14px;font-size:14px;font-weight:500;color:var(--muste3)}
+.me-tiedot{display:grid;grid-template-columns:repeat(5,auto);justify-content:space-between;gap:clamp(16px,2.4vw,40px);margin:0;padding:clamp(16px,1.8vw,22px) 0;border-top:1px solid rgba(11,16,19,.14);border-bottom:1px solid rgba(11,16,19,.14)}
+.me-tiedot dt{font-size:13.5px;color:var(--muste3)}
+.me-tiedot dd{margin:4px 0 0;font-size:clamp(15px,1.15vw,17px);font-weight:500;color:var(--muste)}
+.me-tiedot a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:rgba(15,102,87,.4);text-underline-offset:4px;transition:color .2s,text-decoration-color .2s}
+.me-tiedot a:hover{color:var(--syva);text-decoration-color:var(--syva)}
+.me-tiedot a:focus-visible{outline:2px solid var(--syva);outline-offset:3px;border-radius:3px}
+@media (max-width:900px){.me-tiedot{grid-template-columns:repeat(3,auto);justify-content:start;column-gap:clamp(28px,6vw,56px);row-gap:16px}}
+@media (max-width:600px){
+  .me-tiedot{grid-template-columns:1fr;gap:0;padding:4px 0}
+  .me-tiedot div{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;align-items:center;min-height:44px;border-bottom:1px solid rgba(11,16,19,.08)}
+  .me-tiedot div:last-child{border-bottom:0}
+  .me-tiedot dd{margin:0;font-size:15.5px}
+}
 
 /* 4. Osio-otsikot selvästi pienemmiksi kuin sivun otsikko (sama kuin Kotisivut A ja Konfiguraattorit A) */
 body .s-osio .s-h2{font-size:clamp(26px,min(2.9vw,6vh),44px)}
@@ -73,9 +85,22 @@ body .s-osio .s-h2{font-size:clamp(26px,min(2.9vw,6vh),44px)}
   <canvas class="s-piirros" id="s-piirros" aria-hidden="true"></canvas>
   <i class="s-valo" id="s-valo" aria-hidden="true"></i>
   <div class="s-hero-sis">
-    <h1 class="s-ots">Sinoetic tekee kotisivuja ja tekoälyratkaisuja yrityksille.</h1>
-    <p class="s-ingressi">Olemme helsinkiläinen Sinoetic Oy. Suunnittelemme ja rakennamme jokaisen ratkaisun yrityksesi omien palvelujen ja tuotteiden pohjalta.</p>
+    <h1 class="s-ots">Sinoetic Oy, Helsinki.</h1>
+    <p class="s-ingressi">Rakennamme yrityksille kotisivuja, konfiguraattoreita, AI-chatbotteja ja verkkokauppoja. Jokainen ratkaisu suunnitellaan yrityksen omien palvelujen ja tuotteiden pohjalta.</p>
     <div class="s-napit"><a class="s-nappi s-nappi-p" href="#yhteys">Pyydä ilmainen demo<i class="s-nuoli" aria-hidden="true"></i></a></div>
+  </div>
+</section>
+
+<section class="s-osio s-vaalea" id="yritys" aria-labelledby="yritys-ots">
+  <div class="s-kehys">
+    <h2 class="me-tiedot-ots" id="yritys-ots">Yritystiedot</h2>
+    <dl class="me-tiedot">
+      <div><dt>Yritys</dt><dd>Sinoetic Oy</dd></div>
+      <div><dt>Y-tunnus</dt><dd>3673486-6</dd></div>
+      <div><dt>Sijainti</dt><dd>Helsinki</dd></div>
+      <div><dt>Puhelin</dt><dd><a href="tel:+358442113902" target="_top">+358 44 211 3902</a></dd></div>
+      <div><dt>Sähköposti</dt><dd><a href="mailto:info@sinoetic.com" target="_top">info@sinoetic.com</a></dd></div>
+    </dl>
   </div>
 </section>
 
@@ -89,10 +114,10 @@ body .s-osio .s-h2{font-size:clamp(26px,min(2.9vw,6vh),44px)}
       <p class="s-sivu">Esimerkit näet etusivulla ja palvelujen omilla sivuilla. Tämänkin sivuston olemme suunnitelleet ja rakentaneet itse.</p>
     </div>
     <ul class="me-lista">
-      <li><h3>Kotisivut</h3><p>Nopeat, mobiiliystävälliset ja hakukoneoptimoidut verkkosivut. Selkeä sisältö auttaa asiakasta ymmärtämään palvelusi ja ottamaan yhteyttä.</p><a class="me-lisaa" href="kotisivut-a.html" aria-label="Lue lisää kotisivuista">Lue lisää</a></li>
-      <li><h3>Konfiguraattorit</h3><p>Asiakas valitsee mallin, värit ja varusteet ja näkee lopputuloksen kuvana. Saat tarjouspyynnön, jossa valinnat ovat valmiiksi mukana.</p><a class="me-lisaa" href="konfiguraattorit-a.html" aria-label="Lue lisää konfiguraattoreista">Lue lisää</a></li>
-      <li><h3>AI-chatbotit</h3><p>Yrityksesi palvelut tunteva AI-chatbot vastaa kysymyksiin, kartoittaa asiakkaan tarpeet ja ohjaa yhteydenottoon tai ajanvaraukseen.</p><a class="me-lisaa" href="ai-chatbotit.html" aria-label="Lue lisää AI-chatboteista">Lue lisää</a></li>
-      <li><h3>Verkkokaupat</h3><p>Selkeät tuotesivut ja sujuva ostopolku auttavat asiakasta tuotevalinnasta kassalle puhelimella ja tietokoneella.</p><a class="me-lisaa" href="verkkokaupat.html" aria-label="Lue lisää verkkokaupoista">Lue lisää</a></li>
+      <li><h3><span class="me-nimi-t">Kotisivut</span><a class="me-nimi" href="kotisivut-a.html">Kotisivut<i class="s-nuoli" aria-hidden="true"></i></a></h3><p>Nopeat, mobiiliystävälliset ja hakukoneoptimoidut verkkosivut. Selkeä sisältö auttaa asiakasta ymmärtämään palvelusi ja ottamaan yhteyttä.</p><a class="me-lisaa" href="kotisivut-a.html" aria-label="Lue lisää kotisivuista">Lue lisää</a></li>
+      <li><h3><span class="me-nimi-t">Konfiguraattorit</span><a class="me-nimi" href="konfiguraattorit-a.html">Konfiguraattorit<i class="s-nuoli" aria-hidden="true"></i></a></h3><p>Asiakas valitsee mallin, värit ja varusteet ja näkee lopputuloksen kuvana. Saat tarjouspyynnön, jossa valinnat ovat valmiiksi mukana.</p><a class="me-lisaa" href="konfiguraattorit-a.html" aria-label="Lue lisää konfiguraattoreista">Lue lisää</a></li>
+      <li><h3><span class="me-nimi-t">AI-chatbotit</span><a class="me-nimi" href="ai-chatbotit.html">AI-chatbotit<i class="s-nuoli" aria-hidden="true"></i></a></h3><p>Yrityksesi palvelut tunteva AI-chatbot vastaa kysymyksiin, kartoittaa asiakkaan tarpeet ja ohjaa yhteydenottoon tai ajanvaraukseen.</p><a class="me-lisaa" href="ai-chatbotit.html" aria-label="Lue lisää AI-chatboteista">Lue lisää</a></li>
+      <li><h3><span class="me-nimi-t">Verkkokaupat</span><a class="me-nimi" href="verkkokaupat.html">Verkkokaupat<i class="s-nuoli" aria-hidden="true"></i></a></h3><p>Selkeät tuotesivut ja sujuva ostopolku auttavat asiakasta tuotevalinnasta kassalle puhelimella ja tietokoneella.</p><a class="me-lisaa" href="verkkokaupat.html" aria-label="Lue lisää verkkokaupoista">Lue lisää</a></li>
     </ul>
   </div>
 </section>
@@ -103,12 +128,12 @@ body .s-osio .s-h2{font-size:clamp(26px,min(2.9vw,6vh),44px)}
       <div class="me-tapa-yla">
         <div>
           <p class="s-luku"><span>02</span>Miten toimimme</p>
-          <h2 class="s-h2">Aloitetaan <em>ilmaisella demolla.</em></h2>
+          <h2 class="s-h2">Näin työ alkaa.</h2>
         </div>
         <a class="me-tapa-linkki" href="index.html#eteneminen">Katso, miten työ etenee</a>
       </div>
       <ul class="me-lupaukset">
-        <li><h3>Ilmainen demo</h3><p>Kerro yrityksestäsi. Teemme demon, josta näet, miltä uudet sivusi voisivat näyttää. Demo ei maksa mitään eikä sido tilaamaan.</p></li>
+        <li><h3>Ilmainen demo</h3><p>Kerro yrityksestäsi. Teemme demon, josta näet, miltä uudet sivusi voisivat näyttää.</p></li>
         <li><h3>Näet sivusi ennen päätöstä</h3><p>Käymme ehdotuksen yhdessä läpi ja kuuntelemme toiveesi. Mitään ei tilata ennen kuin olet nähnyt, mitä saat.</p></li>
         <li><h3>Selkeä tarjous</h3><p>Saat tarjouksen, josta näet työn sisällön, hinnan ja aikataulun. Päätös jatkosta on sinun.</p></li>
       </ul>
@@ -122,17 +147,8 @@ body .s-osio .s-h2{font-size:clamp(26px,min(2.9vw,6vh),44px)}
       <div class="y-vasen">
         <p class="s-luku"><span>03</span>Ota yhteyttä</p>
         <h2 class="s-h2">Kerro, mitä <em>yrityksesi tarvitsee.</em></h2>
-        <p class="s-sivu">Jätä yhteystietosi, niin käymme toiveesi läpi ja kerromme, miten voisimme auttaa. Voit myös soittaa tai lähettää sähköpostia.</p>
-        <div class="y-suora me-tiedot">
-          <p>Yritystiedot</p>
-          <dl>
-            <div><dt>Yritys</dt><dd>Sinoetic Oy</dd></div>
-            <div><dt>Y-tunnus</dt><dd>3673486-6</dd></div>
-            <div><dt>Sijainti</dt><dd>Helsinki</dd></div>
-            <div><dt>Puhelin</dt><dd><a href="tel:+358442113902" target="_top">+358 44 211 3902</a></dd></div>
-            <div><dt>Sähköposti</dt><dd><a href="mailto:info@sinoetic.com" target="_top">info@sinoetic.com</a></dd></div>
-          </dl>
-        </div>
+        <p class="s-sivu">Jätä yhteystietosi, niin käymme toiveesi läpi ja kerromme, miten voisimme auttaa.</p>
+        <div class="y-suora"><p>Voit myös soittaa tai lähettää sähköpostia.</p><a href="tel:+358442113902" target="_top"><b><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.2 2.5H3.5a1 1 0 0 0-1 1.1c.5 5.3 4.6 9.4 9.9 9.9a1 1 0 0 0 1.1-1v-1.7a1 1 0 0 0-.8-1l-2-.4a1 1 0 0 0-.9.3l-.8.8a8.3 8.3 0 0 1-3.4-3.4l.8-.8a1 1 0 0 0 .3-.9l-.4-2a1 1 0 0 0-1-.8z"/></svg></b>+358 44 211 3902</a><a href="mailto:info@sinoetic.com" target="_top"><b><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3.5" width="12" height="9" rx="1.6"/><path d="M2.6 4.6 8 8.6l5.4-4"/></svg></b>info@sinoetic.com</a></div>
       </div>
       <form class="y-lomake" id="y-lomake">
         <fieldset class="y-valinnat"><legend>Mitä yrityksesi tarvitsee?</legend><button type="button" class="on">Kotisivut</button><button type="button">AI-chatbot</button><button type="button">Konfiguraattori</button><button type="button">Verkkokauppa</button><button type="button">Muu ratkaisu</button></fieldset>
