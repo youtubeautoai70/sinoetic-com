@@ -534,9 +534,10 @@ window.__DATA={KK:{"saareke-taso-kivi":"../kuvat/keittio-saareke-taso-kivi.webp"
   function yPaivita(){var t=Y_TEKSTI[yDemo()?"demo":"muu"];yTeksti.textContent=t[0];yPieni.textContent=t[1];yPieni.style.color="";}
   yValinnat.forEach(function(b){b.addEventListener("click",function(){b.classList.toggle("on");yPaivita();});});
   /* Kaikki "Pyydä ilmainen demo" -painikkeet ja -linkit (myös yläpalkin "Pyydä demo") valitsevat palveluksi Kotisivut ja vievät lomakkeelle.
-     Vain kuuntelija: ensinäkymän ja yläpalkin HTML:ään ei kosketa. */
+     Vain kuuntelija: ensinäkymän ja yläpalkin HTML:ään ei kosketa. Sivu voi vaihtaa valittavan palvelun lomakkeen data-demo-attribuutilla
+     (konfiguraattorit-a: data-demo="Konfiguraattori"); ilman attribuuttia valinta on Kotisivut kuten ennen. */
   document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href="#yhteys"]');if(!a||!/demo/i.test(a.textContent))return;
-    var v=yVerkkosivut();if(v&&!v.classList.contains("on")){v.classList.add("on");yPaivita();}},true);
+    var oma=yLomake.getAttribute("data-demo"),v=oma?yValinnat.filter(function(b){return b.textContent===oma;})[0]:yVerkkosivut();if(v&&!v.classList.contains("on")){v.classList.add("on");yPaivita();}},true);
   yLomake.addEventListener("submit",function(e){e.preventDefault();
     var f=e.currentTarget,p=yPieni,osoite=["info","sinoetic.com"].join("@"),
         arvo=function(sel){var el=f.querySelector(sel);return el?el.value.trim():"";},
