@@ -463,11 +463,14 @@ window.__DATA={KK:{"saareke-taso-kivi":"../kuvat/keittio-saareke-taso-kivi.webp"
       loppu=performance.now()+(kv+kd)*1000+(i===0?410:210);raf=requestAnimationFrame(kierros);
     }
     function seur(){aseta((tila+1)%3);kello=setTimeout(seur,tila===0?3600:3000);}
-    koot.forEach(function(s,n){s.style.cursor="pointer";s.addEventListener("click",function(){clearTimeout(kello);if(n!==tila)aseta(n);if(nak)kello=setTimeout(seur,4400);});});
+    /* data-pysy lavalla (Kotisivut-alasivu): kun kävijä valitsee laitteen itse, automaattikierto loppuu ja laite pysyy valinnassa.
+       Ilman attribuuttia (etusivu) kierto jatkuu 4,4 s:n kuluttua kuten ennenkin. */
+    var pysy=lava.hasAttribute("data-pysy"),valittu=false;
+    koot.forEach(function(s,n){s.style.cursor="pointer";s.addEventListener("click",function(){clearTimeout(kello);if(n!==tila)aseta(n);if(pysy)valittu=true;else if(nak)kello=setTimeout(seur,4400);});});
     aseta(0,true);
     if("ResizeObserver" in window){new ResizeObserver(function(){aseta(tila,true);}).observe(lava);new ResizeObserver(sovita).observe(ruutu);}
     else addEventListener("resize",function(){aseta(tila,true);});
-    if("IntersectionObserver" in window&&!rm)new IntersectionObserver(function(es){nak=es[0].isIntersecting;clearTimeout(kello);if(nak)kello=setTimeout(seur,2000);}).observe(lava);
+    if("IntersectionObserver" in window&&!rm)new IntersectionObserver(function(es){nak=es[0].isIntersecting;clearTimeout(kello);if(nak&&!valittu)kello=setTimeout(seur,2000);}).observe(lava);
     lahella(lava,function(){
       fr=document.createElement("iframe");fr.tabIndex=-1;fr.title="";fr.setAttribute("scrolling","no");fr.setAttribute("inert","");
       fr.src=lava.getAttribute("data-ruutu")||((location.pathname.split("/").pop()||"index.html")+"?ruutu=eteneminen");

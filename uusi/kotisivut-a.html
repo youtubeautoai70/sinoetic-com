@@ -13,7 +13,7 @@
   height:clamp(440px,calc(100svh - 2*var(--rako) - clamp(56px,8.5vh,66px) - 36px),660px);padding:clamp(24px,3vw,44px)}
 .ks-teksti{grid-area:teksti}
 .ks-laite .s-luku{margin-bottom:18px}
-.ks-laite .s-h2{color:#F0F5F6;font-size:clamp(28px,2.7vw,40px)}
+.ks-laite .s-h2{color:#F0F5F6}
 .ks-kuvaus{margin:18px 0 0;font-size:clamp(15px,1.1vw,16.5px);line-height:1.6;color:var(--hil)}
 .ks-laite .w-lava{grid-area:lava;margin:0;min-height:0}
 .ks-laite .w-koot{grid-area:koot;margin-top:28px;font-size:12px}
@@ -38,6 +38,9 @@
 @media (max-width:980px){.ks-lista{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:600px){.ks-lista{grid-template-columns:1fr;gap:22px}.ks-lista li{padding-top:18px}}
 
+/* 2b. Osio-otsikot selvästi pienemmiksi kuin sivun otsikko (H1 on 42 px 1280×600:lla ja 55 px 1440×790:llä, puhelimella 30 px) */
+body .s-osio .s-h2{font-size:clamp(26px,min(2.9vw,6vh),44px)}
+
 /* 3. Leijuvan yläpalkin yläpuolelle sivun pohjan värinen kaista, jotta vieritetty sisältö ei näy kapeana kaistana palkin yllä
       (sama ratkaisu kuin etusivu B:ssä). Alatunnisteen kohdalla kaista on alatunnisteen värinen (sivun skripti vaihtaa --b-nauha). */
 .s-yla::before{content:"";position:absolute;left:calc(-1*var(--rako) - 1px);right:calc(-1*var(--rako) - 1px);bottom:100%;height:calc(var(--rako) + 2px);
@@ -47,6 +50,8 @@
 /* 4. Lomakkeen ilmoitus lähetyksen jälkeen brändisävyyn (esimerkit.js asettaa vanhan sävyn suoraan elementille) */
 #y-pieni[style*="240, 196"]{color:rgb(var(--ak))!important}
 </style>
+<!-- Ilman JavaScriptiä laite ei käynnisty, joten Esimerkki-osio piilotetaan kokonaan (ei tyhjää mustaa aluetta eikä toimimattomia valintoja). -->
+<noscript><style>#esimerkki{display:none}</style></noscript>
 </head><body>
 
 <header class="s-yla" id="s-yla">
@@ -77,7 +82,7 @@
         <h2 class="s-h2">Sama sivu koneella, tabletilla ja puhelimella.</h2>
         <p class="ks-kuvaus">Laitteen ruudulla on oma sivustomme. Valitse laite ja katso, miten sama sivu asettuu eri näytöille.</p>
       </div>
-      <div class="b-alue w-lava" id="w-lava" data-ruutu="index.html?ruutu=eteneminen">
+      <div class="b-alue w-lava" id="w-lava" data-ruutu="index.html?ruutu=eteneminen" data-pysy>
         <div class="w-laite" id="w-laite" data-t="0" aria-hidden="true">
           <div class="w-ryhma">
             <div class="w-keho">
