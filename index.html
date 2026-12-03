@@ -3,11 +3,29 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Verkkosivut yrityksellesi sekä tekoälyratkaisut asiakaspalveluun ja rutiinien automatisointiin. Tutustu palveluihin ja pyydä ilmainen verkkosivudemo.">
-<meta name="theme-color" content="#04070A" media="(max-width: 760px), (orientation: portrait)">
+<meta name="description" content="Sinoetic tekee yrityksille kotisivut, konfiguraattorit, verkkokaupat ja AI-chatbotit. Pyydä ilmainen kotisivudemo.">
+<meta name="theme-color" content="#FFFFFF" media="(max-width: 760px), (orientation: portrait)">
 <link rel="canonical" href="https://sinoetic.com/">
 <link rel="icon" href="data:,">
-<title>Verkkosivut ja tekoälyratkaisut yrityksille | Sinoetic</title>
+<title>Kotisivut ja tekoälyratkaisut yrityksille | Sinoetic</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sinoetic">
+<meta property="og:locale" content="fi_FI">
+<meta property="og:url" content="https://sinoetic.com/">
+<meta property="og:title" content="Kotisivut ja tekoälyratkaisut yrityksille">
+<meta property="og:description" content="Sinoetic tekee yrityksille kotisivut, konfiguraattorit, verkkokaupat ja AI-chatbotit. Pyydä ilmainen kotisivudemo.">
+<meta property="og:image" content="https://sinoetic.com/jakokuva.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sinoetic: kotisivut ja tekoälyratkaisut yrityksille.">
+<meta name="twitter:card" content="summary_large_image">
+<script>document.documentElement.classList.add("js");</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+ {"@type":"WebSite","@id":"https://sinoetic.com/#sivusto","name":"Sinoetic","url":"https://sinoetic.com/"},
+ {"@type":"Organization","@id":"https://sinoetic.com/#organisaatio","name":"Sinoetic","legalName":"Sinoetic Oy","url":"https://sinoetic.com/","email":"info@sinoetic.com","telephone":"+358 44 211 3902"}
+]}
+</script>
 <!-- v7 (Perämies 23.11.2026, Kapteenin tehtävä klo 12.52): tausta tavalla A = hyväksytty kuva (Higgsfield 1e2f9cb7) alkuperäisellä kameraradalla,
      jokainen kuva renderöity erikseen; revontulten liike paikallaan olevan kameran klipistä hyväksytyn kuvan päälle. Kolme vaihetta:
        video-60.mp4  vetäytyminen (298 kuvaa, rata seuranta-60.json = alkuperäinen rata; vasen laite syttyy kuvissa 176–204)
@@ -52,6 +70,12 @@
      ?muisti=0, ?kevyt=0, ?tasot=0, ?vara=0, ?lammitys=0, ?fps=24, ?leikkaus=ms (g3:n alusta), ?f=kuva (pysäytys), ?piilota=sivu, ?viive=ms (kokoaja).
      Vain testaukseen: ?kuorma=ms (keinotekoinen työ joka päivitykseen, varatilan koe), ?rikko=kuva (suljetaan purkaja kesken, palautuksen koe). -->
 <style>
+/* Tekstiosio hakuroboteille ja selaimille ilman JavaScriptiä (#teksti): julkaisuskripti generoi sisällön sivu.html:stä. JavaScript-kävijältä se on
+   piilossa ensimmäisestä piirrosta (html.js asetetaan headissa), ja pääskripti poistaa sen käynnistyessään. Ilman JavaScriptiä näkyy vain tekstisivu. */
+html.js #teksti{display:none}
+html:not(.js),html:not(.js) body{height:auto;overflow:auto;background:#fff}
+html:not(.js) body>:not(#teksti){display:none}
+#teksti{max-width:44em;margin:0 auto;padding:24px 20px 48px;font:16px/1.6 system-ui,sans-serif;color:#0B1013}
 html,body{margin:0;height:100%;overflow:hidden;background:#F4F5F7}
 @media (max-width:760px),(orientation:portrait){html,body{background:#04070A}} /* puhelinpolku: Safarin palkit tummiksi vaaleassa tilassa (Kapteeni 25.11.) */
 body.huone{background:#070F19}
@@ -167,6 +191,7 @@ html:not(.testi) #ohje,html:not(.testi) #merkinta,html:not(.testi) #toistot{disp
 </style>
 </head>
 <body>
+<main id="teksti"></main>
 <div class="nakyma" id="nakyma">
   <video id="video" muted playsinline preload="none"></video>
   <canvas id="kangas" width="1280" height="720"></canvas>
@@ -201,6 +226,7 @@ html:not(.testi) #ohje,html:not(.testi) #merkinta,html:not(.testi) #toistot{disp
 <script>
 (function () {
   "use strict";
+  var tekstiosio = document.getElementById("teksti"); if (tekstiosio) tekstiosio.remove();   // hakurobottien tekstiosio pois heti: renderöidyssä sivussa ei ole piilotettua tekstiä
   var Ge = window.Geometria, q = new URLSearchParams(location.search);
   // v16: testityökalut ja selaimeen tallentaminen vain osoitteella ?testi
   var TESTI = q.has("testi"); if (TESTI) document.documentElement.classList.add("testi");

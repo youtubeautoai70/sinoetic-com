@@ -1,0 +1,43 @@
+/* sinoetic.com – jakokuvan resepti (jakokuva.jpg, 1200 × 630, Open Graph). Kapteeni hyväksyi jakokuvan 2.12.2026.
+
+   Kuva tehdään sivusta itse, jotta jaettu kuva näyttää aina samalta kuin sivun ensinäkymä. Tee kuva uudelleen,
+   jos ensinäkymän otsikko, pieni rivi tai värit muuttuvat.
+
+   Ohje:
+   1. Avaa sivu.html selaimessa ikkunakoossa 1200 × 630, skaalaus 1 (devicePixelRatio 1).
+      Chrome oikealla näytönohjaimella: viewport 1200 × 630, device_scale_factor 1, ikkuna näytön ulkopuolella
+      (--window-position=-3200,0), ei headless-tilaa. Revontulen kuvio riippuu piirtäjästä: kohinan tiiviste fract(sin(...))
+      antaa ohjelmistopiirrolla (SwiftShader) eri kuvion, ja hehku jää oikeassa reunassa himmeäksi. Jos WebGL ei piirry
+      lainkaan, käynnistä selain lipuilla --use-gl=swiftshader --enable-unsafe-swiftshader --ignore-gpu-blocklist ja
+      vertaa hehkua malliin.
+   2. Heti kun sivu on latautunut, lisää sille tämän tiedoston CSS (<style>-elementtinä <head>-osan loppuun) ja bodyn
+      loppuun elementti <div id="og-url">sinoetic.com</div>.
+   3. Laukaise resize-tapahtuma (window.dispatchEvent(new Event("resize"))), jotta tausta asettuu koko ikkunaan,
+      ja odota noin 2,5 s, että WebGL-tausta ehtii piirtyä. Revontuli liikkuu ajan mukaan (aika lasketaan sivun
+      latauksesta): 2.12.2026 kuva otettiin noin 3,7 s latauksen jälkeen, jolloin hehku on oikeassa reunassa.
+      Noin 6 s:n jälkeen hehku siirtyy pois oikeasta reunasta.
+   4. Ota kuvakaappaus koko ikkunasta (1200 × 630) ja tallenna repon juureen JPG:nä nimellä jakokuva.jpg, laatu noin 92.
+      Koko alle 300 kt.
+   5. Tarkista:
+      - asettelu: Sinoetic-sana ylhäällä vasemmalla, pieni rivi brändivärillä, otsikko kolmella rivillä ja sinoetic.com alhaalla;
+        revontulen vihertävä hehku näkyy oikeassa reunassa
+      - tiedostossa ei ole metatietoja: ei EXIF- eikä XMP-lohkoa (JPEG:n APP1) eikä merkkijonoja c2pa, jumb, Claude tai Anthropic.
+        Jakokuvaan ja jakotietoihin ei saa tulla tekoälytyökalujen nimiä (Kapteeni 2.12.2026). Älä siksi käytä kuvanmuokkaus- tai
+        tiedostonsiirtopalvelua, joka lisää kuvaan sisältötunnisteen (C2PA).
+
+   2.12.2026 kuva tehtiin Playwrightilla (Chrome, Intel UHD / ANGLE D3D11, ikkuna näytön ulkopuolella) ja tallennettiin
+   JPG:ksi OpenCV:llä (vain JFIF-otsake, ei EXIF:iä). Kumpikaan ei ole repon riippuvuus. */
+html,body{background:#04070A!important;overflow:hidden!important}
+section:not(#alku),footer,.s-ala,main#teksti{display:none!important}
+.s-yla{z-index:50!important}
+.s-hero-sis{z-index:40!important}
+.s-yla{position:absolute!important;inset:0 0 auto 0!important;margin:0!important;padding:54px 72px 0!important;background:none!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;border-radius:0!important;width:auto!important;max-width:none!important;transform:none!important;display:block!important;height:auto!important}
+.s-yla::before,.s-yla::after{display:none!important}
+.s-yla .s-nav,.s-yla .s-nappi{display:none!important}
+.s-yla .s-sana{font-size:34px!important}
+.s-hero{position:fixed!important;inset:0!important;margin:0!important;width:100vw!important;height:100vh!important;min-height:0!important;border-radius:0!important;border:0!important;box-shadow:none!important}
+.s-hero-sis{position:absolute!important;left:72px!important;right:72px!important;bottom:118px!important;top:auto!important;transform:none!important;text-align:left!important;margin:0!important;padding:0!important;max-width:none!important;display:block!important}
+.s-hero .s-kicker{font-size:25px!important;margin:0 0 22px!important;padding:0!important;justify-content:flex-start!important;color:rgb(var(--ak))!important}
+.s-hero .s-ots{font-size:88px!important;text-align:left!important;line-height:1.0!important;animation:none!important}
+.s-ingressi,.s-napit,.s-huom,.s-takuu,.s-vier{display:none!important}
+#og-url{position:fixed;left:72px;bottom:50px;z-index:99;font:500 25px "Geist Variable",system-ui,sans-serif;color:rgba(240,245,246,.62);letter-spacing:.01em}
