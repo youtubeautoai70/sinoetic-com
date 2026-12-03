@@ -1,10 +1,11 @@
 # Avoimet kysymykset – sinoetic.com v13 (SOS WT-163, WT-165 ja WT-161)
 
-Päivitetty 2.12.2026 jatkon 5 välitavoitteiden V20–V21 jälkeen, haara `v13-ulkoasu`. Vastaukset antaa Kapteeni, ellei toisin mainita. Code ei ole arvannut näitä. Kohtien numerot ovat samat kuin aiemmissa versioissa, ja uudet kohdat jatkavat numerointia.
+Päivitetty 3.12.2026 jatkon 6 välitavoitteiden V23–V24 jälkeen, haara `v13-ulkoasu`. Vastaukset antaa Kapteeni, ellei toisin mainita. Code ei ole arvannut näitä. Kohtien numerot ovat samat kuin aiemmissa versioissa, ja uudet kohdat jatkavat numerointia.
 
 ## Avoimet
 
 - **1. Intron sovitus uusiin teksteihin ja v13-ulkoasuun (tehdään viimeisenä, Kapteenin päätös 1.12.).**
+  - Kapteenin päätös 3.12.2026 klo 10.30: ensimmäinen julkaisu tehdään ilman introa, intro sovitetaan ja palautetaan myöhemmin. Julkaisutyökalussa on tätä varten valitsin `--ilman-introa` (V23): etusivuksi julkaistaan sivu itse, ja intro tiedostoineen pysyy lähteessä ennallaan. Kohta jää avoimeksi.
   - Kapteeni valitsee A:n tai B:n vasta silloin, kun sovitus tehdään.
   - Intro näyttää yhä lauseen "Jos sen voi kuvitella, sen voi rakentaa.", ja se vaihtuu sukelluksen lopussa lennosta sivun otsikkoon. Valkoinen reunus ja tähtipöly näkyvät sukelluksessa.
   - Huom.: sivun pääotsikko on nyt "Kotisivut ja tekoälyratkaisut yrityksille." (V14, 2.12.).
@@ -21,6 +22,7 @@ Päivitetty 2.12.2026 jatkon 5 välitavoitteiden V20–V21 jälkeen, haara `v13-
 - **13. Demojen pysähtyminen oikeassa taustavälilehdessä (tarkistetaan ennen julkaisua).**
   - V21 (2.12.): demojen kellot käyvät vain, kun näyttö on näkyvissä ja välilehti on esillä, ja tekoälyavustajan kierros peruu edellisen kierroksen ajastimet (Kapteenin havainto: seitsemän samaa asiakkaan viestiä peräkkäin).
   - Testattu vain jäljiteltynä (`document.hidden` ja `visibilitychange` taustaselaimessa). Oikeaa taustavälilehteä oikeassa Chromessa (ja puhelimella) ei ole kokeiltu.
+- **14. Englanninkielinen versio** tehdään omana tehtävänään ensimmäisen julkaisun jälkeen (Kapteeni 3.12.2026).
 
 ## Ratkaistut (Kapteeni 2.12.2026)
 
