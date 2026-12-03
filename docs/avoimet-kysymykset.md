@@ -18,11 +18,14 @@ Päivitetty 3.12.2026 jatkon 6 välitavoitteiden V23–V24 jälkeen, haara `v13-
 - **9. Välilehden kuvake** odottaa logon valintaa. Nyt kuvake on tyhjä (`<link rel="icon" href="data:,">`).
 - **10. Analytiikka:** päätetään Cloudflare-siirron yhteydessä. Nyt sivulla ei ole analytiikkaa.
 - **11. AI-chatbot kokeiltavaksi:** tehdään omana tehtävänään julkaisun jälkeen.
-- **12. Tietosuojaselosteen päiväys** tarkistetaan julkaisupäivänä. Nyt päiväys on "Päivitetty 2.12.2026" (V15).
 - **13. Demojen pysähtyminen oikeassa taustavälilehdessä (tarkistetaan ennen julkaisua).**
   - V21 (2.12.): demojen kellot käyvät vain, kun näyttö on näkyvissä ja välilehti on esillä, ja tekoälyavustajan kierros peruu edellisen kierroksen ajastimet (Kapteenin havainto: seitsemän samaa asiakkaan viestiä peräkkäin).
   - Testattu vain jäljiteltynä (`document.hidden` ja `visibilitychange` taustaselaimessa). Oikeaa taustavälilehteä oikeassa Chromessa (ja puhelimella) ei ole kokeiltu.
 - **14. Englanninkielinen versio** tehdään omana tehtävänään ensimmäisen julkaisun jälkeen (Kapteeni 3.12.2026).
+
+## Ratkaistut (3.12.2026)
+
+- **12. Tietosuojaselosteen päiväys:** tarkistettu julkaisupäivänä, nyt "Päivitetty 3.12.2026" (V25).
 
 ## Ratkaistut (Kapteeni 2.12.2026)
 
