@@ -29,8 +29,16 @@
 //     alatunnisteessa, että og:image-osoitteen jakokuva (jakokuva.jpg, tehdään reseptillä tyokalut/jakokuva.css) on julkaisussa
 //     og:image:width/height-rivien kokoisena, ja sitemap.xml saa lastmod-päivät
 //     (lähteen viimeisin git-commit kullekin osoitteelle, joten sama commit tuottaa saman tiedoston).
+//  7. Valitsin --ilman-introa (Kapteeni 3.12.2026, SOS WT-163: ensimmäinen julkaisu ilman introa): etusivuksi index.html julkaistaan itse
+//     sivu (siivottu sivu.html), ei introa. Intro ja sen tiedostot jäävät pois julkaisusta, mutta lähteeseen niistä ei kosketa. Jokaisen
+//     lähteen tiedoston pitää olla julkaistavien (IJ_JULKAISTAAN) tai intron (IJ_INTRO) listalla, muuten rakennus pysähtyy. Sivun päähän
+//     lisätään lähteen index.html:stä sellaisenaan theme-color, canonical, icon, og:-rivit, twitter:card ja JSON-LD (jokaisen pitää löytyä
+//     lähteestä tasan kerran), ja sivun robots- ja googlebot-rivit (noindex) poistetaan. Laitteen ruudun osoitteen varaosoite
+//     "sivu.html" vaihdetaan julkaisussa muotoon "./" (tasan yksi kohta), jolloin ruutu lataa saman tiedoston osoitteissa /, /index.html
+//     ja file://…/index.html. Erillistä sivu.html:ää ei julkaista. Tekstiosiota main#teksti ei generoida (sivulla on teksti itsessään).
+//     Ilman valitsinta työkalu toimii täsmälleen kuten ennenkin.
 //
-// Käyttö:  cd tyokalut && npm install && node julkaisu-siivous.mjs <lähdekansio> <tyhjä kohdekansio>
+// Käyttö:  cd tyokalut && npm install && node julkaisu-siivous.mjs [--ilman-introa] <lähdekansio> <tyhjä kohdekansio>
 //          (esim. node julkaisu-siivous.mjs .. ../../sinoetic-com-julkaisu)
 // Riippuvuudet: html-minifier-terser 7.2.0 (MIT), terser 5.51.4 (BSD-2-Clause); kaikki alariippuvuudet MIT/BSD/0BSD.
 import fs from 'node:fs';
@@ -41,8 +49,10 @@ import { minify as htmlMinify } from 'html-minifier-terser';
 import { minify as terserMinify } from 'terser';
 import * as acorn from 'acorn';
 
-const [, , LAHDE, KOHDE] = process.argv;
-if (!LAHDE || !KOHDE) { console.error('Käyttö: node julkaisu-siivous.mjs <lähdekansio> <tyhjä kohdekansio>'); process.exit(2); }
+const ARGIT = process.argv.slice(2), ILMAN_INTROA = ARGIT.includes('--ilman-introa');
+const [LAHDE, KOHDE, ...YLIM] = ARGIT.filter(a => a !== '--ilman-introa');
+if (!LAHDE || !KOHDE || YLIM.length || ARGIT.some(a => a.startsWith('--') && a !== '--ilman-introa')) { console.error('Käyttö: node julkaisu-siivous.mjs [--ilman-introa] <lähdekansio> <tyhjä kohdekansio>'); process.exit(2); }
+const SIVU = ILMAN_INTROA ? 'index.html' : 'sivu.html';            // sivun tiedosto valmiissa julkaisussa
 if (fs.existsSync(KOHDE) && fs.readdirSync(KOHDE).length) { console.error(`Kohdekansio ${KOHDE} ei ole tyhjä: ei kirjoiteta päälle.`); process.exit(2); }
 // Jos rakennus pysähtyy virheeseen (esim. tekstiosion täsmäystarkistus), kohdekansioon jää selvä merkki: keskeneräistä kansiota ei julkaista.
 function keskeyta(e) {
@@ -332,6 +342,126 @@ function lisaaLastmod(xml) {
   return ulos;
 }
 
+// ---------- 7. tila ilman introa (--ilman-introa) ----------
+// Julkaistavat: sivu (sivu.html -> index.html), tietosuojaseloste ja sen fontti, jakokuva, verkkotunnus- ja hakukonetiedostot sekä kuvat/.
+// Sivun fontti on sivu.html:n sisällä (base64); schibsted-grotesk.woff2 on tietosuoja.html:n fontti. Lista tarkistettu verkkopyynnöistä
+// 3.12.2026: sivu lataa vain itsensä ja kuvat/-kansion kuvia, tietosuojaseloste vain itsensä ja fontin; kaikki muu on intron.
+const IJ_JULKAISTAAN = ['sivu.html', 'tietosuoja.html', 'schibsted-grotesk.woff2', 'jakokuva.jpg', 'CNAME', '.nojekyll', 'robots.txt', 'sitemap.xml'];
+const IJ_JULKAISTAAN_KANSIOT = ['kuvat/'];
+// Intro ja sen tiedostot (jäävät lähteeseen ennalleen). Lisäksi yllä EI_JULKAISTA-listan intron testivaihtoehdot.
+const IJ_INTRO = new Map([
+  ['index.html', 'intro (etusivuksi julkaistaan sivu.html nimellä index.html)'],
+  ['alkunakyma-vanha.html', 'intro: vanha alkunäkymä'],
+  ['geometria.js', 'intro: animaation geometria'],
+  ['purku.js', 'intro: animaation purku'],
+  ['laite-o.avif', 'intro: laitteen kuva'],
+  ['laite-v.avif', 'intro: laitteen kuva'],
+  ['pito.mp4', 'intro: video'],
+  ['revontulet-60.mp4', 'intro: video'],
+  ['sukellus.mp4', 'intro: video'],
+  ['sukellus-a.webp', 'intro: sukelluksen kuva'],
+  ['sukellus-b.webp', 'intro: sukelluksen kuva'],
+  ['tausta-4k.avif', 'intro: taustakuva'],
+  ['tausta-4k.json', 'intro: taustakuvan tiedot'],
+  ['tausta-apu.png', 'intro: taustan apukuva'],
+  ['video-60.mp4', 'intro: video'],
+  ['video-60-29t.mp4', 'intro: video'],
+  ['seuranta-60-29t.json', 'intro: seurantadata'],
+  ['seuranta-sukellus-17.json', 'intro: seurantadata'],
+]);
+const IJ_INTRO_KANSIOT = [['k3/', 'intro: kohtauksen 3 kuvat ja palat']];
+function ijLuokka(s) {                                               // null = julkaistaan, muuten syy; luokittelematon pysäyttää
+  if (IJ_JULKAISTAAN.includes(s) || IJ_JULKAISTAAN_KANSIOT.some(k => s.startsWith(k))) return null;
+  const syy = IJ_INTRO.get(s) || (IJ_INTRO_KANSIOT.find(([k]) => s.startsWith(k)) || [])[1];
+  if (syy) return syy;
+  throw new Error(`ilman introa: lähteen tiedosto ${s} ei ole julkaistavien (IJ_JULKAISTAAN) eikä intron (IJ_INTRO) listalla. Luokittele se ennen julkaisua.`);
+}
+// Lähteen index.html:stä sivun päähän sellaisenaan kopioitavat kohdat; jokaisen pitää löytyä lähteestä tasan kerran ja sen päästä.
+const IJ_OG = ['og:type', 'og:site_name', 'og:locale', 'og:url', 'og:title', 'og:description', 'og:image', 'og:image:width', 'og:image:height', 'og:image:alt'];
+const IJ_INTRON_PAASTA = [
+  ['theme-color', /<meta name="theme-color"[^>]*>/g],
+  ['canonical', /<link rel="canonical"[^>]*>/g],
+  ['icon', /<link rel="icon"[^>]*>/g],
+  ...IJ_OG.map(p => [p, new RegExp(`<meta property="${p}"[^>]*>`, 'g')]),
+  ['twitter:card', /<meta name="twitter:card"[^>]*>/g],
+  ['JSON-LD', /<script type="application\/ld\+json">[\s\S]*?<\/script>/g],
+];
+// Sivun omasta päästä säilyvät (tarkistetaan valmiista index.html:stä sellaisenaan, kukin tasan kerran).
+const IJ_SIVUN_PAASTA = [
+  ['title', /<title>[^<]*<\/title>/g],
+  ['description', /<meta name="description"[^>]*>/g],
+  ['viewport', /<meta name="viewport"[^>]*>/g],
+  ['format-detection', /<meta name="format-detection"[^>]*>/g],
+  ['ruutu-skripti', /<script>if\(\/\[\?&\]ruutu=\/\.test\(location\.search\)\)document\.documentElement\.className="ruutu";<\/script>/g],
+];
+const IJ_POISTETTAVAT = [['robots', /<meta name="robots"[^>]*>/g], ['googlebot', /<meta name="googlebot"[^>]*>/g]];
+const IJ_RUUDUN_OSOITE = ['||"sivu.html")+"?ruutu=eteneminen"', '||"./")+"?ruutu=eteneminen"'];
+const IJ_KIELLETYT = ['__peAlusta', '__lento', 'kaappaus', 'html.kt ', 'proto-', 'id="v17"', 'id="v13', 'localStorage', 'sessionStorage', '?testi', 'sivu.html'];
+const paaOsa = (html, mika) => {
+  const i = html.indexOf('</head>'); if (i < 0 || html.indexOf('</head>', i + 1) >= 0) throw new Error(`ilman introa: ${mika}: </head> pitää löytyä tasan kerran`);
+  return html.slice(0, i);
+};
+function tasanYksi(teksti, re, mika, nimi) {
+  const l = teksti.match(re) || []; if (l.length !== 1) throw new Error(`ilman introa: ${mika}: ${nimi} löytyi ${l.length} kertaa (pitää olla 1)`);
+  return l[0];
+}
+// sivu = sivu.html testityökalujen poiston jälkeen, intro = lähteen index.html sellaisenaan.
+function teeEtusivuIlmanIntroa(sivu, intro) {
+  const tehty = [], introPaa = paaOsa(intro, 'lähteen index.html');
+  const og = (intro.match(/<meta property="og:/g) || []).length;
+  if (og !== IJ_OG.length) throw new Error(`ilman introa: lähteen index.html:ssä on ${og} og:-riviä (odotettu ${IJ_OG.length})`);
+  const lisattavat = IJ_INTRON_PAASTA.map(([nimi, re]) => {
+    const r = tasanYksi(intro, re, 'lähteen index.html', nimi);
+    if (!introPaa.includes(r)) throw new Error(`ilman introa: lähteen index.html: ${nimi} ei ole päässä (<head>)`);
+    if ((sivu.match(re) || []).length) throw new Error(`ilman introa: sivu.html:ssä on jo oma ${nimi}`);
+    return r;
+  });
+  for (const [nimi, re] of IJ_POISTETTAVAT) { const r = tasanYksi(paaOsa(sivu, 'sivu.html'), re, 'sivu.html', `<meta name="${nimi}">`); sivu = sivu.replace(r, () => ''); tehty.push(`sivu.html: poistettu ${r}`); }
+  if (/noindex/i.test(sivu)) throw new Error('ilman introa: sivu.html:ään jäi sana noindex robots- ja googlebot-rivien poiston jälkeen');
+  const n = sivu.split(IJ_RUUDUN_OSOITE[0]).length - 1;
+  if (n !== 1) throw new Error(`ilman introa: sivu.html: laitteen ruudun osoite ${IJ_RUUDUN_OSOITE[0]} löytyi ${n} kertaa (pitää olla 1)`);
+  sivu = sivu.replace(IJ_RUUDUN_OSOITE[0], () => IJ_RUUDUN_OSOITE[1]); tehty.push(`sivu.html: laitteen ruudun varaosoite ${IJ_RUUDUN_OSOITE[0]} -> ${IJ_RUUDUN_OSOITE[1]} (1 kohta)`);
+  if (sivu.split('</title>').length - 1 !== 1) throw new Error('ilman introa: sivu.html: </title> pitää löytyä tasan kerran');
+  sivu = sivu.replace('</title>', () => '</title>\n' + lisattavat.join('\n') + '\n');
+  tehty.push(`lähteen index.html:stä sellaisenaan ${lisattavat.length} kohtaa </title>-rivin perään: ${IJ_INTRON_PAASTA.map(x => x[0]).join(', ')}`);
+  return { s: sivu, tehty };
+}
+// Paikalliset tiedostoviittaukset (lainausmerkeissä tai url(...)-sulkeissa), base64-data pois laskuista.
+function paikallisetViitteet(teksti) {
+  const t = teksti.replace(/data:[a-z0-9.+\/-]+;base64,[A-Za-z0-9+\/=]+/gi, 'DATA');
+  const re = /["'(]((?:\.\/)?[A-Za-z0-9._\/-]*?[A-Za-z0-9_-]\.(?:html|js|css|json|mp4|webm|webp|avif|jpg|jpeg|png|svg|woff2?|ico|txt|xml))(?:[?#][^"')]*)?["')]/g;
+  return [...new Set([...t.matchAll(re)].map(m => m[1].replace(/^\.\//, '')))].sort();
+}
+// Valmiin julkaisun tarkistus: idx = valmis index.html, intro = lähteen index.html, sivu = lähteen sivu.html.
+function tarkistaIlmanIntroa(idx, intro, sivu, julkaistut) {
+  const paa = paaOsa(idx, 'valmis index.html');
+  if (/noindex/i.test(idx)) throw new Error('valmis index.html: sana noindex esiintyy');
+  for (const [nimi, re] of IJ_POISTETTAVAT) if ((idx.match(re) || []).length) throw new Error(`valmis index.html: <meta name="${nimi}"> jäi`);
+  const kielletyt = IJ_KIELLETYT.filter(t => idx.includes(t)); if (kielletyt.length) throw new Error(`valmis index.html: kiellettyjä merkkijonoja: ${kielletyt.join(', ')}`);
+  const og = (idx.match(/<meta property="og:/g) || []).length; if (og !== IJ_OG.length) throw new Error(`valmis index.html: og:-rivejä ${og} (odotettu ${IJ_OG.length})`);
+  const rivit = [];
+  for (const [nimi, re] of IJ_INTRON_PAASTA) {                       // lähteen index.html:n kohdat tavulleen sellaisenaan
+    const r = tasanYksi(intro, re, 'lähteen index.html', nimi), n = idx.split(r).length - 1;
+    if (n !== 1 || !paa.includes(r)) throw new Error(`valmis index.html: ${nimi} (lähteen index.html, sellaisenaan) löytyi ${n} kertaa${paa.includes(r) ? '' : ', ei päässä'} (pitää olla 1, päässä)`);
+    rivit.push(nimi);
+  }
+  for (const [nimi, re] of IJ_SIVUN_PAASTA) {                        // sivun omat kohdat: siivous tiivistää viewport-rivin välilyönnit kuten ennenkin
+    tasanYksi(sivu, re, 'sivu.html', nimi); tasanYksi(idx, re, 'valmis index.html', nimi); tasanYksi(paa, re, 'valmiin index.html:n pää', nimi);
+    rivit.push(nimi);
+  }
+  const n = idx.split(IJ_RUUDUN_OSOITE[1]).length - 1; if (n !== 1) throw new Error(`valmis index.html: laitteen ruudun osoite ${IJ_RUUDUN_OSOITE[1]} löytyi ${n} kertaa (pitää olla 1)`);
+  if (idx.includes('<main id="teksti"')) throw new Error('valmis index.html: main#teksti ei kuulu tilaan ilman introa');
+  if (julkaistut.includes('sivu.html')) throw new Error('ilman introa: erillinen sivu.html päätyi julkaisuun');
+  const ts = fs.readFileSync(path.join(KOHDE, 'tietosuoja.html'), 'utf8');
+  if (!ts.includes('href="./"')) throw new Error('valmis tietosuoja.html: etusivun linkki href="./" puuttuu');
+  const viitteet = {};
+  for (const [f, t] of [['index.html', idx], ['tietosuoja.html', ts]]) {
+    viitteet[f] = paikallisetViitteet(t); const puuttuu = viitteet[f].filter(v => !julkaistut.includes(v));
+    if (puuttuu.length) throw new Error(`valmis ${f} viittaa tiedostoihin, joita ei julkaista: ${puuttuu.join(', ')}`);
+  }
+  return { paanKohdat: rivit, paa: paa.replace(/(<style[^>]*>)[\s\S]*?(<\/style>)/g, '$1…$2'), viitteet: Object.fromEntries(Object.entries(viitteet).map(([f, l]) => [f, l.filter(v => !v.startsWith('kuvat/')).concat(l.some(v => v.startsWith('kuvat/')) ? [`kuvat/ (${l.filter(v => v.startsWith('kuvat/')).length})`] : [])])) };
+}
+
 // ---------- ajo ----------
 const sha = (b) => crypto.createHash('sha256').update(b).digest('hex');
 const tiedostot = [];
@@ -345,47 +475,67 @@ const tiedostot = [];
 tiedostot.sort();
 
 const raportti = { poistettu: [], tiedostot: [], sanat: {}, testityokalut: {} };
+if (ILMAN_INTROA) {
+  raportti.tila = 'ilman introa (--ilman-introa)';
+  const puuttuu = IJ_JULKAISTAAN.filter(f => !tiedostot.includes(f)).concat(IJ_JULKAISTAAN_KANSIOT.filter(k => !tiedostot.some(t => t.startsWith(k))));
+  if (puuttuu.length) throw new Error(`ilman introa: lähteestä puuttuu julkaistavia: ${puuttuu.join(', ')}`);
+}
 for (const s of tiedostot) {
-  const syy = EI_JULKAISTA.get(s) || (s.toLowerCase().endsWith('.md') ? 'muistiinpano (.md)' : null);
+  let syy = EI_JULKAISTA.get(s) || (s.toLowerCase().endsWith('.md') ? 'muistiinpano (.md)' : null);
+  if (ILMAN_INTROA) syy = syy ? (/^(video|seuranta)/.test(s) ? 'intro: ' + syy : syy) : ijLuokka(s);
   if (syy) { raportti.poistettu.push({ tiedosto: s, koko: fs.statSync(path.join(LAHDE, s)).size, syy }); continue; }
+  const nimi = ILMAN_INTROA && s === 'sivu.html' ? 'index.html' : s;   // tiedoston nimi julkaisussa
   const lahde = fs.readFileSync(path.join(LAHDE, s)); let ulos = lahde; const laskuri = { html: 0, css: 0, jsBlock: 0, jsRivi: 0 };
   if (/\.(html|js)$/i.test(s)) {
     let teksti = lahde.toString('utf8');
     if (TESTITYOKALUT[s]) { const r = poistaTestityokalut(s, teksti); teksti = r.s; raportti.testityokalut[s] = r.tehty; }
     if (s === 'index.html') teksti = lisaaTekstiosio(teksti, fs.readFileSync(path.join(LAHDE, 'sivu.html'), 'utf8'));
+    if (nimi !== s) { const r = teeEtusivuIlmanIntroa(teksti, fs.readFileSync(path.join(LAHDE, 'index.html'), 'utf8')); teksti = r.s; raportti.etusivu = { lahde: s, muutokset: r.tehty }; }
     teksti = s.endsWith('.js') ? await siivoaJs(teksti, laskuri) : await siivoaHtml(teksti, laskuri);
-    if (s.endsWith('.html') && laskeHtmlKommentit(teksti)) throw new Error(`${s}: HTML-kommentteja jäi`);
+    if (s.endsWith('.html') && laskeHtmlKommentit(teksti)) throw new Error(`${nimi}: HTML-kommentteja jäi`);
     ulos = Buffer.from(teksti, 'utf8');
-    raportti.sanat[s] = sisaisetSanat(teksti);
+    raportti.sanat[nimi] = sisaisetSanat(teksti);
   } else if (s === 'sitemap.xml') ulos = Buffer.from(lisaaLastmod(lahde.toString('utf8')), 'utf8');
-  const kohde = path.join(KOHDE, s); fs.mkdirSync(path.dirname(kohde), { recursive: true }); fs.writeFileSync(kohde, ulos);
-  raportti.tiedostot.push({ tiedosto: s, ennen: lahde.length, jalkeen: ulos.length, sha256: sha(ulos), kommentit: laskuri });
+  const kohde = path.join(KOHDE, nimi); fs.mkdirSync(path.dirname(kohde), { recursive: true }); fs.writeFileSync(kohde, ulos);
+  raportti.tiedostot.push({ tiedosto: nimi, ...(nimi !== s ? { lahde: s } : {}), ennen: lahde.length, jalkeen: ulos.length, sha256: sha(ulos), kommentit: laskuri });
 }
 
 // ---------- 5. kuvakansio ----------
 {
-  const sivu = fs.readFileSync(path.join(KOHDE, 'sivu.html'), 'utf8');
+  const sivu = fs.readFileSync(path.join(KOHDE, SIVU), 'utf8');
   const viitteet = new Set(sivu.match(/kuvat\/[A-Za-z0-9._-]+\.(?:webp|jpg|png|avif)/g) || []);
   const mukana = new Set(raportti.tiedostot.map(t => t.tiedosto).filter(t => t.startsWith('kuvat/')));
   const puuttuu = [...viitteet].filter(v => !mukana.has(v)), ylim = [...mukana].filter(m => !viitteet.has(m));
-  if (puuttuu.length) throw new Error(`sivu.html viittaa kuviin, joita ei ole kansiossa kuvat/: ${puuttuu.join(', ')}`);
-  if (ylim.length) throw new Error(`kansiossa kuvat/ on tiedostoja, joihin sivu.html ei viittaa: ${ylim.join(', ')}`);
-  if (/data:image\/(?:webp|jpeg|png|avif);base64,/.test(sivu)) throw new Error('sivu.html: sivun sisäisiä base64-kuvia jäi');
+  if (puuttuu.length) throw new Error(`${SIVU} viittaa kuviin, joita ei ole kansiossa kuvat/: ${puuttuu.join(', ')}`);
+  if (ylim.length) throw new Error(`kansiossa kuvat/ on tiedostoja, joihin ${SIVU} ei viittaa: ${ylim.join(', ')}`);
+  if (/data:image\/(?:webp|jpeg|png|avif);base64,/.test(sivu)) throw new Error(`${SIVU}: sivun sisäisiä base64-kuvia jäi`);
   raportti.kuvat = { kpl: mukana.size, tavua: raportti.tiedostot.filter(t => t.tiedosto.startsWith('kuvat/')).reduce((a, t) => a + t.jalkeen, 0) };
 }
 
 // ---------- 6. tekstiosio, JSON-LD ja sitemap valmiista tiedostoista ----------
 {
-  const idx = fs.readFileSync(path.join(KOHDE, 'index.html'), 'utf8'), sivu = fs.readFileSync(path.join(KOHDE, 'sivu.html'), 'utf8');
-  raportti.tekstiosio = tarkistaTekstiosio(idx, sivu); raportti.jsonld = tarkistaJsonLd(idx, sivu); raportti.jakokuva = tarkistaJakokuva(idx);
+  const idx = fs.readFileSync(path.join(KOHDE, 'index.html'), 'utf8');
+  if (ILMAN_INTROA) {                                                 // sivu on itse etusivu: tekstiosiota ei ole, JSON-LD verrataan sivun omiin yhteystietoihin
+    raportti.etusivu.tarkistus = tarkistaIlmanIntroa(idx, fs.readFileSync(path.join(LAHDE, 'index.html'), 'utf8'), fs.readFileSync(path.join(LAHDE, 'sivu.html'), 'utf8'), raportti.tiedostot.map(t => t.tiedosto));
+    raportti.jsonld = tarkistaJsonLd(idx, idx); raportti.jakokuva = tarkistaJakokuva(idx);
+  } else {
+    const sivu = fs.readFileSync(path.join(KOHDE, 'sivu.html'), 'utf8');
+    raportti.tekstiosio = tarkistaTekstiosio(idx, sivu); raportti.jsonld = tarkistaJsonLd(idx, sivu); raportti.jakokuva = tarkistaJakokuva(idx);
+  }
   raportti.sitemap = [...fs.readFileSync(path.join(KOHDE, 'sitemap.xml'), 'utf8').matchAll(/<loc>([^<]+)<\/loc><lastmod>([^<]+)<\/lastmod>/g)].map(m => m[1] + ' ' + m[2]);
 }
 
 // tuloste
 const yht = (k) => raportti.tiedostot.reduce((a, t) => a + t[k], 0);
 console.log(`Julkaistaan ${raportti.tiedostot.length} tiedostoa, ${yht('ennen')} -> ${yht('jalkeen')} tavua.`);
-console.log(`Kuvakansio kuvat/: ${raportti.kuvat.kpl} tiedostoa, ${raportti.kuvat.tavua} tavua; kaikki sivu.html:n viittaukset löytyvät.`);
-console.log(`Etusivun tekstiosio: ${raportti.tekstiosio.merkkeja} merkkiä, h1 "${raportti.tekstiosio.h1}"; teksti täsmää sivu.html:n tekstiin.`);
+console.log(`Kuvakansio kuvat/: ${raportti.kuvat.kpl} tiedostoa, ${raportti.kuvat.tavua} tavua; kaikki ${SIVU}:n viittaukset löytyvät.`);
+if (ILMAN_INTROA) {
+  console.log('Tila ilman introa: etusivu index.html = siivottu sivu.html; intro ja sen tiedostot eivät ole julkaisussa, erillistä sivu.html:ää ei julkaista.');
+  for (const x of raportti.etusivu.muutokset) console.log('  ' + x);
+  const t = raportti.etusivu.tarkistus;
+  console.log(`  tarkistettu valmiista index.html:stä: ei noindexiä eikä robots/googlebot-rivejä, päässä tasan kerran ${t.paanKohdat.join(', ')}; ruudun osoite "./" 1 kohta; ei main#teksti`);
+  for (const [f, l] of Object.entries(t.viitteet)) console.log(`  ${f}: paikalliset viittaukset ${l.join(', ') || '-'} (kaikki julkaisussa)`);
+} else console.log(`Etusivun tekstiosio: ${raportti.tekstiosio.merkkeja} merkkiä, h1 "${raportti.tekstiosio.h1}"; teksti täsmää sivu.html:n tekstiin.`);
 console.log(`JSON-LD: WebSite ${raportti.jsonld.WebSite}; Organization ${raportti.jsonld.Organization}. Sitemap: ${raportti.sitemap.join('; ')}`);
 console.log(`Jakokuva (og:image): ${raportti.jakokuva}.`);
 console.log('Ei julkaista:'); for (const p of raportti.poistettu) console.log(`  ${p.tiedosto} (${p.koko} t): ${p.syy}`);
