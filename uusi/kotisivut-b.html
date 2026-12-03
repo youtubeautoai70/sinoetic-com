@@ -42,7 +42,7 @@ body .s-osio .s-h2{font-size:clamp(26px,min(2.9vw,6vh),44px)}
 .kb-jako{margin-top:clamp(30px,3.4vw,50px);padding:clamp(24px,2.8vw,44px)}
 .kb-rivi{display:grid;grid-template-columns:minmax(140px,.5fr) minmax(0,1fr) minmax(0,1fr);column-gap:clamp(24px,3.4vw,56px)}
 .kb-paa{padding-bottom:12px;font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:rgba(240,245,246,.5)}
-.kb-paa .kb-sina{color:rgb(var(--ak))}
+.kb-paa .kb-sina{color:rgba(240,245,246,.72)}   /* neutraali: brändiväri jää demonapille */
 .kb-vaiheet{margin:0;padding:0;list-style:none}
 .kb-vaiheet>li{padding:clamp(16px,2.3vh,24px) 0;border-top:1px solid rgba(240,245,246,.1)}
 .kb-vaiheet h3{display:flex;align-items:baseline;gap:14px;margin:0;font-size:clamp(17px,1.3vw,19px);font-weight:600;letter-spacing:-.015em;color:#F0F5F6}
@@ -57,7 +57,7 @@ body .s-osio .s-h2{font-size:clamp(26px,min(2.9vw,6vh),44px)}
   .kb-rivi{grid-template-columns:minmax(0,1fr);row-gap:12px}
   .kb-vaiheet>li{padding:22px 0}
   .kb-vaiheet b{display:block;margin:0 0 3px;font-size:11.5px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:rgba(240,245,246,.5)}
-  .kb-vaiheet .kb-s b{color:rgb(var(--ak))}
+  .kb-vaiheet .kb-s b{color:rgba(240,245,246,.72)}
   .kb-vaiheet h3{margin-bottom:4px}
   .kb-vaiheet>li:first-child{border-top:0;padding-top:0}
   .kb-huom .s-nappi{width:100%;justify-content:center}
@@ -83,7 +83,8 @@ html.ruutu .kb-saat{grid-template-columns:minmax(0,1fr)}
 <!-- Ilman JavaScriptiä laite ei käynnisty: laite ja laitevalinta piilotetaan, ja lista täyttää kortin (ei tyhjää mustaa aluetta eikä toimimattomia valintoja).
      Yläpalkki on silloin aina kiinteässä mustassa asussaan, jotta sen valkoiset linkit eivät katoa valkoisen pohjan päälle. -->
 <noscript><style>.kb-laite,.kb-vaihda{display:none}.kb-saat{grid-template-columns:minmax(0,1fr);height:auto}
-.s-yla{height:clamp(56px,8.5vh,66px);background:rgba(6,10,13,.94);border-color:transparent;box-shadow:0 0 0 1px rgba(255,255,255,.06),0 18px 40px -24px rgba(11,16,19,.6)}</style></noscript>
+.s-yla{height:clamp(56px,8.5vh,66px);background:rgba(6,10,13,.94);border-color:transparent;box-shadow:0 0 0 1px rgba(255,255,255,.06),0 18px 40px -24px rgba(11,16,19,.6)}
+.s-yla::before{opacity:1}</style></noscript>
 </head><body>
 
 <header class="s-yla" id="s-yla">
@@ -134,7 +135,7 @@ html.ruutu .kb-saat{grid-template-columns:minmax(0,1fr)}
       </div>
       <ul class="kb-lista">
         <li><h3>Toimivat puhelimella</h3><p>Sama sivu asettuu koneen, tabletin ja puhelimen näytölle. <span class="kb-vaihda">Laitteen ruudulla on tämä sivu: vaihda laitetta ja katso.</span></p></li>
-        <li><h3>Nopeat</h3><p>Sivut latautuvat nopeasti myös puhelimella. Tämä sivu ei hae mitään muilta palvelimilta: fontti, kuvat ja koodi tulevat samasta paikasta.</p></li>
+        <li><h3>Nopeat</h3><p>Sivut latautuvat nopeasti myös puhelimella. Tämä sivu ei hae mitään muilta palvelimilta: fontti ja koodi tulevat samasta paikasta.</p></li>
         <li><h3>Löytyvät hausta</h3><p>Jokaisella sivulla on oma otsikko ja kuvaus, joista hakukone näkee, mitä yrityksesi tekee. Tämän sivun otsikko on <q>Kotisivut yrityksille | Sinoetic</q>.</p></li>
         <li><h3>Ohjaavat yhteydenottoon</h3><p>Pyydä demo -nappi pysyy näkyvissä koko sivun ajan, ja puhelimella numero avautuu yhdellä painalluksella.</p></li>
       </ul>
@@ -154,7 +155,7 @@ html.ruutu .kb-saat{grid-template-columns:minmax(0,1fr)}
     <article class="b-ruutu kb-jako">
       <div class="kb-rivi kb-paa" aria-hidden="true"><span>Vaihe</span><span class="kb-sina">Sinä</span><span>Me</span></div>
       <ol class="kb-vaiheet">
-        <li class="kb-rivi"><h3><span class="kb-nro" aria-hidden="true">1</span>Demo</h3><div class="kb-s"><b>Sinä</b><p>Kerrot yrityksestäsi lomakkeella, puhelimessa tai sähköpostilla. Pelkät yhteystiedotkin riittävät alkuun.</p></div><div><b>Me</b><p>Suunnittelemme ilmaisen demon yrityksesi palvelujen ja tavoitteiden pohjalta.</p></div></li>
+        <li class="kb-rivi"><h3><span class="kb-nro" aria-hidden="true">1</span>Demo</h3><div class="kb-s"><b>Sinä</b><p>Kerrot yrityksestäsi lomakkeella, puhelimessa tai sähköpostilla. Pelkät yhteystiedotkin riittävät alkuun.</p></div><div><b>Me</b><p>Suunnittelemme ilmaisen demon yrityksesi palvelujen ja tavoitteiden pohjalta. Näet, miten esittelisimme yrityksesi ja tekisimme yhteydenotosta helppoa asiakkaillesi.</p></div></li>
         <li class="kb-rivi"><h3><span class="kb-nro" aria-hidden="true">2</span>Tarjous</h3><div class="kb-s"><b>Sinä</b><p>Katsot demon ja kerrot toiveesi.</p></div><div><b>Me</b><p>Käymme ehdotuksen kanssasi läpi ja teemme tarjouksen, josta näet työn sisällön, hinnan ja aikataulun.</p></div></li>
         <li class="kb-rivi"><h3><span class="kb-nro" aria-hidden="true">3</span>Toteutus</h3><div class="kb-s"><b>Sinä</b><p>Päätät jatkosta. Jos hyväksyt tarjouksen, katsot valmiin sivuston ennen julkaisua.</p></div><div><b>Me</b><p>Rakennamme sivut ja sovitut toiminnot ja viimeistelemme ne kanssasi.</p></div></li>
         <li class="kb-rivi"><h3><span class="kb-nro" aria-hidden="true">4</span>Julkaisu</h3><div class="kb-s"><b>Sinä</b><p>Alat ohjata asiakkaita uusille sivuillesi.</p></div><div><b>Me</b><p>Testaamme, että sivut toimivat puhelimella ja tietokoneella ja yhteydenotot tulevat perille. Hoidamme julkaisun.</p></div></li>
