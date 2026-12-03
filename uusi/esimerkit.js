@@ -357,7 +357,7 @@ window.__DATA={KK:{"saareke-taso-kivi":"../kuvat/keittio-saareke-taso-kivi.webp"
   /* ---------- näytöt: leveyden mukaan tai sovitettuna alueeseen; käynnissä vain näkyvissä ---------- */
   var NAY=[].slice.call(document.querySelectorAll(".s-naytto")).map(function(el){var n=el.getAttribute("data-nat").split(",").map(Number);return {el:el,m:el.querySelector(".s-m"),w:n[0],h:n[1],r:n[2],sov:el.hasAttribute("data-sovita")};});
   var KK={"s-mlk":KL.lk,"s-mph":KL.ph,"s-mav":KL.av};
-  function koko(){NAY.forEach(function(o){var k;
+  function koko(){NAY.forEach(function(o){var k,n=o.el.getAttribute("data-nat").split(",").map(Number);o.w=n[0];o.h=n[1];o.r=n[2];   /* luetaan joka kerta: sivu voi vaihtaa näytön mittasuhteen (konfiguraattorit-a, puhelimen pystyasettelu) */
       if(o.sov){var p=o.el.parentNode;k=Math.min(p.clientWidth/o.w,p.clientHeight/o.h);o.el.style.width=(o.w*k).toFixed(1)+"px";}
       else k=o.el.clientWidth/o.w;
       o.el.style.height=(o.h*k).toFixed(1)+"px";o.m.style.transform="scale("+k.toFixed(5)+")";o.m.style.setProperty("--k",k.toFixed(4));o.el.style.setProperty("--r",(o.r*k).toFixed(1)+"px");});}
