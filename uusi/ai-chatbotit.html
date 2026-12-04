@@ -85,8 +85,8 @@ body .s-osio .s-h2{font-size:clamp(26px,min(2.9vw,6vh),44px)}
 /* 6. Lomakkeen ilmoitus lähetyksen jälkeen brändisävyyn (esimerkit.js asettaa vanhan sävyn suoraan elementille) */
 #y-pieni[style*="240, 196"]{color:rgb(var(--ak))!important}
 </style>
-<!-- Ilman JavaScriptiä keskustelu ei käynnisty, joten Esimerkki-osio ja siihen vievä nappi piilotetaan. -->
-<noscript><style>#esimerkki,.kv-katso{display:none!important}</style></noscript>
+<!-- Ilman JavaScriptiä keskustelu ei käynnisty, joten Esimerkki-osio, siihen vievä nappi ja osion 02 viittaus esimerkkiin piilotetaan. -->
+<noscript><style>#esimerkki,.kv-katso,.kv-viite{display:none!important}</style></noscript>
 </head><body>
 
 <header class="s-yla" id="s-yla">
@@ -103,7 +103,7 @@ body .s-osio .s-h2{font-size:clamp(26px,min(2.9vw,6vh),44px)}
   <canvas class="s-piirros" id="s-piirros" aria-hidden="true"></canvas>
   <i class="s-valo" id="s-valo" aria-hidden="true"></i>
   <div class="s-hero-sis">
-    <h1 class="s-ots">AI-chatbot, joka vastaa asiakkaillesi myös iltaisin.</h1>
+    <h1 class="s-ots">AI-chatbot, joka vastaa asiakkaillesi myös&nbsp;iltaisin.</h1>
     <p class="s-ingressi">Yrityksesi palvelut tunteva AI-chatbot eli tekoälymyyjä vastaa kysymyksiin, kartoittaa asiakkaan tarpeet ja ohjaa yhteydenottoon tai ajanvaraukseen suoraan verkkosivuillasi.</p>
     <div class="s-napit"><a class="s-nappi s-nappi-p kv-katso" href="#keskustelu">Katso esimerkki<i class="s-nuoli" aria-hidden="true"></i></a></div>
   </div>
@@ -138,7 +138,7 @@ body .s-osio .s-h2{font-size:clamp(26px,min(2.9vw,6vh),44px)}
 </div></div></div></div>
       <ol class="kv-vaiheet" id="kv-vaiheet">
         <li><h3>Vastaa kysymykseen</h3><p>Chatbot vastaa hintakysymykseen yrityksen hinnaston pohjalta, kertoo lähteen ja ohjaa hinta-arvioon.</p></li>
-        <li><h3>Varaa ajan</h3><p>Asiakas haluaa tavata suunnittelijan. Chatbot näyttää vapaat ajat, ja varauksen vahvistus lähtee sähköpostiin.</p></li>
+        <li><h3>Varaa ajan</h3><p>Asiakas haluaa tavata suunnittelijan. Chatbot näyttää vapaat ajat, ja asiakas varaa ajan keskustelussa.</p></li>
         <li><h3>Valmistelee tapaamisen</h3><p>Lopuksi chatbot kysyy, lähetetäänkö asiakkaan hinta-arvio suunnittelijalle etukäteen.</p></li>
       </ol>
     </article>
@@ -152,12 +152,11 @@ body .s-osio .s-h2{font-size:clamp(26px,min(2.9vw,6vh),44px)}
         <p class="s-luku"><span>02</span>Sinun yrityksellesi</p>
         <h2 class="s-h2">Chatbot tehdään sinun palveluistasi.</h2>
       </div>
-      <p class="s-sivu">Keittiöyritys on vain esimerkki. AI-chatbot rakennetaan jokaiselle yritykselle sen omien palvelujen ja tapojen mukaan.</p>
+      <p class="s-sivu"><span class="kv-viite">Keittiöyritys on vain esimerkki. </span>AI-chatbot rakennetaan jokaiselle yritykselle sen omien palvelujen ja tapojen mukaan.</p>
     </div>
     <ul class="kv-rivit">
-      <li><h3>Mitä se tietää</h3><p>Yrityksesi palvelut, hinnat ja muut tiedot, joiden pohjalta se vastaa asiakkaidesi kysymyksiin.</p></li>
-      <li><h3>Mihin se ohjaa</h3><p>Yhteydenottoon tai ajanvaraukseen sen mukaan, miten yrityksesi ottaa asiakkaat vastaan.</p></li>
-      <li><h3>Missä se toimii</h3><p>Suoraan yrityksesi verkkosivuilla. Asiakas saa vastauksen heti, myös iltaisin.</p></li>
+      <li><h3>Mitä se tietää</h3><p>Ne tiedot, jotka yrityksesi sille antaa, esimerkiksi palvelut, hinnaston ja vapaat ajat. Vastauksen alla näkyy, mistä tieto on peräisin.</p></li>
+      <li><h3>Miten asiakas kysyy</h3><p>Asiakas kirjoittaa oman kysymyksensä tai valitsee valmiista ehdotuksista, kuten Toimitusajat tai Rahoitus.</p></li>
     </ul>
   </div>
 </section>
