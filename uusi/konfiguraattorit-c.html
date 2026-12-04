@@ -21,7 +21,8 @@
 .kf-lava{min-width:0;display:flex;justify-content:center;margin-top:0}
 .kf-lava .s-naytto{width:100%;flex:none}
 
-/* 3. Ohjauspalsta: Näkymä (Myyjän näkymä / Asiakkaan näkymä), tilan mukainen ohje, Esimerkki (Keittiö / Autotalli) ja huomautus hinnasta */
+/* 3. Ohjauspalsta: Näkymä (Myyjän näkymä / Asiakkaan näkymä), tilan mukainen ohje ja Esimerkki (Keittiö / Autotalli).
+      (Korjauskierros 1: hinnan valinnaisuus siirretty 01-osion sivutekstiin yrityksen puolelle.) */
 .nk{min-width:0}
 .nk-nimi{margin:0 0 9px;font-size:13px;font-weight:600;line-height:1.2;color:var(--hil)}
 .nk-vaihto{display:grid;gap:7px}
@@ -41,7 +42,6 @@
 .nk-ohje.on{visibility:visible}
 .nk-esim{margin:22px 0 0;padding-top:18px;border-top:1px solid rgba(255,255,255,.09)}
 .nk .b-valinta{display:inline-flex;margin:0}
-.nk-huom{margin:14px 0 0;font-size:13px;line-height:1.5;color:var(--hil)}
 /* myyjän näkymän päällä ei näytetä "Kokeile itse" -vihjettä; ensimmäinen avaus ilman siirtymää */
 #hintalaskuri.myyja-auki .lk-vihje{visibility:hidden}
 #hintalaskuri.nk-heti .lk-myyja{transition:none}
@@ -73,7 +73,6 @@
   .nk-esim{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:16px;padding-top:16px}
   .nk-esim .nk-nimi{margin:0}
   .nk .b-valinta button{padding:15px 20px}
-  .nk-huom{flex-basis:100%;margin:0}
   .kf-lava{margin:22px -18px 0}
   .kf-lava .s-naytto{width:100%;border-radius:0}
   #s-mlk{width:400px!important;height:1054px!important}
@@ -180,7 +179,7 @@ body .s-osio .s-h2{font-size:clamp(26px,min(2.9vw,6vh),44px)}
         <p class="s-luku"><span>01</span>Esimerkki</p>
         <h2 class="s-h2">Katso pyyntö ja kokoa sitten omasi.</h2>
       </div>
-      <p class="s-sivu">Keittiö ja autotalli ovat esimerkkejä. Konfiguraattori tehdään yrityksesi omille tuotteille: sinun malleillesi, vaihtoehdoillesi ja kuvillesi.</p>
+      <p class="s-sivu">Keittiö ja autotalli ovat esimerkkejä. Konfiguraattori tehdään yrityksesi omille tuotteille: sinun malleillesi, vaihtoehdoillesi ja kuvillesi. Hinta-arvion voi myös jättää pois.</p>
     </div>
   </div>
   <div class="s-kehys kf-levea">
@@ -200,7 +199,6 @@ body .s-osio .s-h2{font-size:clamp(26px,min(2.9vw,6vh),44px)}
         <div class="nk-esim">
           <p class="nk-nimi">Esimerkki</p>
           <div class="b-valinta uusi" role="group" aria-label="Valitse esimerkki"><button type="button" aria-pressed="true" data-lk="keittio">Keittiö</button><button type="button" aria-pressed="false" data-lk="talli">Autotalli</button></div>
-          <p class="nk-huom">Hinta-arvio näkyy vain, jos haluat.</p>
         </div>
       </div>
       <div class="b-alue kf-lava"><div class="s-naytto" data-nat="1040,694,14"><div class="s-m" id="s-mlk" style="width:1040px;height:694px"><div class="lk" id="lk"><div class="lk-kohtaus keittio"></div><div class="lk-kohtaus talli"></div><div class="lk-vihje" aria-hidden="true"><span class="lk-v-piste"><i></i><i></i><b></b></span><span class="lk-v-teksti">Kokeile itse</span></div></div></div></div></div>
