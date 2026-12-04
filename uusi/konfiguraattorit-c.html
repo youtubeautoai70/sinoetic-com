@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="fi"><head><meta charset="utf-8"><script>if(/[?&]ruutu=/.test(location.search))document.documentElement.className="ruutu";</script><meta name="format-detection" content="telephone=no">
+<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><meta name="googlebot" content="noindex">
+<meta name="description" content="Sinoetic tekee konfiguraattorin yrityksesi omille tuotteille. Asiakas kokoaa tuotteen itse ja näkee sen kuvana, ja sinulle tulee tarjouspyyntö, jossa valinnat ovat valmiina."><title>Konfiguraattorit yrityksille | Sinoetic</title>
+<link rel="stylesheet" href="yhteinen.css">
+<style>
+/* ===== Konfiguraattorit, vaihtoehto C (uusi/konfiguraattorit-c.html): lopputulos ensin.
+   Esimerkki aukeaa konfiguraattorin omaan myyjän näkymään (valmis tarjouspyyntö). Kävijä vaihtaa samalla lavalla asiakkaan näkymään,
+   kokoaa tuotteen ja näkee pyynnön omilla valinnoillaan. Vain tämän sivun tyylit; yhteinen.css pysyy ennallaan. ===== */
+
+/* 1. Esimerkki-osio: otsikkorivi ja sen alla leveä musta kortti (yläosan kortin levyinen) */
+#esimerkki .kf-levea{max-width:1600px;padding:clamp(26px,4vh,44px) var(--rako) 0}
+
+/* 2. Kortti: vasemmalla ohjauspalsta, oikealla konfiguraattori. Konfiguraattorin korkeus lasketaan näkymästä (sama tapa kuin Konfiguraattorit A:ssa),
+      jotta koko kortti näkyy yläpalkin alla. --kf-p = kortin pysty-pehmuste, --kf-h = konfiguraattorin suurin korkeus. */
+.kf-kortti{--kf-p:clamp(12px,2.2vh,24px);--kf-h:calc(100svh - var(--rako) - clamp(56px,8.5vh,66px) - 18px - 2*var(--kf-p));
+  display:grid;grid-template-columns:minmax(214px,262px) minmax(0,min(calc(var(--kf-h)*1040/694),1120px));justify-content:center;
+  column-gap:clamp(28px,3.4vw,56px);align-items:center;padding:var(--kf-p) clamp(22px,2.4vw,34px)}
+/* (palsta ja konfiguraattori ovat yksi keskitetty ryhmä, joten niiden väliin ei jää tyhjää leveällä näytöllä) */
+.kf-ankkuri{position:absolute;top:0;left:0;width:1px;height:1px;scroll-margin-top:calc(var(--rako) + clamp(56px,8.5vh,66px) + 5px)}
+.kf-lava{min-width:0;display:flex;justify-content:center;margin-top:0}
+.kf-lava .s-naytto{width:100%;flex:none}
+
+/* 3. Ohjauspalsta: Näkymä (Myyjän näkymä / Asiakkaan näkymä), tilan mukainen ohje, Esimerkki (Keittiö / Autotalli) ja huomautus hinnasta */
+.nk{min-width:0}
+.nk-nimi{margin:0 0 9px;font-size:13px;font-weight:600;line-height:1.2;color:var(--hil)}
+.nk-vaihto{display:grid;gap:7px}
+.nk-vaihto button{position:relative;display:flex;flex-direction:column;justify-content:flex-start;width:100%;padding:12px 14px 13px 40px;border:0;border-radius:14px;background:rgba(255,255,255,.035);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);font-family:inherit;text-align:left;cursor:pointer;transition:background .18s,box-shadow .18s}
+.nk-vaihto button:hover{background:rgba(255,255,255,.07)}
+.nk-vaihto button:focus-visible{outline:2px solid rgb(var(--ak));outline-offset:2px}
+.nk-vaihto button::before{content:"";position:absolute;left:15px;top:15px;width:13px;height:13px;border-radius:50%;box-shadow:inset 0 0 0 1.5px rgba(240,245,246,.4);box-sizing:border-box}
+.nk-vaihto button[aria-pressed="true"]{background:rgba(255,255,255,.075);box-shadow:inset 0 0 0 1px rgb(var(--ak)/.65)}
+.nk-vaihto button[aria-pressed="true"]::before{border:3.5px solid #0D1519;background:rgb(var(--ak));box-shadow:0 0 0 1.5px rgb(var(--ak))}
+.nk-vaihto b{display:block;font-size:15px;font-weight:650;line-height:1.25;letter-spacing:-.005em;color:#F0F5F6}
+.nk-vaihto b.nk-lyhyt{display:none}
+.nk-vaihto span{display:block;margin-top:3px;font-size:13px;line-height:1.4;color:var(--hil)}
+/* ohjeet ovat samassa ruudukon solussa: palstan korkeus ei muutu, kun ohje vaihtuu */
+.nk-ohjeet{display:grid;margin:16px 0 0}
+.nk-ohje{grid-area:1/1;margin:0;font-size:14.5px;line-height:1.55;color:#C9D2D5;visibility:hidden}
+.nk-ohje.on{visibility:visible}
+.nk-esim{margin:22px 0 0;padding-top:18px;border-top:1px solid rgba(255,255,255,.09)}
+.nk .b-valinta{display:inline-flex;margin:0}
+.nk-huom{margin:14px 0 0;font-size:13px;line-height:1.5;color:var(--hil)}
+/* myyjän näkymän päällä ei näytetä "Kokeile itse" -vihjettä; ensimmäinen avaus ilman siirtymää */
+#hintalaskuri.myyja-auki .lk-vihje{visibility:hidden}
+#hintalaskuri.nk-heti .lk-myyja{transition:none}
+
+@media (max-width:900px){
+  .kf-kortti{grid-template-columns:minmax(0,1fr);padding:clamp(22px,4vw,32px)}
+  .nk{max-width:560px}
+  .nk-vaihto{grid-template-columns:1fr 1fr}
+  .kf-lava{margin-top:26px}
+  .kf-lava .s-naytto{width:min(100%,max(calc(var(--kf-h)*1040/694),560px))}
+  /* (vähintään 560 px: matalassa näkymässä, esim. puhelin vaakana, konfiguraattori ei kutistu lukukelvottomaksi) */
+}
+
+/* 4. Puhelimella konfiguraattorin osat allekkain (kuva, vaiheet, vaihtoehdot, hinta-arvio) ja myyjän näkymä allekkain.
+      Sama pystyasettelu kuin Konfiguraattorit A:ssa korjauskierroksen 1 jälkeen: sisältö on sama, vain asettelu muuttuu.
+      Sivun skripti vaihtaa näytön mittasuhteen (data-nat) samalla rajalla. */
+@media (max-width:600px){
+  .kf-kortti{padding:22px 18px 0}
+  .nk-vaihto{gap:6px}
+  /* puhelimella napeissa vain nimi (ohje napin alla kertoo saman), jotta napit pysyvät matalina ja vierekkäin */
+  .nk-vaihto button{padding:13px 8px 13px 32px}
+  .nk-vaihto button::before{left:11px;top:15px}
+  .nk-vaihto b{font-size:14px}
+  .nk-vaihto span{display:none}
+  /* lyhyt nimi näkyvissä, pitkä jää ruudunlukijalle (visuaalisesti piilotettu, ei display:none) */
+  .nk-vaihto b:not(.nk-lyhyt){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .nk-vaihto b.nk-lyhyt{display:block}
+  .nk-ohjeet{margin-top:14px}
+  .nk-esim{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:16px;padding-top:16px}
+  .nk-esim .nk-nimi{margin:0}
+  .nk .b-valinta button{padding:15px 20px}
+  .nk-huom{flex-basis:100%;margin:0}
+  .kf-lava{margin:22px -18px 0}
+  .kf-lava .s-naytto{width:100%;border-radius:0}
+  #s-mlk{width:400px!important;height:1054px!important}
+  #hintalaskuri .lk{width:400px;height:1054px;border-radius:14px 14px 0 0;box-shadow:none}
+  #hintalaskuri .lk-sel{height:30px;padding:0 10px;gap:5px}
+  #hintalaskuri .lk-sel>i{width:8px;height:8px}
+  #hintalaskuri .lk-sel span{padding:3px 16px;font-size:10.5px}
+  #hintalaskuri .lk-sel em{width:24px}
+  #hintalaskuri .lk-nav{height:42px;padding:0 14px;gap:0}
+  #hintalaskuri .lk-nav span{display:none}
+  #hintalaskuri .lk-nav b{font-size:13px;gap:8px}
+  #hintalaskuri .lk-nav u{padding:7px 11px;font-size:11.5px}
+  #hintalaskuri .lk-runko{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr;height:982px}
+  #hintalaskuri .lk-vasen{border-right:0;border-bottom:1px solid #E1DED6}
+  #hintalaskuri .lk-kuva{height:224px}
+  #hintalaskuri .lk-merkki{left:10px;top:10px;padding:5px 9px;font-size:11.5px}
+  #hintalaskuri .lk-havainne{left:10px;bottom:8px;font-size:10px}
+  #hintalaskuri .lk-lahi{right:10px;top:10px;width:150px;height:94px;border-width:3px}
+  #hintalaskuri .lk-lahi figcaption{left:6px;top:6px;padding:3px 6px;font-size:10px}
+  #hintalaskuri .keittio .lk-vaiheet{grid-template-columns:repeat(3,1fr)!important}
+  #hintalaskuri .keittio .lk-vaiheet div:nth-child(3n){border-right:0}
+  #hintalaskuri .keittio .lk-vaiheet div:nth-child(-n+3){border-bottom:1px solid #ECE9E2}
+  #hintalaskuri .lk-vaiheet div{padding:6px 10px 7px}
+  #hintalaskuri .lk-kysymys{padding:10px 14px 8px;min-height:68px}
+  #hintalaskuri .talli .lk-kuva{height:267px}
+  #hintalaskuri .lk-kysymys b{font-size:15px}
+  #hintalaskuri .lk-kysymys div{min-width:0}
+  #hintalaskuri .lk-edell,#hintalaskuri .lk-seur{flex:none;padding:7px 10px;white-space:nowrap}
+  #hintalaskuri .lk-kortit{grid-auto-flow:row;grid-template-columns:1fr 1fr;grid-auto-columns:auto;gap:8px;padding:2px 14px 14px;flex:none;min-height:152px;align-content:start}
+  #hintalaskuri .lk-kortti{height:64px}
+  #hintalaskuri .lk-kortti img,#hintalaskuri .lk-kortit.n4 .lk-kortti img{width:52px}
+  #hintalaskuri .lk-kortti div{padding:7px 8px}
+  #hintalaskuri .lk-kortti b{font-size:12px}
+  #hintalaskuri .lk-kortti em{font-size:11px}
+  #hintalaskuri .lk-kortit:has(.lk-valmis){grid-template-columns:1fr}
+  #hintalaskuri .lk-kortti.lk-valmis{height:auto;min-height:56px}
+  #hintalaskuri .lk-oikea{padding:14px 16px 12px}
+  #hintalaskuri .lk-oikea .lk-nimi{min-height:0;font-size:18px}
+  #hintalaskuri .lk-hintaots{margin-top:8px}
+  #hintalaskuri .lk-hinta b{font-size:40px}
+  #hintalaskuri .lk-oikea dl{margin-top:10px}
+  #hintalaskuri .lk-oikea dl div{padding:5px 0}
+  #hintalaskuri .lk-huom{margin-top:8px}
+  #hintalaskuri .lk-cta{margin-top:12px}
+  #hintalaskuri .lk-vihje{left:200px;top:184px}
+  #hintalaskuri .lk-myyja{padding:12px 12px 14px}
+  #hintalaskuri .lk-m-yla{margin-bottom:10px}
+  #hintalaskuri .lk-m-takaisin{padding:8px 12px 8px 10px;font-size:13.5px}
+  #hintalaskuri .lk-m-merkki{padding:6px 11px;font-size:11.5px}
+  #hintalaskuri .lk-m-kortti{flex:none;grid-template-columns:minmax(0,1fr)}
+  #hintalaskuri .lk-m-vasen{border-right:0;border-bottom:1px solid #ECE9E2;padding:14px 16px}
+  #hintalaskuri .lk-m-oikea{padding:14px 16px}
+  #hintalaskuri .lk-m-ots{margin-bottom:10px}
+  #hintalaskuri .lk-m-ots b{font-size:18px}
+  #hintalaskuri .lk-m-ots span{font-size:12px}
+  #hintalaskuri .lk-m-kuva{aspect-ratio:2/1;margin-bottom:10px}
+  #hintalaskuri .lk-m-as{font-size:13px;gap:4px 14px}
+  #hintalaskuri .lk-m-taulu{font-size:13px}
+  #hintalaskuri .lk-m-taulu td{padding:6px 0}
+  #hintalaskuri .lk-m-summa b{font-size:22px}
+  #hintalaskuri .lk-m-napit span{padding:11px 0;font-size:13.5px}
+}
+
+/* 5. Osio-otsikot selvästi pienemmiksi kuin sivun otsikko (sama kuin muilla alasivuilla). Sivun otsikko tasataan riveille. */
+body .s-osio .s-h2{font-size:clamp(26px,min(2.9vw,6vh),44px)}
+.s-hero-ala .s-ots{text-wrap:balance}
+
+/* 6. Leijuvan yläpalkin yläpuolelle sivun pohjan värinen kaista (sama ratkaisu kuin muilla alasivuilla) */
+.s-yla::before{content:"";position:absolute;left:calc(-1*var(--rako) - 1px);right:calc(-1*var(--rako) - 1px);bottom:100%;height:calc(var(--rako) + 2px);
+  background:var(--b-nauha,#fff);opacity:0;pointer-events:none}
+.s-yla.kiinni::before{opacity:1}
+
+/* 7. Lomakkeen ilmoitus lähetyksen jälkeen brändisävyyn (esimerkit.js asettaa vanhan sävyn suoraan elementille) */
+#y-pieni[style*="240, 196"]{color:rgb(var(--ak))!important}
+</style>
+<!-- Ilman JavaScriptiä konfiguraattori ei käynnisty, joten Esimerkki-osio ja siihen vievä nappi piilotetaan. -->
+<noscript><style>#esimerkki,.kf-kokeile{display:none!important}</style></noscript>
+</head><body>
+
+<header class="s-yla" id="s-yla">
+  <a class="s-sana" href="index.html" aria-label="Sinoetic, etusivu">Sinoetic</a>
+  <nav class="s-nav" aria-label="Päävalikko">
+    <div class="s-alas"><a class="s-alas-nappi" href="index.html#palvelut">Palvelut</a><div class="s-alas-lista"><a href="kotisivut-a.html">Kotisivut</a><a href="konfiguraattorit-c.html" aria-current="page">Konfiguraattorit</a><a href="ai-chatbotit.html">AI-chatbotit</a><a href="verkkokaupat.html">Verkkokaupat</a></div></div><a href="index.html#eteneminen">Näin se etenee</a><a href="meista.html">Meistä</a><a href="#yhteys">Yhteys</a>
+  </nav>
+  <a class="s-nappi s-nappi-v s-pieni" href="#yhteys">Pyydä demo</a>
+  <a class="s-valikko" href="#alavalikko" aria-label="Valikko"><i></i><i></i></a>
+</header>
+
+<section class="s-hero s-hero-ala" id="alku" data-vari="c" data-koko="pieni">
+  <canvas class="s-gl" id="s-gl" aria-hidden="true"></canvas>
+  <canvas class="s-piirros" id="s-piirros" aria-hidden="true"></canvas>
+  <i class="s-valo" id="s-valo" aria-hidden="true"></i>
+  <div class="s-hero-sis">
+    <h1 class="s-ots">Konfiguraattori, josta saat valmiin tarjouspyynnön.</h1>
+    <p class="s-ingressi">Asiakas kokoaa tuotteen itse ja näkee sen kuvana. Sinulle tulee pyyntö, jossa ovat hänen valintansa, kuva ja yhteystiedot.</p>
+    <div class="s-napit"><a class="s-nappi s-nappi-p kf-kokeile" href="#kokeile">Katso esimerkki<i class="s-nuoli" aria-hidden="true"></i></a></div>
+  </div>
+</section>
+
+<section class="s-osio s-vaalea" id="esimerkki">
+  <div class="s-kehys">
+    <div class="s-otsikko">
+      <div>
+        <p class="s-luku"><span>01</span>Esimerkki</p>
+        <h2 class="s-h2">Katso pyyntö ja kokoa sitten omasi.</h2>
+      </div>
+      <p class="s-sivu">Keittiö ja autotalli ovat esimerkkejä. Konfiguraattori tehdään yrityksesi omille tuotteille: sinun malleillesi, vaihtoehdoillesi ja kuvillesi.</p>
+    </div>
+  </div>
+  <div class="s-kehys kf-levea">
+    <article class="b-ruutu kf-kortti" id="hintalaskuri">
+      <span class="kf-ankkuri" id="kokeile" aria-hidden="true"></span>
+      <div class="nk">
+        <p class="nk-nimi" id="nk-nimi">Näkymä</p>
+        <div class="nk-vaihto" role="group" aria-labelledby="nk-nimi">
+          <button type="button" aria-pressed="true" data-nk="myyja"><b>Myyjän näkymä</b><b class="nk-lyhyt" aria-hidden="true">Myyjä</b><span>Pyyntö, jonka yritys saa</span></button>
+          <button type="button" aria-pressed="false" data-nk="asiakas"><b>Asiakkaan näkymä</b><b class="nk-lyhyt" aria-hidden="true">Asiakas</b><span>Asiakas kokoaa tuotteen</span></button>
+        </div>
+        <div class="nk-ohjeet" aria-live="polite">
+          <p class="nk-ohje on" data-tila="alku">Tällaisena tarjouspyyntö tulee yritykselle: valinnat, kuva, hinta-arvio ja asiakkaan yhteystiedot. Vaihda asiakkaan näkymään ja kokoa omasi.</p>
+          <p class="nk-ohje" data-tila="asiakas">Valitse vaihtoehdot ja katso, miten kuva ja hinta-arvio muuttuvat. Kun pyydät tarjouksen, näet pyynnön omilla valinnoillasi.</p>
+          <p class="nk-ohje" data-tila="oma">Tämä pyyntö on koottu sinun valinnoistasi. Juuri tällaisena se tulisi myyjälle.</p>
+        </div>
+        <div class="nk-esim">
+          <p class="nk-nimi">Esimerkki</p>
+          <div class="b-valinta uusi" role="group" aria-label="Valitse esimerkki"><button type="button" aria-pressed="true" data-lk="keittio">Keittiö</button><button type="button" aria-pressed="false" data-lk="talli">Autotalli</button></div>
+          <p class="nk-huom">Hinta-arvio näkyy vain, jos haluat.</p>
+        </div>
+      </div>
+      <div class="b-alue kf-lava"><div class="s-naytto" data-nat="1040,694,14"><div class="s-m" id="s-mlk" style="width:1040px;height:694px"><div class="lk" id="lk"><div class="lk-kohtaus keittio"></div><div class="lk-kohtaus talli"></div><div class="lk-vihje" aria-hidden="true"><span class="lk-v-piste"><i></i><i></i><b></b></span><span class="lk-v-teksti">Kokeile itse</span></div></div></div></div></div>
+    </article>
+  </div>
+</section>
+
+<section class="s-osio s-yht" id="yhteys">
+  <div class="s-kehys">
+    <div class="y-kortti" id="y-kortti">
+      <div class="y-vasen">
+        <p class="s-luku"><span>02</span>Ota yhteyttä</p>
+        <h2 class="s-h2">Tehdään sama sinun tuotteillesi.</h2>
+        <p class="s-sivu">Kerro, mitä myyt ja mitä asiakkaasi valitsevat. Käymme tarpeesi läpi ja kerromme, millainen konfiguraattori sopisi sinulle. Saat selkeän tarjouksen, josta näet työn sisällön, hinnan ja aikataulun, ennen kuin päätät mitään.</p>
+        <div class="y-suora"><p>Voit myös soittaa tai lähettää sähköpostia.</p><a href="tel:+358442113902" target="_top"><b><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.2 2.5H3.5a1 1 0 0 0-1 1.1c.5 5.3 4.6 9.4 9.9 9.9a1 1 0 0 0 1.1-1v-1.7a1 1 0 0 0-.8-1l-2-.4a1 1 0 0 0-.9.3l-.8.8a8.3 8.3 0 0 1-3.4-3.4l.8-.8a1 1 0 0 0 .3-.9l-.4-2a1 1 0 0 0-1-.8z"/></svg></b>+358 44 211 3902</a><a href="mailto:info@sinoetic.com" target="_top"><b><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3.5" width="12" height="9" rx="1.6"/><path d="M2.6 4.6 8 8.6l5.4-4"/></svg></b>info@sinoetic.com</a></div>
+      </div>
+      <form class="y-lomake" id="y-lomake" data-demo="Konfiguraattori">
+        <fieldset class="y-valinnat"><legend>Mitä yrityksesi tarvitsee?</legend><button type="button">Kotisivut</button><button type="button">AI-chatbot</button><button type="button" class="on">Konfiguraattori</button><button type="button">Verkkokauppa</button><button type="button">Muu ratkaisu</button></fieldset>
+        <div class="y-rivi"><label><span>Nimi</span><input type="text" autocomplete="name" placeholder="Oma nimesi" required></label><label><span>Yritys</span><input type="text" autocomplete="organization" placeholder="Yrityksesi nimi"></label></div>
+        <label><span>Sähköposti</span><input type="email" autocomplete="email" placeholder="Sähköpostiosoitteesi"></label>
+        <label><span>Kerro toiveistasi (vapaaehtoinen)</span><textarea rows="6" placeholder="Mitä haluaisit toteuttaa tai parantaa? Mitä sivuilla tai ratkaisulla pitäisi pystyä tekemään? Voit myös linkittää nykyiset sivusi tai esimerkin, josta pidät."></textarea><small class="y-ohje">Kerro sen verran kuin haluat. Pelkät yhteystiedotkin riittävät alkuun.</small></label>
+        <button class="s-nappi s-nappi-p y-laheta" type="submit"><span class="y-teksti">Pyydä yhteydenotto</span><i class="s-nuoli" aria-hidden="true"></i></button>
+        <p class="y-pieni" id="y-pieni">Käydään tarpeesi läpi ja katsotaan sopiva ratkaisu. Yhteydenotto ei sido tilaamaan.</p>
+      </form>
+    </div>
+  </div>
+  <footer class="s-ala">
+    <div class="a-yla">
+      <div class="a-brandi"><a class="s-sana" href="index.html">Sinoetic</a><p>Kotisivut ja tekoälyratkaisut yrityksille.</p></div>
+      <nav class="a-linkit" id="alavalikko" aria-label="Alavalikko"><div><b>Ota yhteyttä</b><a href="mailto:info@sinoetic.com" target="_top">info@sinoetic.com</a><a href="tel:+358442113902" target="_top">+358 44 211 3902</a></div><div><b>Palvelut</b><a href="kotisivut-a.html">Kotisivut</a><a href="ai-chatbotit.html">AI-chatbotit</a><a href="konfiguraattorit-c.html" aria-current="page">Konfiguraattorit</a><a href="verkkokaupat.html">Verkkokaupat</a></div><div><b>Sinoetic</b><a href="meista.html">Meistä</a><a href="index.html#eteneminen">Näin se etenee</a><a href="#yhteys">Pyydä ilmainen demo</a></div></nav>
+    </div>
+    <div class="a-iso" aria-hidden="true">Sinoetic</div>
+    <div class="a-ala"><span>© 2026 Sinoetic Oy · <span class="a-yt">Y-tunnus 3673486-6</span></span><a href="../tietosuoja.html" target="_blank" rel="noopener">Tietosuoja</a></div>
+  </footer>
+</section>
+
+<script>
+/* Konfiguraattorit C, ennen esimerkit.js:ää: puhelimen pystyasettelu (sama kuin Konfiguraattorit A:ssa). Näytön mittasuhde (data-nat) vaihtuu samalla
+   rajalla kuin tyylien kohta 4; kuuntelija rekisteröidään ennen esimerkit.js:ää, joten arvo on vaihdettu ennen kuin koko lasketaan uudelleen. */
+(function(){var n=document.querySelector("#hintalaskuri .s-naytto");if(!n)return;var mq=matchMedia("(max-width:600px)");
+  function aseta(){var v=mq.matches?"400,1054,14":"1040,694,14";if(n.getAttribute("data-nat")!==v)n.setAttribute("data-nat",v);}
+  aseta();addEventListener("resize",aseta);})();
+</script>
+<script src="yhteinen.js"></script><script src="esimerkit.js"></script>
+<script>
+/* Konfiguraattorit C, esimerkit.js:n jälkeen:
+   1) Näkymän vaihto. Myyjän näkymä on konfiguraattorin oma: se avataan konfiguraattorin omalla tarjousnapilla ja suljetaan sen omalla
+      Takaisin-napilla, joten esimerkin sisältö ja toiminta pysyvät ennallaan. Vaihtonapit ja ohje seuraavat konfiguraattorin tilaa
+      (myös kun kävijä käyttää konfiguraattorin omia nappeja tai Esc-näppäintä).
+   2) Lopputulos ensin: kun konfiguraattorin kuvat on asetettu ladattaviksi (kortti lähestyy näkyvää aluetta), myyjän näkymä avataan kerran
+      ilman siirtymää. Kohdistus ei siirry konfiguraattoriin. Jos kävijä on jo ehtinyt käyttää konfiguraattoria, sitä ei avata.
+   3) Keittiö/Autotalli myyjän näkymässä: vaihdon jälkeen avataan toisen esimerkin myyjän näkymä (konfiguraattori sulkee vanhan itse).
+   4) Puhelimella tarjousnappi on konfiguraattorin alaosassa: kun myyjän näkymä avautuu, sivu vierittää sen alkuun yläpalkin alle (kuten A:ssa).
+   5) Yläpalkin yläpuolisen kaistan väri alatunnisteen kohdalla (ks. tyylien kohta 6). */
+(function(){
+  var kortti=document.getElementById("hintalaskuri"),lk=document.getElementById("lk"),n=kortti&&kortti.querySelector(".s-naytto");if(!kortti||!lk||!n)return;
+  var napit=[].slice.call(kortti.querySelectorAll(".nk-vaihto button")),ohjeet=[].slice.call(kortti.querySelectorAll(".nk-ohje")),valinta=kortti.querySelector(".b-valinta");
+  var omat={keittio:false,talli:false},alkuTehty=false,kaytetty=false,hiljaa=false,odottaa=0,rm=matchMedia("(prefers-reduced-motion: reduce)"),mq=matchMedia("(max-width:600px)");
+  function kohtaus(){return lk.querySelector(".lk-kohtaus:not(.piilo)");}
+  function avain(k){return k&&k.classList.contains("talli")?"talli":"keittio";}
+  function auki(){var k=kohtaus();return !!(k&&k.querySelector(".lk-myyja.on"));}
+  function avaa(){var k=kohtaus();if(!k||k.querySelector(".lk-myyja.on"))return;var c=k.querySelector(".lk-cta");if(c)c.click();}
+  function sulje(){var k=kohtaus(),b=k&&k.querySelector(".lk-myyja.on .lk-m-takaisin");if(b)b.click();}
+  function paivita(){
+    odottaa=0;var a=auki(),t=a?(omat[avain(kohtaus())]?"oma":"alku"):"asiakas";
+    if(kortti.classList.contains("myyja-auki")!==a)kortti.classList.toggle("myyja-auki",a);
+    napit.forEach(function(b){var p=String((b.getAttribute("data-nk")==="myyja")===a);if(b.getAttribute("aria-pressed")!==p)b.setAttribute("aria-pressed",p);});
+    ohjeet.forEach(function(p){var on=p.getAttribute("data-tila")===t;if(p.classList.contains("on")!==on)p.classList.toggle("on",on);});
+  }
+  /* päivitys seuraavassa ruudussa; varalla ajastin, jos selain harventaa ruutuja kuormitettuna */
+  function pyyda(){if(odottaa)return;odottaa=1;requestAnimationFrame(function(){if(odottaa)paivita();});setTimeout(function(){if(odottaa)paivita();},150);}
+  new MutationObserver(pyyda).observe(lk,{subtree:true,childList:true,attributes:true,attributeFilter:["class"]});
+
+  /* 2) ensimmäinen avaus, kun näkyvän esimerkin kuva on asetettu ladattavaksi */
+  var alkuSeuranta=new MutationObserver(alku);
+  function alku(){
+    if(alkuTehty)return;var k=kohtaus(),i=k&&k.querySelector(".lk-kuva img");if(!i||!i.getAttribute("src"))return;
+    alkuTehty=true;alkuSeuranta.disconnect();if(kaytetty||auki())return;
+    var f=document.activeElement;kortti.classList.add("nk-heti");hiljaa=true;avaa();hiljaa=false;
+    if(f&&f!==document.body&&f.focus)f.focus({preventScroll:true});else if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
+    requestAnimationFrame(function(){requestAnimationFrame(function(){kortti.classList.remove("nk-heti");});});
+    paivita();
+  }
+  alkuSeuranta.observe(lk,{subtree:true,attributes:true,attributeFilter:["src"]});alku();
+
+  /* kävijän omat valinnat: ohje "koottu sinun valinnoistasi" vain, jos kävijä on itse valinnut jotain tässä esimerkissä */
+  function merkitse(e){if(!e.isTrusted)return;kaytetty=true;var t=e.target.closest&&e.target.closest(".lk-kortti[data-id]");
+    if(t&&(e.type==="click"||e.key==="Enter"||e.key===" "))omat[avain(kohtaus())]=true;}
+  lk.addEventListener("click",merkitse);lk.addEventListener("keydown",merkitse);
+
+  /* 1) vaihtonapit; kohdistus pysyy napissa */
+  napit.forEach(function(b){b.addEventListener("click",function(){kaytetty=true;if(b.getAttribute("data-nk")==="myyja")avaa();else sulje();paivita();b.focus({preventScroll:true});});});
+
+  /* 3) Keittiö/Autotalli: kuuntelija kaappausvaiheessa, joten tila luetaan ennen kuin konfiguraattori sulkee vanhan myyjän näkymän */
+  if(valinta)valinta.addEventListener("click",function(e){if(!e.target.closest("button"))return;var oli=auki();
+    setTimeout(function(){if(oli&&!auki())avaa();paivita();},0);},true);
+
+  /* 4) puhelin: myyjän näkymän alku yläpalkin alle (ei ensimmäisessä avauksessa) */
+  function myyjaan(e){if(hiljaa||!mq.matches||!(e.target.closest&&e.target.closest(".lk-cta")))return;if(e.type==="keydown"&&e.key!=="Enter"&&e.key!==" ")return;
+    setTimeout(function(){var m=n.querySelector(".lk-kohtaus:not(.piilo) .lk-myyja"),y=document.getElementById("s-yla");if(!m)return;
+      var t=m.getBoundingClientRect().top-(y?y.getBoundingClientRect().bottom:0)-8;if(t<0)scrollBy({top:t,behavior:rm.matches?"auto":"smooth"});},60);}
+  n.addEventListener("click",myyjaan);n.addEventListener("keydown",myyjaan);
+  paivita();
+})();
+(function(){var yla=document.getElementById("s-yla"),ala=document.querySelector(".s-ala");if(!yla||!ala)return;var tumma=false;
+  function tarkista(){var t=ala.getBoundingClientRect().top<=yla.getBoundingClientRect().top;if(t!==tumma){tumma=t;yla.style.setProperty("--b-nauha",t?"#05090E":"#fff");}}
+  addEventListener("scroll",tarkista,{passive:true});addEventListener("resize",tarkista);tarkista();})();
+</script>
+</body></html>
