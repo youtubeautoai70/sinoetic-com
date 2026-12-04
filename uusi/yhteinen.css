@@ -930,3 +930,15 @@ html.s-lukittu,html.s-lukittu body{overflow:hidden}
 .s-vaalea .s-otsikko .s-h2{color:var(--muste)}
 .s-vaalea .s-otsikko .s-sivu{color:var(--muste2)}
 .b-koko{grid-column:1/-1}
+
+/* ---------- 6. yläpalkki ilman JavaScriptiä (V10, 4.12.2026) ----------
+   Ilman JavaScriptiä yläpalkki ei saa .kiinni-luokkaa, joten se jäi vieritettäessä läpinäkyväksi valkoisen pohjan päälle ja sen
+   valkoiset linkit katosivat. Silloin palkki on aina kiinteässä mustassa asussaan (samat arvot kuin .s-yla.kiinni). Sivujen oma
+   kaista palkin yläpuolella (.s-yla::before) näkyy samoin kuin JS:n kanssa vieritettäessä. Sama ratkaisu oli jo kotisivut-b:n,
+   kotisivut-c:n ja verkkokauppojen omassa noscript-tyylissä. JavaScriptin kanssa (scripting: enabled) tämä lohko ei ole voimassa,
+   joten JS-tilan ulkoasu ei muutu millään sivulla. Selaimet, jotka eivät tunne scripting-ehtoa, ohittavat lohkon. */
+@media (scripting:none){
+  .s-yla:not(.s-js){height:clamp(56px,8.5vh,66px);background:rgba(6,10,13,.94);border-color:transparent;-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);
+    box-shadow:0 0 0 1px rgba(255,255,255,.06),0 18px 40px -24px rgba(11,16,19,.6)}
+  .s-yla:not(.s-js)::before{opacity:1}
+}
