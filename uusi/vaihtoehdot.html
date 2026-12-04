@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="fi"><head><meta charset="utf-8"><script>if(/[?&]ruutu=/.test(location.search))document.documentElement.className="ruutu";</script><meta name="format-detection" content="telephone=no">
+<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><meta name="googlebot" content="noindex">
+<meta name="description" content="Uuden sivuston sivut ja vaihtoehdot ryhmittäin aamun läpikäyntiä varten."><title>Sivut ja vaihtoehdot | Sinoetic</title>
+<link rel="stylesheet" href="yhteinen.css">
+<style>
+/* Vertailusivu (V10, 4.12.2026): vain aamun läpikäyntiä varten, ei linkkiä muilta sivuilta.
+   Yksinkertainen lista ryhmittäin. Jokainen rivi on linkki sivulle, ja rivillä on vaihtoehdon ajatus yhdellä lauseella.
+   Vain tämän sivun tyylit: matalampi yläosa ja lista. Muu tulee yhteisestä rungosta. */
+.vt .s-hero.s-hero-ala{min-height:clamp(320px,50svh,480px)}
+.vt-lista .s-kehys{padding-top:clamp(40px,6vw,80px);padding-bottom:clamp(56px,8vw,104px)}
+.vt-ryhma+.vt-ryhma{margin-top:clamp(36px,4.6vw,60px)}
+.vt-ryhma>h2{display:flex;align-items:center;gap:12px;margin:0 0 14px;font-size:clamp(20px,1.7vw,24px);font-weight:600;letter-spacing:-.01em;color:var(--muste)}
+.vt-ryhma>h2 span{display:inline-grid;place-items:center;min-width:30px;height:24px;padding:0 8px;border-radius:999px;font-size:12px;font-weight:600;letter-spacing:0;
+  background:rgba(15,102,87,.08);color:var(--syva);box-shadow:inset 0 0 0 1px rgba(15,102,87,.28)}
+.vt-ryhma ul{list-style:none;margin:0;padding:0;border-top:1px solid rgba(11,16,19,.1)}
+.vt-ryhma li{border-bottom:1px solid rgba(11,16,19,.1)}
+.vt-rivi{display:grid;grid-template-columns:minmax(180px,250px) minmax(0,1fr) 24px;align-items:baseline;gap:6px clamp(20px,3vw,48px);
+  padding:clamp(16px,1.6vw,20px) clamp(10px,1vw,14px);margin:0 calc(-1*clamp(10px,1vw,14px));border-radius:12px;color:var(--muste2);transition:background .2s}
+.vt-rivi:hover{background:#F3F6F6}
+.vt-rivi:focus-visible{outline:2px solid var(--syva);outline-offset:2px}
+.vt-nimi{display:flex;flex-direction:column;gap:3px}
+.vt-nimi b{font-size:16px;font-weight:600;color:var(--muste)}
+.vt-nimi small{font-size:13px;color:var(--muste3)}
+.vt-ajatus{font-size:15px;line-height:1.55;max-width:68ch}
+.vt-rivi .s-nuoli{align-self:center;justify-self:end;color:var(--muste3)}
+.vt-rivi:hover .s-nuoli{transform:translateX(3px);color:var(--muste)}
+@media (max-width:700px){
+  .vt-rivi{grid-template-columns:minmax(0,1fr) 20px;padding:16px 10px;margin:0 -10px}
+  .vt-nimi{grid-column:1}
+  .vt-rivi .s-nuoli{grid-column:2;grid-row:1}
+  .vt-ajatus{grid-column:1/-1;font-size:14.5px}
+}
+/* Alatunniste ilman yhteydenottokorttia */
+.vt #yhteys footer.s-ala{margin-top:0}
+</style>
+</head><body class="vt">
+
+<header class="s-yla" id="s-yla">
+  <a class="s-sana" href="index.html" aria-label="Sinoetic, etusivu">Sinoetic</a>
+  <nav class="s-nav" aria-label="Päävalikko">
+    <div class="s-alas"><a class="s-alas-nappi" href="index.html#palvelut">Palvelut</a><div class="s-alas-lista"><a href="kotisivut-a.html">Kotisivut</a><a href="konfiguraattorit-a.html">Konfiguraattorit</a><a href="ai-chatbotit.html">AI-chatbotit</a><a href="verkkokaupat.html">Verkkokaupat</a></div></div><a href="index.html#eteneminen">Näin se etenee</a><a href="meista.html">Meistä</a><a href="#yhteys">Yhteys</a>
+  </nav>
+  <a class="s-nappi s-nappi-v s-pieni" href="index.html#yhteys">Pyydä demo</a>
+  <a class="s-valikko" href="#alavalikko" aria-label="Valikko"><i></i><i></i></a>
+</header>
+
+<!-- Yläosa: otsikko, lyhyt teksti ja yksi nappi kuten muilla alasivuilla. -->
+<section class="s-hero s-hero-ala" id="alku" data-vari="c" data-koko="pieni">
+  <canvas class="s-gl" id="s-gl" aria-hidden="true"></canvas>
+  <canvas class="s-piirros" id="s-piirros" aria-hidden="true"></canvas>
+  <i class="s-valo" id="s-valo" aria-hidden="true"></i>
+  <div class="s-hero-sis">
+    <p class="s-kicker">Aamun läpikäynti</p>
+    <h1 class="s-ots">Sivut ja vaihtoehdot.</h1>
+    <p class="s-ingressi">Uuden sivuston sivut ryhmittäin. Jokainen rivi avaa sivun, ja rivillä kerrotaan vaihtoehdon ajatus yhdellä lauseella.</p>
+    <div class="s-napit"><a class="s-nappi s-nappi-p" href="#etusivu">Aloita etusivusta<i class="s-nuoli" aria-hidden="true"></i></a></div>
+  </div>
+</section>
+
+<!-- Lista: neljä ryhmää. Järjestys ryhmän sisällä on vaihtoehtojen kirjainjärjestys, ei paremmuusjärjestys. -->
+<section class="s-osio s-vaalea vt-lista" id="lista">
+  <div class="s-kehys">
+
+    <div class="vt-ryhma" id="etusivu">
+      <h2><span>01</span>Etusivu</h2>
+      <ul>
+        <li><a class="vt-rivi" href="index.html"><span class="vt-nimi"><b>Nykyinen etusivu</b><small>index.html</small></span><span class="vt-ajatus">Nykyinen etusivu sellaisenaan yhteisellä valikolla. Se on vertailukohta, johon muita etusivuja verrataan.</span><i class="s-nuoli" aria-hidden="true"></i></a></li>
+        <li><a class="vt-rivi" href="etusivu-b.html"><span class="vt-nimi"><b>Etusivu B</b><small>etusivu-b.html</small></span><span class="vt-ajatus">Ensimmäinen ruutu näyttää heti, mitä Sinoetic tekee: vasemmalla otsikko ja demo-nappi, oikealla neljä palvelua, joista pääsee suoraan kunkin esimerkkiin.</span><i class="s-nuoli" aria-hidden="true"></i></a></li>
+        <li><a class="vt-rivi" href="etusivu-c.html"><span class="vt-nimi"><b>Etusivu C</b><small>etusivu-c.html</small></span><span class="vt-ajatus">Kävijä valitsee itse, minkä palvelun esimerkin haluaa nähdä, ja näkee sen isona yhdellä ruudulla, joten neljää korkeaa korttia ei tarvitse vierittää läpi.</span><i class="s-nuoli" aria-hidden="true"></i></a></li>
+        <li><a class="vt-rivi" href="etusivu-d.html"><span class="vt-nimi"><b>Etusivu D</b><small>etusivu-d.html</small></span><span class="vt-ajatus">Ensimmäinen ruutu näyttää neljä palvelua heti, ja niiden alla olevalla lavalla valittu palvelu avautuu isona, eli B:n ensinäkymä ja C:n lava yhdessä.</span><i class="s-nuoli" aria-hidden="true"></i></a></li>
+      </ul>
+    </div>
+
+    <div class="vt-ryhma" id="kotisivut">
+      <h2><span>02</span>Kotisivut</h2>
+      <ul>
+        <li><a class="vt-rivi" href="kotisivut-a.html"><span class="vt-nimi"><b>Kotisivut A</b><small>kotisivut-a.html</small></span><span class="vt-ajatus">Näytä ensin, kerro sitten: heti yläosan jälkeen kävijä näkee Sinoeticin oman sivun koneella, tabletilla ja puhelimella ja lukee vasta sitten, mitä sivuihin kuuluu.</span><i class="s-nuoli" aria-hidden="true"></i></a></li>
+        <li><a class="vt-rivi" href="kotisivut-b.html"><span class="vt-nimi"><b>Kotisivut B</b><small>kotisivut-b.html</small></span><span class="vt-ajatus">Ostajan puoli ensin: sivu vastaa järjestyksessä, mitä kävijä saa, paljonko työtä se teettää hänelle ja mitä demo on, ja laitteen ruudulla on todisteena tämä sivu itse.</span><i class="s-nuoli" aria-hidden="true"></i></a></li>
+        <li><a class="vt-rivi" href="kotisivut-c.html"><span class="vt-nimi"><b>Kotisivut C</b><small>kotisivut-c.html</small></span><span class="vt-ajatus">Lyhin tie demoon: lomake on heti yläosan alla, sen vieressä kerrotaan, mitä lähettämisen jälkeen tapahtuu, ja laite tulee vasta sen jälkeen pienempänä.</span><i class="s-nuoli" aria-hidden="true"></i></a></li>
+      </ul>
+    </div>
+
+    <div class="vt-ryhma" id="konfiguraattorit">
+      <h2><span>03</span>Konfiguraattorit</h2>
+      <ul>
+        <li><a class="vt-rivi" href="konfiguraattorit-a.html"><span class="vt-nimi"><b>Konfiguraattorit A</b><small>konfiguraattorit-a.html</small></span><span class="vt-ajatus">Kokeile ensin, lue sitten: konfiguraattori on heti yläosan jälkeen niin isona, että kuva, valinnat ja hinta-arvio näkyvät kerralla, ja puhelimella sillä on oma pystyasettelu.</span><i class="s-nuoli" aria-hidden="true"></i></a></li>
+        <li><a class="vt-rivi" href="konfiguraattorit-b.html"><span class="vt-nimi"><b>Konfiguraattorit B</b><small>konfiguraattorit-b.html</small></span><span class="vt-ajatus">Molemmat puolet yhtä aikaa: konfiguraattorin vieressä näkyy koko ajan tarjouspyyntö, jonka myyjä saa, ja jokainen valinta päivittyy molempiin.</span><i class="s-nuoli" aria-hidden="true"></i></a></li>
+        <li><a class="vt-rivi" href="konfiguraattorit-c.html"><span class="vt-nimi"><b>Konfiguraattorit C</b><small>konfiguraattorit-c.html</small></span><span class="vt-ajatus">Lopputulos ensin: esimerkki aukeaa valmiiseen tarjouspyyntöön, jonka yritys saa, ja kävijä vaihtaa samalla lavalla asiakkaan näkymään, kokoaa tuotteen ja näkee saman pyynnön omilla valinnoillaan.</span><i class="s-nuoli" aria-hidden="true"></i></a></li>
+      </ul>
+    </div>
+
+    <div class="vt-ryhma" id="muut">
+      <h2><span>04</span>Muut sivut</h2>
+      <ul>
+        <li><a class="vt-rivi" href="meista.html"><span class="vt-nimi"><b>Meistä</b><small>meista.html</small></span><span class="vt-ajatus">Lyhyt sivu, joka kertoo pelkillä tarkistettavilla tiedoilla, kenen kanssa kävijä asioi, ja vie suoraan yhteydenottoon ilman keksittyä tarinaa.</span><i class="s-nuoli" aria-hidden="true"></i></a></li>
+        <li><a class="vt-rivi" href="ai-chatbotit.html"><span class="vt-nimi"><b>AI-chatbotit</b><small>ai-chatbotit.html</small></span><span class="vt-ajatus">Kävijä näkee chatbotin keskustelun isona ja lukee vierestä, mitä kussakin kohdassa tapahtuu, ja sen jälkeen, että chatbot tehdään hänen yrityksensä palveluista.</span><i class="s-nuoli" aria-hidden="true"></i></a></li>
+        <li><a class="vt-rivi" href="verkkokaupat.html"><span class="vt-nimi"><b>Verkkokaupat</b><small>verkkokaupat.html</small></span><span class="vt-ajatus">Kävijä seuraa yhtä ostosta puhelimen verkkokaupassa alusta kassalle isona, ja vieressä nimetään, mikä kussakin kohdassa tekee ostamisesta helppoa.</span><i class="s-nuoli" aria-hidden="true"></i></a></li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- Alatunniste kuten muilla sivuilla. Yhteydenottokorttia ei ole: Pyydä demo vie etusivun lomakkeeseen. -->
+<section class="s-osio" id="yhteys" aria-label="Yhteystiedot">
+  <footer class="s-ala">
+    <div class="a-yla">
+      <div class="a-brandi"><a class="s-sana" href="index.html">Sinoetic</a><p>Kotisivut ja tekoälyratkaisut yrityksille.</p></div>
+      <nav class="a-linkit" id="alavalikko" aria-label="Alavalikko"><div><b>Ota yhteyttä</b><a href="mailto:info@sinoetic.com" target="_top">info@sinoetic.com</a><a href="tel:+358442113902" target="_top">+358 44 211 3902</a></div><div><b>Palvelut</b><a href="kotisivut-a.html">Kotisivut</a><a href="ai-chatbotit.html">AI-chatbotit</a><a href="konfiguraattorit-a.html">Konfiguraattorit</a><a href="verkkokaupat.html">Verkkokaupat</a></div><div><b>Sinoetic</b><a href="meista.html">Meistä</a><a href="index.html#eteneminen">Näin se etenee</a><a href="index.html#yhteys">Pyydä ilmainen demo</a></div></nav>
+    </div>
+    <div class="a-iso" aria-hidden="true">Sinoetic</div>
+    <div class="a-ala"><span>© 2026 Sinoetic Oy · <span class="a-yt">Y-tunnus 3673486-6</span></span><a href="../tietosuoja.html" target="_blank" rel="noopener">Tietosuoja</a></div>
+  </footer>
+</section>
+<script src="yhteinen.js"></script><script src="esimerkit.js"></script>
+</body></html>
