@@ -4,7 +4,7 @@
 <style>
 /* ===== Etusivun vaihtoehto D (uusi/etusivu-d.html). Vain tämän sivun tyylit; yhteinen.css pysyy ennallaan. =====
    Ajatus: ensimmäinen ruutu kertoo, mitä Sinoetic tekee (neljä palvelua näkyvissä heti), ja heti sen alla oleva lava näyttää sen.
-   Kävijä, joka valitsee, näkee valitsemansa palvelun isona; kävijä, joka ei valitse, näkee lavalla kaikki neljä esimerkkiä kerran.
+   Ensinäkymän rivi valitsee palvelun lavalle; lavalla on oletuksena konfiguraattori, ja kävijä vaihtaa palvelua itse.
    Lava, esimerkit ja sivun loppuosa ovat samat kuin etusivu C:ssä, ensinäkymän paneeli on etusivu B:stä. */
 
 /* 1. Ensinäkymä. Tietokoneella (yli 980 px) kaksi palstaa: vasemmalla otsikko, alateksti, nappi ja lupaukset, oikealla neljä palvelua
@@ -463,40 +463,26 @@ html:not(.c-js) .c-lava .b-otsrivi{display:block}
    1) Lava (etusivu C:n tapa): yksi esimerkki kerrallaan. esimerkit.js laskee näytön koon resize-tapahtumasta, joten vaihdon jälkeen lähetetään
       resize. Piilossa olevat esimerkit eivät käy. Osoite #verkkokauppa, #tekoalymyyja tai #verkkosivut avaa suoraan sen palvelun.
    2) Ensinäkymän rivit valitsevat saman palvelun lavalle ennen kuin linkki vierittää sen kohdalle (ankkuri tai esimerkit.js:n sulava vieritys).
-   3) Esittelykierros: jos kävijä ei koske lavaan, tietokoneella lava näyttää neljä esimerkkiä kerran peräkkäin ja pysähtyy konfiguraattoriin.
-      Käy vain, kun lava on näkyvissä ja välilehti esillä, eikä reduced motion -asetuksella. Kävijän oma valinta (klikkaus, kosketus,
-      näppäimistö, ensinäkymän rivi tai osoite) lopettaa kierroksen pysyvästi, ja valinta pysyy. Hiiren liike lavalla siirtää seuraavaa vaihtoa,
-      jotta sisältö ei vaihdu kesken lukemisen tai juuri ennen klikkausta. Puhelimella ja tabletilla kierrosta ei ole: esimerkkien korkeus
-      vaihtelee siellä, ja vaihto siirtäisi sivua kesken vierityksen. */
+   Lavalla on oletuksena konfiguraattori, ja kävijä vaihtaa palvelua itse (esittelykierros poistettu korjauskierroksella 1). */
 (function(){var lava=document.getElementById("esittely");if(!lava)return;
   var valitsin=lava.querySelector(".c-valitsin"),napit=[].slice.call(valitsin.querySelectorAll("button")),
       paneelit=napit.map(function(b){return document.getElementById(b.getAttribute("aria-controls"));}),
       osoitteet=paneelit.map(function(p){return "#"+p.id;});
   valitsin.setAttribute("role","tablist");valitsin.setAttribute("aria-orientation",matchMedia("(max-width:980px)").matches?"horizontal":"vertical");
   napit.forEach(function(b,i){b.setAttribute("role","tab");b.id="c-valinta-"+i;paneelit[i].setAttribute("role","tabpanel");paneelit[i].setAttribute("aria-labelledby",b.id);});
-  var nyt=-1,oma=false,kello=null,askeleet=0,nak=false,
-      KESTO=[11000,9000,13000,10000],kone=matchMedia("(min-width:981px)"),rm=matchMedia("(prefers-reduced-motion: reduce)");
+  var nyt=-1;
   function valitse(i,fokus){if(i===nyt)return;if(nyt>=0)lava.classList.add("c-vaihdettu");nyt=i;
     napit.forEach(function(b,n){var on=n===i;b.setAttribute("aria-selected",on?"true":"false");b.tabIndex=on?0:-1;paneelit[n].classList.toggle("c-auki",on);});
     if(fokus)napit[i].focus();
     window.dispatchEvent(new Event("resize"));}
-  function omaValinta(){oma=true;clearTimeout(kello);kello=null;}
-  function ajasta(){clearTimeout(kello);kello=null;
-    if(oma||!nak||document.hidden||!kone.matches||rm.matches||askeleet>=napit.length)return;
-    kello=setTimeout(function(){kello=null;askeleet++;valitse((nyt+1)%napit.length);ajasta();},KESTO[nyt]);}
   napit.forEach(function(b,i){
-    b.addEventListener("click",function(){omaValinta();valitse(i);});
+    b.addEventListener("click",function(){valitse(i);});
     b.addEventListener("keydown",function(e){var N=napit.length,j={ArrowDown:i+1,ArrowRight:i+1,ArrowUp:i-1,ArrowLeft:i-1,Home:0,End:N-1}[e.key];
-      if(j===undefined)return;e.preventDefault();omaValinta();valitse((j+N)%N,true);});});
-  ["pointerdown","keydown","focusin"].forEach(function(t){lava.addEventListener(t,omaValinta);});
-  lava.addEventListener("pointermove",function(){if(kello)ajasta();},{passive:true});
+      if(j===undefined)return;e.preventDefault();valitse((j+N)%N,true);});});
   [].forEach.call(document.querySelectorAll(".dh-palv a"),function(a){var j=osoitteet.indexOf(a.getAttribute("href"));
-    if(j>=0)a.addEventListener("click",function(){omaValinta();valitse(j);});});
-  var a=osoitteet.indexOf(location.hash);if(a>=0)oma=true;valitse(a<0?0:a);
-  addEventListener("hashchange",function(){var j=osoitteet.indexOf(location.hash);if(j>=0){omaValinta();valitse(j);}});
-  if("IntersectionObserver" in window)new IntersectionObserver(function(es){var v=es[es.length-1].intersectionRatio>=.6;if(v!==nak){nak=v;ajasta();}},{threshold:[0,.6,1]}).observe(lava);
-  document.addEventListener("visibilitychange",ajasta);
-  [kone,rm].forEach(function(m){if(m.addEventListener)m.addEventListener("change",ajasta);});})();
+    if(j>=0)a.addEventListener("click",function(){valitse(j);});});
+  var a=osoitteet.indexOf(location.hash);valitse(a<0?0:a);
+  addEventListener("hashchange",function(){var j=osoitteet.indexOf(location.hash);if(j>=0)valitse(j);});})();
 /* 2) Konfiguraattorin puhelinasettelu (Konfiguraattorit A:n tapa): näytön mittasuhde vaihtuu samalla rajalla kuin tyylien puhelinosa.
       Pystyasettelussa tarjousnappi on konfiguraattorin alaosassa, joten kun myyjän näkymä avautuu, sivu vierittää sen alkuun yläpalkin alle. */
 (function(){var n=document.querySelector("#hintalaskuri .s-naytto");if(!n)return;var mq=matchMedia("(max-width:600px)");
