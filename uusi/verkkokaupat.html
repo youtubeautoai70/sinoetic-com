@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="fi"><head><meta charset="utf-8"><meta name="format-detection" content="telephone=no">
+<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><meta name="googlebot" content="noindex">
+<meta name="description" content="Sinoetic tekee yrityksille verkkokauppoja, joissa selkeät tuotesivut ja sujuva ostopolku vievät asiakkaan tuotevalinnasta kassalle puhelimella ja tietokoneella."><title>Verkkokaupat yrityksille | Sinoetic</title>
+<link rel="stylesheet" href="yhteinen.css">
+<style>
+/* ===== Verkkokaupat (uusi/verkkokaupat.html). Vain tämän sivun tyylit; yhteiset tiedostot pysyvät ennallaan. ===== */
+
+/* Osio-otsikot selvästi pienemmiksi kuin sivun otsikko (sama kuin Kotisivut B ja AI-chatbotit) */
+body .s-osio .s-h2{font-size:clamp(26px,min(2.9vw,6vh),44px)}
+
+/* 1. Esimerkki: musta kortti, vasemmalla puhelin keskellä omaa aluettaan, oikealla ostopolun neljä kohtaa.
+      Puhelimen alue on puhelinta leveämpi, jotta nappikuulokkeilla on tilaa nousta molemmin puolin (esimerkit.js laskee nousun kortin reunoista).
+      Kortin korkeus seuraa näkymää, jotta puhelin ja lista näkyvät kerralla yläpalkin alla myös matalalla näytöllä. */
+.vk-kortti{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(300px,1fr);column-gap:clamp(24px,3.4vw,56px);
+  height:clamp(470px,calc(100svh - 2*var(--rako) - clamp(56px,8.5vh,66px) - 22px),680px);padding:clamp(24px,2.8vw,44px);margin-top:clamp(30px,3.4vw,50px)}
+.vk-kortti .vk-lava{margin:calc(-1*clamp(24px,2.8vw,44px) + 14px) 0;min-height:0}
+.vk-polku{display:flex;flex-direction:column;justify-content:center;min-height:0;padding-right:clamp(0px,3vw,48px)}
+.vk-kohdat{margin:0;padding:0;list-style:none}
+.vk-kohdat li{display:grid;grid-template-columns:34px minmax(0,1fr);padding:clamp(12px,2vh,20px) 0;border-top:1px solid rgba(240,245,246,.1);transition:opacity .45s ease}
+.vk-kohdat li:first-child{border-top:0;padding-top:0}
+.vk-kohdat li:last-child{padding-bottom:0}
+.vk-nro{font-size:15px;font-weight:600;line-height:1.5;font-variant-numeric:tabular-nums;color:rgba(240,245,246,.4)}
+.vk-kohdat h3{margin:0;font-size:clamp(16px,1.2vw,18px);font-weight:600;letter-spacing:-.015em;line-height:1.35;color:#F0F5F6}
+.vk-kohdat p{grid-column:2;margin:5px 0 0;font-size:clamp(14px,1.02vw,15px);line-height:1.55;color:var(--hil)}
+/* Esimerkki-merkki puhelimen puolelle vasempaan yläkulmaan, jotta se ei osu listan ensimmäiseen riviin */
+.vk-kortti>.b-esim{right:auto;left:clamp(16px,1.6vw,24px)}
+.vk-huom{margin:clamp(14px,2.2vh,24px) 0 0;padding-top:clamp(14px,2.2vh,22px);border-top:1px solid rgba(240,245,246,.1);font-size:13.5px;line-height:1.55;color:rgba(240,245,246,.6)}
+/* Kohta, joka puhelimessa on menossa, on kirkas ja muut himmeämpiä. Vain kun puhelin ja lista ovat vierekkäin. */
+@media (min-width:981px){
+  .vk-seuraa li{opacity:.5}
+  .vk-seuraa li.nyt{opacity:1}
+  .vk-seuraa li.nyt .vk-nro{color:#F0F5F6}
+}
+/* Matala tietokoneen näyttö (1280×600): lista ja huomautus mahtuvat kortin sisään */
+@media (min-width:981px) and (max-height:700px){
+  .vk-kohdat li{padding:10px 0}
+  .vk-kohdat p{margin-top:4px;line-height:1.5}
+  .vk-huom{margin-top:12px;padding-top:12px}
+}
+@media (prefers-reduced-motion:reduce){.vk-kohdat li{transition:none}}
+@media (max-width:980px){
+  .vk-kortti{grid-template-columns:minmax(0,1fr);height:auto;row-gap:28px}
+  .vk-kortti .vk-lava{flex:none;margin:30px 0 0;height:clamp(440px,calc(100svh - 250px),600px)}   /* tilaa Esimerkki-merkille puhelimen yllä */
+  .vk-polku{padding-right:0}
+}
+@media (max-width:600px){
+  .vk-kohdat li{grid-template-columns:28px minmax(0,1fr);padding:16px 0}
+}
+
+/* 2. Leijuvan yläpalkin yläpuolelle sivun pohjan värinen kaista, jotta vieritetty sisältö ei näy kapeana kaistana palkin yllä
+      (sama ratkaisu kuin Kotisivut B:ssä). Alatunnisteen kohdalla kaista on alatunnisteen värinen. */
+.s-yla::before{content:"";position:absolute;left:calc(-1*var(--rako) - 1px);right:calc(-1*var(--rako) - 1px);bottom:100%;height:calc(var(--rako) + 2px);
+  background:var(--b-nauha,#fff);opacity:0;pointer-events:none}
+.s-yla.kiinni::before{opacity:1}
+
+/* 3. Lomakkeen ilmoitus lähetyksen jälkeen brändisävyyn (esimerkit.js asettaa vanhan sävyn suoraan elementille) */
+#y-pieni[style*="240, 196"]{color:rgb(var(--ak))!important}
+</style>
+<!-- Ilman JavaScriptiä puhelin ei käynnisty eikä sovitu korttiin: puhelin piilotetaan, ja ostopolun lista täyttää kortin.
+     Yläpalkki on silloin aina kiinteässä mustassa asussaan, jotta sen valkoiset linkit eivät katoa valkoisen pohjan päälle. -->
+<noscript><style>.vk-lava,.vk-kortti>.b-esim{display:none}.vk-kortti{grid-template-columns:minmax(0,1fr);height:auto}.vk-polku{padding-right:0}
+.s-yla{height:clamp(56px,8.5vh,66px);background:rgba(6,10,13,.94);border-color:transparent;box-shadow:0 0 0 1px rgba(255,255,255,.06),0 18px 40px -24px rgba(11,16,19,.6)}
+.s-yla::before{opacity:1}</style></noscript>
+</head><body>
+
+<header class="s-yla" id="s-yla">
+  <a class="s-sana" href="index.html" aria-label="Sinoetic, etusivu">Sinoetic</a>
+  <nav class="s-nav" aria-label="Päävalikko">
+    <div class="s-alas"><a class="s-alas-nappi" href="index.html#palvelut">Palvelut</a><div class="s-alas-lista"><a href="kotisivut-a.html">Kotisivut</a><a href="konfiguraattorit-a.html">Konfiguraattorit</a><a href="ai-chatbotit.html">AI-chatbotit</a><a href="verkkokaupat.html" aria-current="page">Verkkokaupat</a></div></div><a href="index.html#eteneminen">Näin se etenee</a><a href="meista.html">Meistä</a><a href="#yhteys">Yhteys</a>
+  </nav>
+  <a class="s-nappi s-nappi-v s-pieni" href="#yhteys">Pyydä demo</a>
+  <a class="s-valikko" href="#alavalikko" aria-label="Valikko"><i></i><i></i></a>
+</header>
+
+<section class="s-hero s-hero-ala" id="alku" data-vari="c" data-koko="pieni">
+  <canvas class="s-gl" id="s-gl" aria-hidden="true"></canvas>
+  <canvas class="s-piirros" id="s-piirros" aria-hidden="true"></canvas>
+  <i class="s-valo" id="s-valo" aria-hidden="true"></i>
+  <div class="s-hero-sis">
+    <p class="s-kicker">Verkkokaupat</p>
+    <h1 class="s-ots">Verkkokauppa, josta on helppo ostaa.</h1>
+    <p class="s-ingressi">Teemme yrityksille verkkokauppoja, joissa selkeät tuotesivut ja sujuva ostopolku vievät asiakkaan tuotevalinnasta kassalle puhelimella ja tietokoneella.</p>
+    <div class="s-napit"><a class="s-nappi s-nappi-p" href="#verkkokauppa">Katso esimerkki<i class="s-nuoli" aria-hidden="true"></i></a></div>
+  </div>
+</section>
+
+<section class="s-osio s-vaalea" id="esimerkki">
+  <div class="s-kehys">
+    <div class="s-otsikko">
+      <div>
+        <p class="s-luku"><span>01</span>Esimerkki</p>
+        <h2 class="s-h2">Yksi ostos alusta kassalle.</h2>
+      </div>
+      <p class="s-sivu">Esimerkkikauppa myy keksityn Sointi-merkin nappikuulokkeita. Seuraa puhelimen ruudulta, miten asiakas etenee tuotteesta ostoskoriin ja mitä hän näkee matkalla.</p>
+    </div>
+    <article class="b-ruutu vk-kortti" id="verkkokauppa">
+      <div class="b-alue b-sovita vk-lava"><div class="s-naytto s-naytto-ph" data-nat="414,868,60" data-sovita="1"><div class="s-m" id="s-mph" style="width:414px;height:868px"><div class="ph au" id="ph">
+  <i class="ph-n1"></i><i class="ph-n2"></i><i class="ph-n3"></i>
+  <div class="ph-ruutu">
+    <div class="ph-sivu" id="ph-sivu">
+
+      <section class="a-hero" id="a-hero">
+        <div class="a-nimi">
+          <span class="a-uusi">Uutuus</span>
+          <div class="a-nimi-ots">Sointi One</div>
+          <p>Vastamelunapit, jotka hiljentävät kaiken muun.</p>
+        </div>
+        <div class="a-lava" id="a-lava">
+          <div class="a-syvyys" id="a-syvyys"><i class="a-valo"></i><i class="a-lattia"></i><i class="a-rengas r1"></i><i class="a-rengas r2"></i><i class="a-rengas r3"></i></div>
+          <div class="a-tuote">
+            <img class="a-kotelo" src="../kuvat/sointi-tuote.webp" alt="" width="800" height="1229" loading="lazy" decoding="async">
+            <div class="a-nappi a-vasen"><img src="../kuvat/sointi-tuote.webp" alt="" width="800" height="1229" loading="lazy" decoding="async"><img class="a-hehku" src="../kuvat/sointi-hehku.webp" alt="" width="800" height="1229" loading="lazy" decoding="async"></div>
+            <div class="a-nappi a-oikea"><img src="../kuvat/sointi-tuote.webp" alt="" width="800" height="1229" loading="lazy" decoding="async"><img class="a-hehku" src="../kuvat/sointi-hehku.webp" alt="" width="800" height="1229" loading="lazy" decoding="async"></div>
+            <i class="a-led"></i><i class="a-hohde"></i>
+          </div>
+        </div>
+        <div class="a-osto">
+          <div class="a-hinta"><b>149 €</b><span>Ilmainen toimitus<br>30 päivän palautus</span></div>
+          <span class="a-nappula" id="a-osta"><svg viewBox="0 0 20 20"><path d="M5.200 7.500h9.600l.900 9H4.300l.900-9zM7.300 7.500V6a2.700 2.700 0 015.400 0v1.500" fill="none" stroke="currentColor" stroke-width="1.600" stroke-linejoin="round" stroke-linecap="round"/></svg><em>Lisää ostoskoriin</em></span>
+        </div>
+      </section>
+
+      <section class="a-anc" id="a-anc">
+        <span class="a-luku">Vastamelu</span>
+        <div class="a-ots2">Melu pois<br>yhdellä kosketuksella.</div>
+        <p>Kuusi mikrofonia mittaa melua 48 000 kertaa sekunnissa ja kumoaa sen ennen kuin ehdit kuulla.</p>
+        <div class="a-paneeli">
+          <canvas id="a-aallot" width="692" height="300"></canvas>
+          <div class="a-mittari"><span>Ympäristön melu</span><b><i id="a-db">72</i> dB</b></div>
+          <div class="a-kytkin" id="a-kytkin"><span>Vastamelu</span><u><i></i></u></div>
+        </div>
+      </section>
+
+      <section class="a-akku" id="a-akku">
+        <span class="a-luku">Akku</span>
+        <div class="a-ots2"><b id="a-h">32</b> tuntia<br>kuunteluaikaa.</div>
+        <div class="a-palkki" id="a-palkki"></div>
+        <div class="a-selite"><span><i class="k1"></i>Napit 8 h</span><span><i class="k2"></i>Kotelo +24 h</span></div>
+        <p>Kymmenen minuutin lataus antaa kaksi tuntia kuunteluaikaa.</p>
+      </section>
+
+      <section class="a-tiedot">
+        <span class="a-luku">Tekniikka</span>
+        <div class="a-ots2">Tekniset tiedot</div>
+        <dl>
+          <div><dt>Yhteys</dt><dd>Bluetooth 5.4, kaksi laitetta yhtä aikaa</dd></div>
+          <div><dt>Suojaus</dt><dd>IP55, kestää hien ja sateen</dd></div>
+          <div><dt>Paino</dt><dd>4,8 g / nappi</dd></div>
+          <div><dt>Lataus</dt><dd>USB-C ja langaton</dd></div>
+          <div><dt>Takuu</dt><dd>3 vuotta</dd></div>
+        </dl>
+      </section>
+
+      <footer class="a-loppu">
+        <b class="a-logo">sointi<i></i></b>
+        <ul><li>Tuki</li><li>Toimitus ja palautus</li><li>Takuu</li><li>Yhteystiedot</li></ul>
+        <small>Sointi on keksitty esimerkkibrändi. Sivun teki Sinoetic.</small>
+      </footer>
+    </div>
+
+    <div class="ph-tila" id="ph-tila"><span>9.41</span><i class="k"></i><i class="a"></i></div>
+    <div class="ph-saari"></div>
+    <header class="a-top" id="a-top">
+      <u class="a-valikko"><i></i><i></i></u>
+      <b class="a-logo">sointi<i></i></b>
+      <span class="a-kori" id="a-kori"><svg viewBox="0 0 20 20"><path d="M5.200 7.500h9.600l.900 9H4.300l.900-9zM7.300 7.500V6a2.700 2.700 0 015.400 0v1.500" fill="none" stroke="currentColor" stroke-width="1.500" stroke-linejoin="round" stroke-linecap="round"/></svg><i id="a-maara">1</i></span>
+    </header>
+    <div class="a-arkki" id="a-arkki">
+      <i class="a-kahva"></i>
+      <div class="a-ok"><svg viewBox="0 0 20 20"><path d="M5 10.500l3.400 3.400L15.200 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Lisätty ostoskoriin</div>
+      <div class="a-rivi"><img src="../kuvat/sointi-ostoskori.jpg" alt="" width="224" height="164" loading="lazy" decoding="async"><div><b>Sointi One</b><span>Musta / sininen · 1 kpl</span></div><em>149 €</em></div>
+      <div class="a-napit"><span>Jatka ostoksia</span><span class="p">Kassalle</span></div>
+    </div>
+    <div class="ph-selain"><div><svg viewBox="0 0 10 10"><path d="M3 4.500V3a2 2 0 014 0v1.500M2.200 4.500h5.600v4H2.200z" fill="none" stroke="currentColor" stroke-width="1"/></svg>demo.sinoetic.com</div><i></i></div>
+    <i class="a-lento" id="a-lento"></i>
+    <div class="ph-sormi" id="ph-sormi"></div>
+  </div>
+</div></div></div></div>
+      <div class="vk-polku">
+        <ol class="vk-kohdat" id="vk-kohdat">
+          <li data-k="1"><span class="vk-nro" aria-hidden="true">1</span><h3>Tuote ja hinta heti näkyvissä</h3><p>Ensimmäisestä näkymästä asiakas näkee, mikä tuote on, mitä se maksaa ja millä ehdoilla se toimitetaan.</p></li>
+          <li data-k="2"><span class="vk-nro" aria-hidden="true">2</span><h3>Ostoskori avautuu sivun päälle</h3><p>Yksi painallus lisää tuotteen ostoskoriin. Asiakas jatkaa ostoksia tai siirtyy kassalle poistumatta tuotesivulta.</p></li>
+          <li data-k="3"><span class="vk-nro" aria-hidden="true">3</span><h3>Ominaisuudet näytetään</h3><p>Vastamelun kytkin hiljentää ääniaallot, ja akun kesto täyttää palkin. Tärkein kerrotaan liikkeenä eikä pelkkänä tekstinä.</p></li>
+          <li data-k="4"><span class="vk-nro" aria-hidden="true">4</span><h3>Tiedot ja ehdot lopussa</h3><p>Tekniset tiedot, toimitus, palautus ja takuu löytyvät, kun asiakas niitä etsii. Ostoskori pysyy yläpalkissa koko ajan.</p></li>
+        </ol>
+        <p class="vk-huom">Sointi on keksitty esimerkkibrändi. Teemme verkkokaupan yrityksesi omille tuotteille.</p>
+      </div>
+      <span class="b-esim">Esimerkki</span>
+    </article>
+  </div>
+</section>
+
+<section class="s-osio s-yht" id="yhteys">
+  <div class="s-kehys">
+    <div class="y-kortti" id="y-kortti">
+      <div class="y-vasen">
+        <p class="s-luku"><span>02</span>Ota yhteyttä</p>
+        <h2 class="s-h2">Mitä haluaisit <em>myydä verkossa?</em></h2>
+        <p class="s-sivu">Kerro, mitä myyt ja kenelle. Käymme tarpeesi läpi ja kerromme, millainen verkkokauppa sopisi tuotteillesi. Saat selkeän tarjouksen, josta näet työn sisällön, hinnan ja aikataulun, ennen kuin päätät mitään.</p>
+        <div class="y-suora"><p>Voit myös soittaa tai lähettää sähköpostia.</p><a href="tel:+358442113902" target="_top"><b><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.2 2.5H3.5a1 1 0 0 0-1 1.1c.5 5.3 4.6 9.4 9.9 9.9a1 1 0 0 0 1.1-1v-1.7a1 1 0 0 0-.8-1l-2-.4a1 1 0 0 0-.9.3l-.8.8a8.3 8.3 0 0 1-3.4-3.4l.8-.8a1 1 0 0 0 .3-.9l-.4-2a1 1 0 0 0-1-.8z"/></svg></b>+358 44 211 3902</a><a href="mailto:info@sinoetic.com" target="_top"><b><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3.5" width="12" height="9" rx="1.6"/><path d="M2.6 4.6 8 8.6l5.4-4"/></svg></b>info@sinoetic.com</a></div>
+      </div>
+      <form class="y-lomake" id="y-lomake" data-demo="Verkkokauppa">
+        <fieldset class="y-valinnat"><legend>Mitä yrityksesi tarvitsee?</legend><button type="button">Kotisivut</button><button type="button">AI-chatbot</button><button type="button">Konfiguraattori</button><button type="button" class="on">Verkkokauppa</button><button type="button">Muu ratkaisu</button></fieldset>
+        <div class="y-rivi"><label><span>Nimi</span><input type="text" autocomplete="name" placeholder="Oma nimesi" required></label><label><span>Yritys</span><input type="text" autocomplete="organization" placeholder="Yrityksesi nimi"></label></div>
+        <label><span>Sähköposti</span><input type="email" autocomplete="email" placeholder="Sähköpostiosoitteesi"></label>
+        <label><span>Kerro toiveistasi (vapaaehtoinen)</span><textarea rows="6" placeholder="Mitä haluaisit toteuttaa tai parantaa? Mitä sivuilla tai ratkaisulla pitäisi pystyä tekemään? Voit myös linkittää nykyiset sivusi tai esimerkin, josta pidät."></textarea><small class="y-ohje">Kerro sen verran kuin haluat. Pelkät yhteystiedotkin riittävät alkuun.</small></label>
+        <button class="s-nappi s-nappi-p y-laheta" type="submit"><span class="y-teksti">Pyydä yhteydenotto</span><i class="s-nuoli" aria-hidden="true"></i></button>
+        <p class="y-pieni" id="y-pieni">Käydään tarpeesi läpi ja katsotaan sopiva ratkaisu. Yhteydenotto ei sido tilaamaan.</p>
+      </form>
+    </div>
+  </div>
+  <footer class="s-ala">
+    <div class="a-yla">
+      <div class="a-brandi"><a class="s-sana" href="index.html">Sinoetic</a><p>Kotisivut ja tekoälyratkaisut yrityksille.</p></div>
+      <nav class="a-linkit" id="alavalikko" aria-label="Alavalikko"><div><b>Ota yhteyttä</b><a href="mailto:info@sinoetic.com" target="_top">info@sinoetic.com</a><a href="tel:+358442113902" target="_top">+358 44 211 3902</a></div><div><b>Palvelut</b><a href="kotisivut-a.html">Kotisivut</a><a href="ai-chatbotit.html">AI-chatbotit</a><a href="konfiguraattorit-a.html">Konfiguraattorit</a><a href="verkkokaupat.html" aria-current="page">Verkkokaupat</a></div><div><b>Sinoetic</b><a href="meista.html">Meistä</a><a href="index.html#eteneminen">Näin se etenee</a><a href="#yhteys">Pyydä ilmainen demo</a></div></nav>
+    </div>
+    <div class="a-iso" aria-hidden="true">Sinoetic</div>
+    <div class="a-ala"><span>© 2026 Sinoetic Oy · <span class="a-yt">Y-tunnus 3673486-6</span></span><a href="../tietosuoja.html" target="_blank" rel="noopener">Tietosuoja</a></div>
+  </footer>
+</section>
+
+<script>
+/* Verkkokaupat: 1) yläpalkin yläpuolisen kaistan väri alatunnisteen kohdalla (tyylilohkon kohta 2),
+   2) ostopolun kohta, joka puhelimessa on menossa, korostuu (tyylilohkon kohta 1). Skripti vain lukee puhelimen tilaa
+      (sivun siirtymä, ostoskorin ikkuna); esimerkkiin ja sen koodiin ei kosketa. */
+(function(){
+  var yla=document.getElementById("s-yla"),ala=document.querySelector(".s-ala");if(!yla||!ala)return;var tumma=false;
+  function tarkista(){var t=ala.getBoundingClientRect().top<=yla.getBoundingClientRect().top;if(t!==tumma){tumma=t;yla.style.setProperty("--b-nauha",t?"#05090E":"#fff");}}
+  addEventListener("scroll",tarkista,{passive:true});addEventListener("resize",tarkista);tarkista();})();
+(function(){
+  var lista=document.getElementById("vk-kohdat"),sivu=document.getElementById("ph-sivu"),arkki=document.getElementById("a-arkki");
+  if(!lista||!sivu||!arkki||!("MutationObserver" in window))return;
+  var kohdat=[].slice.call(lista.children),nyt=0;
+  function siirto(){var m=/translateY\((-?[\d.]+)px\)/.exec(sivu.style.transform||"");return m?-parseFloat(m[1]):0;}
+  function aseta(k){if(k===nyt)return;nyt=k;kohdat.forEach(function(li){li.classList.toggle("nyt",+li.getAttribute("data-k")===k);});}
+  function paivita(){
+    var y=siirto(),loppu=sivu.offsetHeight-844;   /* 844 = puhelimen ruudun korkeus esimerkissä */
+    if(y>40)aseta(y>=loppu-10?4:3);
+    else if(arkki.classList.contains("auki"))aseta(2);
+    else if(nyt!==2)aseta(1);   /* ostoskorin ikkuna sulkeutuu hetkeä ennen vieritystä: kohta 2 pysyy siihen asti */
+  }
+  new MutationObserver(paivita).observe(sivu,{attributes:true,attributeFilter:["style"]});
+  new MutationObserver(paivita).observe(arkki,{attributes:true,attributeFilter:["class"]});
+  lista.classList.add("vk-seuraa");aseta(1);paivita();
+})();
+</script>
+<script src="yhteinen.js"></script><script src="esimerkit.js"></script>
+</body></html>
