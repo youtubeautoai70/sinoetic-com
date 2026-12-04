@@ -59,9 +59,12 @@
 @keyframes tp-uusi{from{background:rgb(var(--ak)/.42)}to{background:rgb(var(--ak)/0)}}
 @media (prefers-reduced-motion:reduce){.tp-taulu tr.uusi td{animation:none}.tp-kuvat img{transition:none}}
 
-/* 4. Kapeampi näyttö: konfiguraattori koko kortin levyisenä, Keittiö/Autotalli sen yläpuolella ja tarjouspyyntö alla */
-@media (max-width:1100px){
-  .kf-kortti{grid-template-columns:minmax(0,1fr);padding:clamp(20px,3vw,28px)}
+/* 4. Kapeampi näyttö (korjauskierros 1: raja 1240 px, ettei konfiguraattori jää vierekkäin liian pieneksi): yksi palsta, Keittiö/Autotalli
+      konfiguraattorin yläpuolella ja tarjouspyyntö alla. Palstan leveys rajataan näkymän korkeudesta kuten leveässä tilassa, jotta
+      Keittiö/Autotalli ja koko konfiguraattori mahtuvat yläpalkin alle (66 px = Keittiö/Autotalli-rivi ja väli). */
+@media (max-width:1240px){
+  .kf-kortti{--kf-p:clamp(20px,3vw,28px);grid-template-columns:minmax(0,min(max(calc((var(--kf-h) - 66px)*1040/694),560px),1120px));justify-content:center;padding:var(--kf-p)}
+  /* (vähintään 560 px: matalassa näkymässä, esim. puhelin vaakana, konfiguraattori ei kutistu lukukelvottomaksi) */
   .tp-oikea{display:contents}
   .tp-valinta{order:0}
   .kf-lava{order:1;margin-top:20px}
@@ -70,10 +73,21 @@
   .tp-ots{max-width:560px}
 }
 
+/* 4b. Kun konfiguraattorin oma myyjän näkymä on auki, tarjouspyyntö himmenee ja alarivi kertoo, että sama pyyntö on auki konfiguraattorissa */
+.tp,.tp-ots{transition:opacity .25s}
+.tp-auki{display:none;color:#4C555B;font-weight:600}
+#hintalaskuri.myyja-auki .tp,#hintalaskuri.myyja-auki .tp-ots{opacity:.42}
+#hintalaskuri.myyja-auki .tp-ala>:not(.tp-auki){display:none}
+#hintalaskuri.myyja-auki .tp-auki{display:block}
+@media (prefers-reduced-motion:reduce){.tp,.tp-ots{transition:none}}
+
 /* 5. Puhelin: konfiguraattorin osat allekkain (kuva, vaiheet, vaihtoehdot, hinta-arvio). Sama pystyasettelu kuin Konfiguraattorit A:ssa
       (korjauskierroksen 1 jälkeen): sisältö on sama, vain asettelu muuttuu. Sivun skripti vaihtaa näytön mittasuhteen (data-nat) samalla rajalla. */
 @media (max-width:600px){
-  .kf-kortti{padding:20px 20px 22px}
+  /* korjauskierros 1: puhelimella tarjouspyyntö piilotetaan (se tulisi konfiguraattorin oman erittelyn jälkeen toistona); myyjän puolen näyttää
+     konfiguraattorin oma tarjousnappi ja myyjän näkymä kuten A:ssa. Konfiguraattori on kortin alareunassa. */
+  .kf-kortti{grid-template-columns:minmax(0,1fr);padding:20px 20px 0}
+  .tp-ots,.tp{display:none}
   .tp-valinta .b-valinta button{padding:15px 20px}
   .kf-lava{margin:20px -20px 0}
   .kf-lava .s-naytto{width:100%;border-radius:0}
@@ -187,7 +201,7 @@ body .s-osio .s-h2{font-size:clamp(26px,min(2.9vw,6vh),44px)}
         <p class="s-luku"><span>01</span>Esimerkki</p>
         <h2 class="s-h2">Kokeile ja katso, mitä myyjä saa.</h2>
       </div>
-      <p class="s-sivu">Konfiguraattori näyttää asiakkaan valinnat kuvana. Tarjouspyyntö näyttää, mitä myyjä saa samoista valinnoista. Keittiö ja autotalli ovat esimerkkejä.</p>
+      <p class="s-sivu">Konfiguraattori näkyy niin kuin asiakas sen näkee ja tarjouspyyntö niin kuin myyjä sen saa. Hinta-arvio näkyy vain, jos haluat. Keittiö ja autotalli ovat esimerkkejä.</p>
     </div>
   </div>
   <div class="s-kehys kf-levea">
@@ -202,7 +216,7 @@ body .s-osio .s-h2{font-size:clamp(26px,min(2.9vw,6vh),44px)}
           <div class="tp-tuote"><div class="tp-kuva" id="tp-kuva"></div><div><p class="tp-h" id="tp-h">Keittiö · valinnat ja hinnat</p><p class="tp-nimi" id="tp-nimi"></p></div></div>
           <table class="tp-taulu"><tbody id="tp-rivit"></tbody></table>
           <div class="tp-summa"><span>Hinta-arvio yhteensä</span><b>noin <span id="tp-summa"></span> €</b></div><p class="tp-kk">tai alkaen <span id="tp-kk"></span> €/kk · 60 kk</p>
-          <div class="tp-ala"><span>Asiakas</span><b>Matti Meikäläinen, Tampere</b><em>Esimerkkitiedot</em></div>
+          <div class="tp-ala"><span>Asiakas</span><b>Matti Meikäläinen, Tampere</b><em>Esimerkkitiedot</em><span class="tp-auki">Sama pyyntö on nyt auki konfiguraattorissa.</span></div>
         </div>
       </div>
     </article>
@@ -284,6 +298,8 @@ body .s-osio .s-h2{font-size:clamp(26px,min(2.9vw,6vh),44px)}
       if(muuttui&&!vaihto&&!rm.matches){tr.classList.remove("uusi");void tr.offsetWidth;tr.classList.add("uusi");}
     });
     kuvat(k,avain);nyt=avain;
+    /* konfiguraattorin oma myyjän näkymä auki (sulkeutuessa se poistetaan 300 ms:n kuluttua, ja poisto päivittää tämän) */
+    var kortti=document.getElementById("hintalaskuri"),auki=!!k.querySelector(".lk-myyja.on");if(kortti.classList.contains("myyja-auki")!==auki)kortti.classList.toggle("myyja-auki",auki);
   }
   /* päivitys seuraavassa ruudussa; varalla ajastin, jos selain harventaa ruutuja kuormitettuna */
   function pyyda(){if(odottaa)return;var tehty=false;function aja(){if(!tehty){tehty=true;paivita();}}odottaa=1;requestAnimationFrame(aja);setTimeout(aja,150);}
